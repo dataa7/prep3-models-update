@@ -2048,7 +2048,7 @@ function onUpdateError(msg){
 function checkUpdateOnLaunch(){
   if(!UPDATE_MANIFEST_URL||!/^https:\/\//.test(UPDATE_MANIFEST_URL))return;
   fetch(UPDATE_MANIFEST_URL,{cache:"no-store"}).then(function(r){return r.ok?r.json():null;})
-  .then(function(pkg){if(pkg&&Number(pkg.version)>APP_VERSION)showUpdateBanner(pkg);else if(pkg&&!validateUpdatePackage(pkg))showUpdateBanner(pkg);})
+  .then(function(pkg){if(pkg&&Number(pkg.version)>APP_VERSION)showUpdateBanner(pkg);})
   .catch(function(){});}
 
 function downloadUpdate(url){var b=document.getElementById('updateBanner');
@@ -5086,8 +5086,8 @@ r.onresult=function(e){var t=e.results[0][0].transcript;if(math)t=mathFromSpeech
 var el=document.querySelector('textarea');if(el){el.value=(el.value?el.value+' ':'')+t;el.dispatchEvent(new Event('input',{bubbles:true}))}};
 r.onerror=function(){toast('معرفتش أسمع، جرب تاني')};r.start();toast(math?'قول المعادلة':'اتكلم دلوقتي')}
 
-var APP_VERSION=194;
-var WHATS_NEW={194:["تحديث OTA داخل التطبيق دون تثبيت","رقم الإصدار ظاهر في رسالة ما الجديد"],175:["إصلاح عرض المعادلات والكسور في الرياضيات","حفظ إجابتك عند الخروج من النموذج والعودة إليه","أيقونة تحديث أعلى الشاشة مع شريط تنزيل","تحسين صياغة رسائل التحديث"]};
+var APP_VERSION=195;
+var WHATS_NEW={195:["إصلاح تكرار شريط التحديث"],194:["تحديث OTA داخل التطبيق دون تثبيت","رقم الإصدار ظاهر في رسالة ما الجديد"],175:["إصلاح عرض المعادلات والكسور في الرياضيات","حفظ إجابتك عند الخروج من النموذج والعودة إليه","أيقونة تحديث أعلى الشاشة مع شريط تنزيل","تحسين صياغة رسائل التحديث"]};
 function showWhatsNew(){var v=APP_VERSION,k='prep3_seen_new_'+v;
 try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1');}catch(e){}
 var items=WHATS_NEW[v];if(!items)return;
