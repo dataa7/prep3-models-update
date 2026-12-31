@@ -1,6 +1,6 @@
 {
-  "version": 17,
+  "version": 18,
   "forced": false,
-  "note": "1.0.0.17 wallet linked to Layla trades",
+  "note": "1.0.0.18 wallet link + timeframes + pinch zoom",
   "ota": "ota-index.html"
 }
