@@ -7,477 +7,311 @@
 <style>
 :root{
   --sat:36px;
-  --bg:#06090F;
-  --panel:#0D131D;
-  --panel2:#131B28;
-  --panel3:#182233;
-  --line:rgba(148,163,184,.13);
-  --line-strong:rgba(148,163,184,.24);
-  --txt:#F3F6FA;
-  --txt2:#CBD5E1;
-  --mut:#8494A7;
-  --gold:#E5BE53;
-  --gold-dim:rgba(229,190,83,.14);
-  --grn:#10D88A;
-  --grn-dim:rgba(16,216,138,.12);
-  --red:#F44369;
-  --red-dim:rgba(244,67,105,.12);
-  --blu:#38BDF8;
-  --blu-dim:rgba(56,189,248,.12);
-  --r-lg:18px;
-  --r-md:13px;
-  --r-sm:10px;
+  --bg:#F3F5F8;
+  --card:#FFFFFF;
+  --soft:#F8FAFC;
+  --line:#E2E8F0;
+  --line2:#CBD5E1;
+  --ink:#0F172A;
+  --ink2:#334155;
+  --mut:#64748B;
+  --brand:#0F766E;
+  --brand-bg:#F0FDFA;
+  --grn:#059669;
+  --grn-bg:#ECFDF5;
+  --grn-bd:#A7F3D0;
+  --red:#DC2626;
+  --red-bg:#FEF2F2;
+  --red-bd:#FECACA;
+  --amb:#B45309;
+  --amb-bg:#FFFBEB;
+  --amb-bd:#FDE68A;
+  --blu:#0284C7;
+  --blu-bg:#F0F9FF;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;overflow-x:hidden;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
-body{
-  background:
-    radial-gradient(620px 320px at 88% -60px,rgba(56,189,248,.11) 0,transparent 65%),
-    radial-gradient(520px 300px at 6% 40px,rgba(229,190,83,.09) 0,transparent 60%),
-    var(--bg);
-  background-attachment:fixed;
+html,body{
+  margin:0;padding:0;overflow-x:hidden;
+  background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
 }
 .wrap{
-  max-width:560px;
-  margin:0 auto;
-  padding:0 max(10px,env(safe-area-inset-right,0px)) calc(34px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));
+  max-width:540px;margin:0 auto;
+  padding:0 max(12px,env(safe-area-inset-right,0px)) calc(36px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));
 }
 
-/* ===== Topbar (Compact, Glassmorphic, Safe-Area Aware) ===== */
+/* ===== Topbar: Clean White, Safe Area, Minimal ===== */
 .topbar{
   position:sticky;top:0;z-index:30;
-  margin:0 calc(max(10px,env(safe-area-inset-right,0px)) * -1) 8px calc(max(10px,env(safe-area-inset-left,0px)) * -1);
-  padding:calc(8px + max(env(safe-area-inset-top,0px),var(--sat))) max(12px,env(safe-area-inset-right,0px)) 9px max(12px,env(safe-area-inset-left,0px));
-  background:rgba(6,9,15,.88);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
+  margin:0 calc(max(12px,env(safe-area-inset-right,0px)) * -1) 12px calc(max(12px,env(safe-area-inset-left,0px)) * -1);
+  padding:calc(10px + max(env(safe-area-inset-top,0px),var(--sat))) max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px));
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line);
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-}
-.brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
-.brand-mark{
-  width:34px;height:34px;border-radius:10px;flex:0 0 34px;
-  background:linear-gradient(145deg,#1A2436,#0E1522);
-  border:1px solid rgba(229,190,83,.35);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 4px 12px rgba(0,0,0,.35);
-  display:grid;place-items:center;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
 }
 .titleblock{min-width:0;flex:1}
-.logo{font-size:16px;font-weight:900;letter-spacing:-.2px;white-space:nowrap;line-height:1.2}
-.logo i{color:var(--gold);font-style:normal}
-.ver{color:var(--mut);font-size:11px;font-weight:600;line-height:1.2;margin-top:1px;direction:ltr;text-align:right}
-.top-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.logo{font-size:19px;font-weight:900;color:var(--ink);white-space:nowrap;line-height:1.2}
+.logo i{color:var(--brand);font-style:normal}
+.ver{font-size:12px;color:var(--mut);font-weight:600;direction:ltr;text-align:right;margin-top:2px}
+.top-right{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 .badge{
-  display:inline-flex;align-items:center;gap:5px;
-  background:var(--gold-dim);
-  border:1px solid rgba(229,190,83,.42);
-  color:#FDE68A;
-  border-radius:999px;
-  padding:5px 10px;
-  font-size:11px;font-weight:800;white-space:nowrap;line-height:1;
+  background:var(--amb-bg);color:var(--amb);
+  border:1px solid var(--amb-bd);
+  border-radius:999px;padding:5px 11px;
+  font-size:12px;font-weight:800;white-space:nowrap;
 }
-.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
 .iconbtn{
-  width:38px;height:38px;min-height:38px;padding:0;border-radius:11px;
-  background:var(--panel2);color:var(--gold);
-  border:1px solid var(--line-strong);
-  font-size:17px;flex:0 0 38px;cursor:pointer;
-  display:grid;place-items:center;
-  transition:transform .12s ease,background .15s ease;
+  width:42px;height:42px;min-height:42px;padding:0;border-radius:12px;
+  background:var(--soft);color:var(--ink);
+  border:1px solid var(--line2);
+  font-size:19px;cursor:pointer;display:grid;place-items:center;
 }
-.iconbtn:active{transform:scale(.94);background:var(--panel3)}
+.iconbtn:active{background:var(--line)}
 .iconbtn.spin{animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* ===== Quick Jump Nav ===== */
-.qnav{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
-  margin:6px 0 10px;
-}
-.qnav button{
-  min-height:36px;padding:6px 4px;border-radius:10px;
-  background:var(--panel);color:var(--txt2);
-  border:1px solid var(--line);
-  font-size:12px;font-weight:700;
-}
-.qnav button:active{background:var(--panel2);border-color:rgba(229,190,83,.4);color:var(--gold)}
-
-/* ===== Buttons ===== */
+/* ===== Buttons: Always 1 Line, Short, Big Touch Target ===== */
 button{
-  border:0;border-radius:12px;padding:10px 14px;
-  font-size:14px;font-weight:800;cursor:pointer;
+  border:0;border-radius:13px;padding:11px 15px;
+  font-size:15.5px;font-weight:800;cursor:pointer;
   white-space:nowrap;line-height:1.15;font-family:inherit;
-  min-height:42px;
-  transition:transform .1s ease,opacity .15s ease,border-color .15s ease;
+  min-height:46px;
+  transition:transform .08s ease,opacity .15s ease;
 }
 button:active{transform:scale(.98)}
-button:disabled{opacity:.42;pointer-events:none}
-.b-gold{
-  background:linear-gradient(180deg,#F2CF66,#D8AB34);
-  color:#0B0E11;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 14px rgba(229,190,83,.22);
-}
-.b-grn{
-  background:linear-gradient(180deg,#1AE596,#0DC27B);
-  color:#03190E;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 18px rgba(16,216,138,.22);
-}
-.b-red{
-  background:linear-gradient(180deg,#FB567A,#E53259);
-  color:#FFFFFF;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 18px rgba(244,67,105,.22);
-}
-.b-ghost{
-  background:var(--panel2);color:var(--txt);
-  border:1px solid var(--line-strong);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
-}
-.b-ghost:active{background:var(--panel3)}
+button:disabled{opacity:.45;pointer-events:none}
+.b-gold{background:var(--ink);color:#FFFFFF}
+.b-grn{background:var(--grn);color:#FFFFFF}
+.b-red{background:var(--red);color:#FFFFFF}
+.b-ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line2)}
+.b-ghost:active{background:var(--line)}
 
-/* ===== Compact Notices ===== */
+/* ===== Simple Demo Strip ===== */
 .demo{
-  display:flex;align-items:center;gap:8px;
-  background:linear-gradient(90deg,rgba(229,190,83,.11),rgba(229,190,83,.04));
-  border:1px solid rgba(229,190,83,.28);
-  color:#FDE68A;border-radius:12px;padding:8px 11px;
-  font-size:12.5px;font-weight:700;margin:6px 0 8px;line-height:1.45;
+  background:var(--amb-bg);border:1px solid var(--amb-bd);color:#92400E;
+  border-radius:14px;padding:10px 13px;
+  font-size:13.5px;font-weight:700;margin:0 0 12px;line-height:1.5;
 }
-.steps{
-  display:flex;align-items:center;justify-content:space-between;gap:6px;
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:12px;padding:8px 10px;
-  font-size:12px;color:var(--txt2);margin:0 0 10px;
-}
-.steps b{color:var(--blu);font-weight:800}
 
-/* ===== Elevated Terminal Panels ===== */
+/* ===== Clean White Cards ===== */
 .panel{
-  background:linear-gradient(180deg,#101724 0%,#0C111B 100%);
+  background:var(--card);
   border:1px solid var(--line);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 12px 30px rgba(0,0,0,.38);
-  border-radius:var(--r-lg);
-  padding:14px 12px;
-  margin:10px 0;
-  scroll-margin-top:82px;
-  position:relative;
+  border-radius:20px;
+  padding:16px 14px;
+  margin:12px 0;
+  box-shadow:0 2px 10px rgba(15,23,42,.04);
+  scroll-margin-top:86px;
 }
-.sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}
-h2{font-size:16.5px;font-weight:900;margin:0;letter-spacing:-.15px;color:var(--txt)}
-.sec-tag{
-  font-size:10.5px;font-weight:800;color:var(--mut);
-  background:var(--panel2);border:1px solid var(--line);
-  border-radius:999px;padding:3px 9px;white-space:nowrap;
-}
-.explain{color:var(--mut);font-size:12.5px;margin:2px 0 10px;line-height:1.5}
-.small{font-size:12px;color:var(--mut);line-height:1.65}
-.msg{font-size:13.5px;font-weight:700;line-height:1.6;min-height:18px;margin-top:8px}
-.warn{color:#FBBF24}.err{color:#FB7185}.ok{color:var(--grn)}
+h2{font-size:19px;font-weight:900;margin:0 0 4px;color:var(--ink)}
+.explain{color:var(--mut);font-size:14px;margin:0 0 12px;line-height:1.55}
+.small{font-size:13px;color:var(--mut);line-height:1.65}
+.msg{font-size:14.5px;font-weight:700;line-height:1.6;min-height:20px;margin-top:10px}
+.warn{color:var(--amb)}.err{color:var(--red)}.ok{color:var(--grn)}
 .up{color:var(--grn)}.dn{color:var(--red)}
 .ltr{direction:ltr;unicode-bidi:embed}
 
-/* ===== Portfolio Hero (#secWallet) ===== */
-#secWallet{
-  background:
-    radial-gradient(280px 150px at 12% 0%,rgba(229,190,83,.11),transparent 70%),
-    linear-gradient(180deg,#121B2A 0%,#0B1019 100%);
-  border-color:rgba(229,190,83,.22);
-}
-.bal-label{font-size:11.5px;color:var(--mut);font-weight:700;margin-top:2px}
+/* ===== Wallet Hero ===== */
 .balance{
-  font-size:36px;font-weight:900;direction:ltr;text-align:right;
-  font-variant-numeric:tabular-nums;letter-spacing:-.8px;
-  line-height:1.12;margin:2px 0 10px;
-  color:#FFFFFF;
+  font-size:40px;font-weight:900;direction:ltr;text-align:right;
+  font-variant-numeric:tabular-nums;letter-spacing:-1px;
+  line-height:1.1;color:var(--ink);margin:4px 0 12px;
 }
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .stat{
-  background:rgba(19,27,40,.85);
-  border:1px solid var(--line);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
-  border-radius:12px;padding:9px 5px;text-align:center;min-width:0;
+  background:var(--soft);border:1px solid var(--line);
+  border-radius:14px;padding:10px 6px;text-align:center;min-width:0;
 }
 .stat b{
-  display:block;font-size:14.5px;font-weight:900;
+  display:block;font-size:16px;font-weight:900;color:var(--ink);
   direction:ltr;font-variant-numeric:tabular-nums;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.stat span{display:block;font-size:11px;color:var(--mut);margin-top:2px;font-weight:600}
+.stat b.up{color:var(--grn)}.stat b.dn{color:var(--red)}
+.stat span{display:block;font-size:12px;color:var(--mut);margin-top:3px;font-weight:600}
 .perf-strip{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
-  background:rgba(6,9,15,.55);border:1px solid var(--line);
-  border-radius:10px;padding:7px 10px;margin-top:9px;
-  font-size:12px;color:var(--mut);font-weight:700;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+  background:var(--soft);border:1px solid var(--line);
+  border-radius:12px;padding:9px 12px;margin-top:10px;
+  font-size:13.5px;font-weight:700;color:var(--ink2);
 }
-.perf-strip b,.perf-strip span.ltr{font-weight:800;font-variant-numeric:tabular-nums}
-#limitsLine{margin-top:7px;font-size:11.5px;color:var(--mut);line-height:1.55}
 
-/* ===== Pair Chips & Price Header ===== */
+/* ===== Pair Selector & Big Price ===== */
 #pairs{
-  display:flex;gap:7px;overflow-x:auto;padding:2px 1px 9px;
+  display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;
   scrollbar-width:none;scroll-snap-type:x proximity;
 }
 #pairs::-webkit-scrollbar{display:none}
 .chip{
   flex:0 0 auto;scroll-snap-align:start;
-  background:var(--panel2);
-  border:1.5px solid var(--line);
-  border-radius:13px;padding:8px 10px;cursor:pointer;
-  min-width:112px;
-  transition:border-color .15s ease,background .15s ease;
+  background:var(--soft);border:2px solid var(--line);
+  border-radius:14px;padding:10px 12px;cursor:pointer;min-width:118px;
 }
 .chip.sel{
-  background:linear-gradient(180deg,#1A2334,#121926);
-  border-color:var(--gold);
-  box-shadow:0 0 0 1px rgba(229,190,83,.25),0 6px 16px rgba(0,0,0,.3);
+  background:var(--brand-bg);border-color:var(--brand);
 }
-.chip .nm{font-weight:800;font-size:12px;color:var(--txt);white-space:nowrap}
-.chip .sym{font-weight:700;font-size:10.5px;color:var(--mut);direction:ltr;text-align:left;margin-top:1px}
-.chip .pr{font-weight:900;direction:ltr;text-align:left;font-variant-numeric:tabular-nums;font-size:14px;margin-top:3px}
-.chip .chg{font-size:11px;font-weight:800;direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
+.chip .nm{font-weight:800;font-size:13.5px;color:var(--ink);white-space:nowrap}
+.chip .sym{font-weight:700;font-size:11.5px;color:var(--mut);direction:ltr;text-align:left}
+.chip .pr{font-weight:900;direction:ltr;text-align:left;font-variant-numeric:tabular-nums;font-size:15.5px;margin-top:3px}
+.chip .chg{font-size:12px;font-weight:800;direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
 
 .pricehead{
   display:flex;justify-content:space-between;align-items:center;gap:8px;
-  background:rgba(6,9,15,.55);border:1px solid var(--line);
-  border-radius:13px;padding:10px 12px;margin-top:2px;
+  background:var(--soft);border:1px solid var(--line);
+  border-radius:14px;padding:12px 14px;margin-top:2px;
 }
-.pairname{font-size:15.5px;font-weight:900;color:var(--txt);line-height:1.25}
+.pairname{font-size:17px;font-weight:900;color:var(--ink)}
 .bigprice{
-  font-size:28px;font-weight:900;direction:ltr;
-  font-variant-numeric:tabular-nums;letter-spacing:-.5px;line-height:1.05;
+  font-size:32px;font-weight:900;direction:ltr;
+  font-variant-numeric:tabular-nums;letter-spacing:-.6px;line-height:1.05;
 }
-#srcLine{margin-top:7px;font-size:11.5px;color:var(--mut)}
 
 /* ===== Tabs & Chart ===== */
 .tabs{
-  display:flex;gap:4px;
-  background:var(--bg);border:1px solid var(--line);
-  border-radius:11px;padding:3px;
+  display:flex;gap:4px;background:var(--bg);
+  border:1px solid var(--line);border-radius:12px;padding:4px;
 }
 .tabs button{
   flex:1;background:transparent;color:var(--mut);
-  padding:7px 4px;min-height:36px;border-radius:8px;
-  font-size:12.5px;font-weight:800;box-shadow:none;
+  padding:8px 4px;min-height:40px;border-radius:9px;font-size:13.5px;
 }
 .tabs button.on{
-  background:var(--panel3);color:var(--txt);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 6px rgba(0,0,0,.3);
+  background:var(--card);color:var(--ink);
+  box-shadow:0 1px 4px rgba(15,23,42,.08);
 }
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #chart{
   width:100%;height:260px;display:block;touch-action:pan-y;
-  border-radius:12px;border:1px solid var(--line);
-  background:#080C12;
+  border-radius:14px;border:1px solid var(--line);background:#FFFFFF;
 }
-.zoom button{
-  width:38px;min-width:38px;height:38px;min-height:38px;padding:0;
-  border-radius:10px;font-size:17px;
-}
-#crossLine{
-  margin-top:6px;min-height:18px;
-  font-size:12px;color:var(--txt2);font-variant-numeric:tabular-nums;
-}
+.zoom button{width:42px;min-width:42px;height:42px;min-height:42px;padding:0;font-size:19px}
 
-/* ===== Form Controls & Order Ticket ===== */
+/* ===== Order Inputs ===== */
 select,input,textarea{
-  background:var(--bg);color:var(--txt);
-  border:1px solid var(--line-strong);
-  border-radius:11px;padding:10px 11px;
-  font-size:14.5px;font-family:inherit;min-width:0;
-  transition:border-color .15s ease,box-shadow .15s ease;
+  background:var(--soft);color:var(--ink);
+  border:1.5px solid var(--line2);
+  border-radius:12px;padding:11px 12px;
+  font-size:16px;font-family:inherit;min-width:0;
 }
 select:focus,input:focus,textarea:focus{
-  outline:none;border-color:var(--gold);
-  box-shadow:0 0 0 2px rgba(229,190,83,.18);
+  outline:none;border-color:var(--brand);background:#FFFFFF;
 }
-label{font-size:12px;color:var(--mut);font-weight:700;display:block;margin:0 0 4px}
-.lbl-sl::before,.lbl-tp::before{
-  content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-inline-end:5px;vertical-align:middle;
-}
-.lbl-sl::before{background:var(--red)}
-.lbl-tp::before{background:var(--grn)}
-.field{flex:1;min-width:100px}
+label{font-size:13.5px;color:var(--ink2);font-weight:700;display:block;margin:0 0 5px}
+.field{flex:1;min-width:110px}
 .field input,.field select{width:100%}
-#riskLine{
-  background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.2);
-  border-radius:10px;padding:7px 10px;color:var(--txt2);
-  font-size:12px;margin-top:9px;
-}
-.buyrow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
-.buybtn,.sellbtn{width:100%;padding:14px 10px;font-size:17px;min-height:52px;border-radius:13px;letter-spacing:.1px}
+.buyrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.buybtn,.sellbtn{width:100%;padding:16px 10px;font-size:19px;min-height:58px;border-radius:14px}
 
-/* ===== Single-Line Institutional Trade Rows (.mt) ===== */
+/* ===== Single-Line Trades (.mt) ===== */
 .mt-head,.mt-row{
   display:grid;
-  grid-template-columns:64px minmax(0,1fr) 45px 45px 55px;
+  grid-template-columns:64px minmax(0,1fr) 45px 45px 56px;
   gap:3px;align-items:center;
 }
 .mt-head{
-  color:var(--mut);font-size:10px;font-weight:700;
-  padding:4px 6px 5px;text-align:center;white-space:nowrap;
-  border-bottom:1px solid var(--line);margin-bottom:4px;
+  color:var(--mut);font-size:10.5px;font-weight:700;
+  padding:4px 4px 6px;text-align:center;white-space:nowrap;
+  border-bottom:1px solid var(--line);margin-bottom:6px;
 }
 .mt-head span:first-child{text-align:right}
 .mt-head span:last-child{text-align:left}
 .mt{
   border:1px solid var(--line);
-  border-inline-start:3px solid var(--line-strong);
-  border-radius:11px;
-  background:linear-gradient(180deg,#131B28,#0F1622);
-  margin:5px 0;overflow:hidden;
-  transition:border-color .15s ease;
+  border-inline-start:4px solid var(--line2);
+  border-radius:12px;background:var(--soft);
+  margin:6px 0;overflow:hidden;
 }
 .mt.is-up{border-inline-start-color:var(--grn)}
 .mt.is-dn{border-inline-start-color:var(--red)}
-.mt.is-pend{border-inline-start-color:var(--gold)}
-.mt[open]{
-  border-color:rgba(229,190,83,.55);
-  border-inline-start-color:var(--gold);
-  box-shadow:0 8px 22px rgba(0,0,0,.35);
-}
+.mt.is-pend{border-inline-start-color:var(--amb)}
+.mt[open]{border-color:var(--brand);border-inline-start-color:var(--brand);background:#FFFFFF}
 .mt-row{
-  padding:9px 5px;min-height:46px;cursor:pointer;list-style:none;
-  font-size:clamp(10px,2.8vw,11.5px);
+  padding:10px 5px;min-height:48px;cursor:pointer;list-style:none;
+  font-size:clamp(10px,2.85vw,12px);
   font-variant-numeric:tabular-nums;white-space:nowrap;
 }
 .mt-row::-webkit-details-marker{display:none}
 .mt-row>span{min-width:0;overflow:hidden;text-align:center}
-.mt-row .mt-sym{
-  text-align:right;font-weight:900;font-size:clamp(9.5px,2.7vw,11px);
-  direction:ltr;letter-spacing:-.25px;color:var(--txt);
-}
-.mt-row .mt-sym small{color:var(--mut);font-weight:700;margin-inline-start:1px}
-.mt-row .mt-px{direction:ltr;font-size:clamp(9.2px,2.6vw,10.5px);letter-spacing:-.25px;color:var(--txt2)}
-.mt-row .mt-sl{color:#FDA4AF;direction:ltr;font-size:clamp(9.5px,2.6vw,10.5px);letter-spacing:-.25px}
-.mt-row .mt-tp{color:#6EE7B7;direction:ltr;font-size:clamp(9.5px,2.6vw,10.5px);letter-spacing:-.25px}
-.mt-row .mt-pl{
-  font-weight:900;font-size:clamp(10.5px,2.9vw,12px);
-  direction:ltr;letter-spacing:-.25px;text-align:left;
-}
-.mt-row .mt-chev{color:var(--gold);font-size:9px;margin-inline-start:1px;display:inline-block;transition:transform .15s}
-.mt[open] .mt-chev{transform:rotate(180deg)}
-.mt-detail{
-  border-top:1px solid var(--line);
-  background:rgba(6,9,15,.5);
-  padding:10px;
-}
-.mt-detail .meta{color:var(--txt2);font-size:12.5px;line-height:1.75;margin:6px 0 9px}
-.mt-detail button{min-height:40px;font-size:13.5px}
+.mt-row .mt-sym{text-align:right;font-weight:900;font-size:clamp(9.8px,2.75vw,11.5px);direction:ltr;letter-spacing:-.25px;color:var(--ink)}
+.mt-row .mt-sym small{color:var(--mut);font-weight:700}
+.mt-row .mt-px{direction:ltr;font-size:clamp(9.2px,2.6vw,10.8px);letter-spacing:-.25px;color:var(--ink2)}
+.mt-row .mt-sl{color:var(--red);direction:ltr;font-size:clamp(9.5px,2.65vw,10.8px);letter-spacing:-.25px;font-weight:700}
+.mt-row .mt-tp{color:var(--grn);direction:ltr;font-size:clamp(9.5px,2.65vw,10.8px);letter-spacing:-.25px;font-weight:700}
+.mt-row .mt-pl{font-weight:900;font-size:clamp(10.5px,2.9vw,12.5px);direction:ltr;letter-spacing:-.25px;text-align:left}
+.mt-row .mt-chev{color:var(--mut);font-size:10px;margin-inline-start:1px}
+.mt-detail{border-top:1px solid var(--line);background:#FFFFFF;padding:12px}
+.mt-detail .meta{color:var(--ink2);font-size:14px;line-height:1.8;margin:8px 0 10px}
 
-/* ===== Expanded Trade Detail Grid (Shared with layla.ts) ===== */
-.poshead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px;margin-bottom:4px}
-.sidebadge{border-radius:8px;padding:3px 9px;font-size:12px;font-weight:900;white-space:nowrap}
-.sidebadge.buy{background:var(--grn-dim);color:var(--grn);border:1px solid rgba(16,216,138,.45)}
-.sidebadge.sell{background:var(--red-dim);color:var(--red);border:1px solid rgba(244,67,105,.45)}
-.trade-result{font-size:20px;font-weight:900;line-height:1.3;margin:2px 0 6px}
-.posgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
-.poscell{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:10px;padding:7px 4px;text-align:center;min-width:0;
-}
-.poscell span{display:block;font-size:10.5px;color:var(--mut);font-weight:600}
-.poscell b{
-  display:block;font-size:13.5px;font-weight:900;margin-top:2px;
-  direction:ltr;font-variant-numeric:tabular-nums;white-space:nowrap;
-  overflow:hidden;text-overflow:ellipsis;
-}
-.btn-close-pos{flex:1.4;font-size:14.5px}
-.trade{
-  background:var(--panel2);border:1px solid var(--line);
-  border-radius:13px;padding:11px;margin:8px 0;
-}
-.trade .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14.5px}
-.trade .meta{color:var(--mut);font-size:12.5px;line-height:1.75;margin:5px 0 8px}
-.trade details{margin-top:7px}
-.trade summary{cursor:pointer;color:var(--gold);font-weight:800;min-height:36px}
+/* ===== Expanded Detail Grid (Shared with layla.ts) ===== */
+.poshead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:16px;margin-bottom:6px}
+.sidebadge{border-radius:8px;padding:4px 10px;font-size:13px;font-weight:900;white-space:nowrap}
+.sidebadge.buy{background:var(--grn-bg);color:var(--grn);border:1px solid var(--grn-bd)}
+.sidebadge.sell{background:var(--red-bg);color:var(--red);border:1px solid var(--red-bd)}
+.trade-result{font-size:22px;font-weight:900;line-height:1.3;margin:4px 0 8px}
+.posgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}
+.poscell{background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:8px 4px;text-align:center;min-width:0}
+.poscell span{display:block;font-size:11.5px;color:var(--mut);font-weight:600}
+.poscell b{display:block;font-size:14.5px;font-weight:900;margin-top:2px;direction:ltr;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn-close-pos{flex:1.4;font-size:15.5px}
 
-/* ===== Layla Executive Verdict Card ===== */
+/* ===== Layla Verdicts (Overall + Current Round Clearly Separated) ===== */
 .verdict{
-  border:1.5px solid rgba(229,190,83,.45);
-  background:radial-gradient(280px 120px at 50% 0%,rgba(229,190,83,.16),transparent 75%),var(--panel2);
-  border-radius:15px;padding:14px 12px;text-align:center;margin:8px 0 10px;
+  border:2px solid var(--amb-bd);background:var(--amb-bg);
+  border-radius:16px;padding:16px 12px;text-align:center;margin:10px 0;
 }
-.verdict.win{
-  border-color:rgba(16,216,138,.5);
-  background:radial-gradient(280px 130px at 50% 0%,rgba(16,216,138,.18),transparent 75%),#081F17;
-}
-.verdict.loss{
-  border-color:rgba(244,67,105,.5);
-  background:radial-gradient(280px 130px at 50% 0%,rgba(244,67,105,.18),transparent 75%),#240B13;
-}
-.verdict .vmain{font-size:27px;font-weight:900;line-height:1.25;letter-spacing:-.3px}
+.verdict.win{border-color:var(--grn-bd);background:var(--grn-bg)}
+.verdict.loss{border-color:var(--red-bd);background:var(--red-bg)}
+.verdict .vmain{font-size:29px;font-weight:900;line-height:1.25}
 .verdict.win .vmain{color:var(--grn)}
 .verdict.loss .vmain{color:var(--red)}
-.verdict.flat .vmain{color:#FDE68A}
-.verdict .vsub{font-size:13px;color:var(--txt2);line-height:1.75;margin-top:5px}
-.ctrl-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 8px}
-.ctrl-row button{width:100%;padding:10px 8px;font-size:13px;min-height:42px}
+.verdict.flat .vmain{color:var(--amb)}
+.verdict .vsub{font-size:14.5px;color:var(--ink2);line-height:1.75;margin-top:6px;font-weight:600}
+.ctrl-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.ctrl-row button{width:100%;padding:11px 8px;font-size:14.5px;min-height:46px}
 
 /* ===== Advanced & Order Book ===== */
-#btnAdvanced{
-  width:100%;padding:13px;font-size:15px;min-height:48px;
-  border-radius:14px;border:1px solid var(--line-strong);
-  background:linear-gradient(180deg,#141C2A,#0E1420);
-}
-.book h3,.adv h3{font-size:14.5px;font-weight:800;margin:14px 0 6px;color:var(--txt)}
-.ob-row{
-  position:relative;display:flex;justify-content:space-between;
-  font-size:12px;font-weight:700;padding:4px 6px;border-radius:4px;
-  font-variant-numeric:tabular-nums;direction:ltr;overflow:hidden;
-}
-.ob-row i{position:absolute;top:1px;bottom:1px;right:0;opacity:.16;border-radius:3px}
+#btnAdvanced{width:100%;padding:15px;font-size:16.5px;min-height:52px;border-radius:16px}
+.book h3,.adv h3{font-size:16px;font-weight:900;margin:16px 0 8px;color:var(--ink)}
+.ob-row{position:relative;display:flex;justify-content:space-between;font-size:13px;font-weight:700;padding:4px 6px;border-radius:5px;font-variant-numeric:tabular-nums;direction:ltr;overflow:hidden}
+.ob-row i{position:absolute;top:1px;bottom:1px;right:0;opacity:.14;border-radius:4px}
 .ob-row span{position:relative;z-index:1}
 .ob-ask{color:var(--red)}.ob-ask i{background:var(--red)}
 .ob-bid{color:var(--grn)}.ob-bid i{background:var(--grn)}
-.ob-spread{
-  text-align:center;font-size:11.5px;font-weight:700;color:var(--txt2);
-  padding:6px 0;margin:4px 0;direction:ltr;
-  background:rgba(255,255,255,.03);
-  border-top:1px dashed var(--line-strong);
-  border-bottom:1px dashed var(--line-strong);
-  border-radius:6px;
-}
-table{width:100%;border-collapse:collapse;font-size:12px}
-th,td{padding:7px 2px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
-th{color:var(--mut)}
-.scroll{overflow-x:auto}
-.bar{height:8px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:8px 0}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#D8AB34,#F5D77A);border-radius:999px}
+.ob-spread{text-align:center;font-size:12.5px;font-weight:700;color:var(--mut);padding:6px 0;margin:4px 0;direction:ltr;border-top:1px dashed var(--line2);border-bottom:1px dashed var(--line2)}
+.bar{height:10px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:999px}
 
-/* ===== OTA Update Banner & What's New Modal ===== */
+/* ===== OTA Banner & What's New Modal ===== */
 #updBanner{
-  display:none;
-  background:linear-gradient(180deg,#0E2136,#0B1829);
-  border:1px solid rgba(56,189,248,.45);
-  border-radius:14px;padding:11px 12px;margin:8px 0;
-  box-shadow:0 8px 24px rgba(0,0,0,.4);
+  display:none;background:var(--blu-bg);border:1.5px solid #7DD3FC;
+  border-radius:16px;padding:12px 14px;margin:0 0 12px;
 }
-#updBarWrap{display:none;height:8px;background:var(--bg);border-radius:999px;overflow:hidden;margin:8px 0 2px}
-#updBar{height:100%;width:0%;background:linear-gradient(90deg,#0EA5E9,#38BDF8);transition:width .2s}
+#updBarWrap{display:none;height:10px;background:#E0F2FE;border-radius:999px;overflow:hidden;margin:8px 0 2px}
+#updBar{height:100%;width:0%;background:var(--blu);transition:width .2s}
 #whatsNew{
-  display:none;position:fixed;inset:0;
-  background:rgba(3,6,11,.78);
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
   z-index:60;align-items:center;justify-content:center;
   padding:calc(16px + max(env(safe-area-inset-top,0px),var(--sat))) 16px calc(16px + env(safe-area-inset-bottom,0px));
 }
 #whatsNew .box{
-  background:linear-gradient(180deg,#121A28,#0C111B);
-  border:1px solid rgba(229,190,83,.45);
-  border-radius:18px;padding:18px;max-width:420px;width:100%;
-  max-height:85vh;overflow:auto;
-  box-shadow:0 24px 56px rgba(0,0,0,.6);
+  background:#FFFFFF;border:1px solid var(--line);
+  border-radius:20px;padding:20px;max-width:420px;width:100%;
+  max-height:85vh;overflow:auto;box-shadow:0 20px 50px rgba(15,23,42,.22);
 }
-#whatsNew li{line-height:1.85;font-size:14px;color:var(--txt2);margin-bottom:4px}
-#whatsNew button{width:100%;padding:12px;font-size:15px;margin-top:8px}
+#whatsNew li{line-height:1.85;font-size:15px;color:var(--ink2);margin-bottom:6px}
+#whatsNew button{width:100%;padding:13px;font-size:16px;margin-top:10px}
 
-/* ===== Compact 360px Tuning ===== */
 @media(max-width:374px){
-  .panel{padding:12px 10px}
-  .balance{font-size:32px}
-  .bigprice{font-size:25px}
-  .mt-head,.mt-row{grid-template-columns:60px minmax(0,1fr) 43px 43px 51px;gap:2px}
-  .mt-row{padding:8px 3px}
-  .badge{padding:4px 8px;font-size:10.5px}
+  .panel{padding:14px 11px}
+  .balance{font-size:35px}
+  .bigprice{font-size:28px}
+  .mt-head,.mt-row{grid-template-columns:60px minmax(0,1fr) 43px 43px 52px;gap:2px}
+  .mt-row{padding:9px 3px}
 }
 </style>
 <script>/* مسافة الأمان العلوية: APK الجديد بيحجزها ناتيف فبنصفّر الاحتياطي،
@@ -488,24 +322,12 @@ else if(!/Android/i.test(navigator.userAgent))document.documentElement.style.set
 <body>
 <div class="wrap">
   <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-          <path d="M7 5v14M7 9h0" stroke="#10D88A" stroke-width="2" stroke-linecap="round"/>
-          <rect x="5" y="9" width="4" height="6" rx="1.2" fill="#10D88A"/>
-          <path d="M17 4v16" stroke="#E5BE53" stroke-width="2" stroke-linecap="round"/>
-          <rect x="15" y="7" width="4" height="8" rx="1.2" fill="#E5BE53"/>
-          <path d="M12 7v10" stroke="#F44369" stroke-width="1.8" stroke-linecap="round"/>
-          <rect x="10.5" y="10" width="3" height="4.5" rx="1" fill="#F44369"/>
-        </svg>
-      </div>
-      <div class="titleblock">
-        <div class="logo">التداول <i>الورقي</i></div>
-        <div class="ver" id="verLine">الإصدار 1.0.0.12</div>
-      </div>
+    <div class="titleblock">
+      <div class="logo">التداول <i>الورقي</i></div>
+      <div class="ver" id="verLine">الإصدار 1.0.0.13</div>
     </div>
-    <div class="top-actions">
-      <span class="badge">تجريبي • وهمي</span>
+    <div class="top-right">
+      <span class="badge">مال وهمي</span>
       <button class="iconbtn" id="btnUpdCheck" title="التحقق من التحديثات" aria-label="التحقق من التحديثات">⟳</button>
     </div>
   </header>
@@ -513,7 +335,7 @@ else if(!/Android/i.test(navigator.userAgent))document.documentElement.style.set
   <div id="updBanner" role="status">
     <div class="row" style="justify-content:space-between;flex-wrap:nowrap">
       <div class="msg" id="updMsg" style="margin:0;flex:1"></div>
-      <button class="b-ghost" id="btnUpdClose" aria-label="إغلاق" style="min-height:34px;padding:4px 10px">✕</button>
+      <button class="b-ghost" id="btnUpdClose" aria-label="إغلاق" style="min-height:36px;padding:4px 10px">✕</button>
     </div>
     <div id="updBarWrap"><div id="updBar"></div></div>
     <div class="row" id="updActions" style="margin-top:8px;display:none">
@@ -530,41 +352,25 @@ else if(!/Android/i.test(navigator.userAgent))document.documentElement.style.set
     </div>
   </div>
 
-  <nav class="qnav" aria-label="تنقل سريع">
-    <button type="button" data-goto="secWallet">المحفظة</button>
-    <button type="button" data-goto="secChart">الرسم</button>
-    <button type="button" data-goto="secOrder">صفقة</button>
-    <button type="button" data-goto="laylaCard">ليلى</button>
-  </nav>
-
   <div class="demo">⚠️ تدريب بفلوس وهمية لك انت بس — لا تنفيذ حقيقي ولا وعد بربح.</div>
-  <div class="steps"><span><b>١</b> اختر عملة</span><span>←</span><span><b>٢</b> شوف السعر</span><span>←</span><span><b>٣</b> شراء / بيع</span></div>
 
   <section class="panel" id="secWallet">
-    <div class="sec-head">
-      <h2>محفظتك</h2>
-      <span class="sec-tag">حساب ورقي</span>
-    </div>
-    <div class="bal-label">رصيدك الوهمي</div>
+    <h2>محفظتك</h2>
     <div class="balance" id="stBalance">—</div>
     <div class="grid">
-      <div class="stat"><b id="stEquity">—</b><span>قيمتها الآن $</span></div>
-      <div class="stat"><b id="stFloat">—</b><span>مكسب مفتوح $</span></div>
+      <div class="stat"><b id="stEquity">—</b><span>قيمتها الآن</span></div>
+      <div class="stat"><b id="stFloat">—</b><span>مكسب مفتوح</span></div>
       <div class="stat"><b id="stOpen">—</b><span>صفقات مفتوحة</span></div>
     </div>
     <div class="perf-strip">
       <span>النهارده: <span class="ltr" id="stDay">—</span></span>
       <span>الأسبوع ده: <span class="ltr" id="stWeek">—</span></span>
     </div>
-    <div class="small" id="limitsLine"></div>
+    <div class="small" id="limitsLine" style="margin-top:8px"></div>
   </section>
 
   <section class="panel" id="secChart">
-    <div class="sec-head">
-      <h2>١) العملة والسعر</h2>
-      <span class="sec-tag">مرجع يومي + محاكاة</span>
-    </div>
-    <p class="explain">دوس على أي عملة عشان تشوف سعرها ورسم الشموع بتاعها.</p>
+    <h2>اختر عملة</h2>
     <div id="pairs"></div>
     <div class="pricehead">
       <div>
@@ -573,33 +379,29 @@ else if(!/Android/i.test(navigator.userAgent))document.documentElement.style.set
       </div>
       <div class="bigprice" id="phPrice">—</div>
     </div>
-    <div class="small" id="srcLine">جارٍ جلب الأسعار…</div>
-    <div class="row" style="justify-content:space-between;flex-wrap:nowrap;margin-top:9px">
+    <div class="small" id="srcLine" style="margin-top:8px">جارٍ جلب الأسعار…</div>
+    <div class="row" style="justify-content:space-between;flex-wrap:nowrap;margin-top:10px">
       <div class="tabs" style="flex:1">
         <button id="btnTfDaily" class="on">كل يوم</button>
-        <button id="btnTfSim">دلوقتي (محاكاة)</button>
+        <button id="btnTfSim">دلوقتي</button>
       </div>
-      <div class="zoom row" style="gap:5px;flex-wrap:nowrap">
+      <div class="zoom row" style="gap:6px;flex-wrap:nowrap">
         <button class="b-ghost" id="btnZoomOut" aria-label="تصغير الرسم">−</button>
         <button class="b-ghost" id="btnZoomIn" aria-label="تكبير الرسم">+</button>
       </div>
     </div>
-    <canvas id="chart" dir="ltr" style="margin-top:8px"></canvas>
-    <div class="small" id="crossLine">المس أي شمعة على الرسم عشان تشوف تفاصيلها.</div>
+    <canvas id="chart" dir="ltr" style="margin-top:10px"></canvas>
+    <div class="small" id="crossLine" style="margin-top:6px">المس أي شمعة عشان تشوف تفاصيلها.</div>
   </section>
 
   <section class="panel" id="secOrder">
-    <div class="sec-head">
-      <h2>٢) افتح صفقة</h2>
-      <span class="sec-tag">مخاطرة 0.5%</span>
-    </div>
-    <p class="explain">تتقفل لوحدها عند الهدف أو الوقف، واللوت بيتحسب تلقائي.</p>
+    <h2>افتح صفقة</h2>
     <div class="row">
-      <div class="field"><label class="lbl-sl">وقف الخسارة (نقطة)</label><input id="inSL" type="number" value="30" min="1" dir="ltr"></div>
-      <div class="field"><label class="lbl-tp">هدف الربح (نقطة)</label><input id="inTP" type="number" value="60" min="1" dir="ltr"></div>
+      <div class="field"><label>وقف الخسارة (نقطة)</label><input id="inSL" type="number" value="30" min="1" dir="ltr"></div>
+      <div class="field"><label>هدف الربح (نقطة)</label><input id="inTP" type="number" value="60" min="1" dir="ltr"></div>
     </div>
-    <div class="field" style="margin-top:9px"><label>سبب الدخول (إلزامي)</label><input id="inReason" placeholder="مثال: السعر طالع من الصبح"></div>
-    <div class="small" id="riskLine"></div>
+    <div class="field" style="margin-top:10px"><label>سبب الدخول</label><input id="inReason" placeholder="مثال: السعر طالع من الصبح"></div>
+    <div class="small" id="riskLine" style="margin-top:8px"></div>
     <div class="buyrow">
       <button class="b-grn buybtn" id="btnBuy">شراء ▲</button>
       <button class="b-red sellbtn" id="btnSell">بيع ▼</button>
@@ -608,35 +410,29 @@ else if(!/Android/i.test(navigator.userAgent))document.documentElement.style.set
   </section>
 
   <section class="panel">
-    <div class="sec-head">
-      <h2>٣) صفقاتك المفتوحة</h2>
-      <span class="sec-tag">المس للتفاصيل</span>
-    </div>
-    <div id="openList"><div class="small">لسه ما فتحتش صفقات. اختر عملة ودوس «شراء» أو «بيع» فوق.</div></div>
+    <h2>صفقاتك المفتوحة</h2>
+    <div id="openList"><div class="small">لسه ما فتحتش صفقات.</div></div>
   </section>
 
   <section class="panel" id="laylaCard">
-    <div class="sec-head">
-      <h2>صفقات ليلى</h2>
-      <span class="sec-tag">متابعة وتحكم</span>
-    </div>
-    <p class="explain">كل صفقة سطر واحد، المسها للتفاصيل أو تعديل الوقف والهدف.</p>
+    <h2>صفقات ليلى</h2>
+    <p class="explain">النتيجة الكلية فوق، وحكم الجولة المفتوحة تحت، وكل صفقة سطر واحد.</p>
     <div id="laylaVerdict"></div>
     <div class="ctrl-row">
       <button class="b-red" id="btnLaylaPause">إيقاف ليلى</button>
       <button class="b-ghost" id="btnLaylaSignal">نسخ الإشارة</button>
     </div>
-    <p class="explain" id="laylaControlNote">تحكمك بينعكس على موبايلك فورًا؛ ابعت الإشارة لليلى عشان تطبقه على فحص التداول.</p>
+    <p class="small" id="laylaControlNote" style="margin:4px 0 8px">تحكمك بينعكس على موبايلك فورًا؛ ابعت الإشارة لليلى عشان تطبقه على فحص التداول.</p>
     <div class="small" id="laylaMeta">جارٍ تحميل صفقات ليلى…</div>
     <div id="laylaBoard"></div>
-    <div class="tabs" id="laylaFilter" style="margin-top:9px">
+    <div class="tabs" id="laylaFilter" style="margin-top:10px">
       <button data-f="all" class="on">الكل</button>
       <button data-f="open">مفتوحة</button>
       <button data-f="closed">مقفولة</button>
       <button data-f="win">كسبانة</button>
       <button data-f="loss">خسرانة</button>
     </div>
-    <div class="row" style="margin-top:8px;align-items:flex-end">
+    <div class="row" style="margin-top:10px;align-items:flex-end">
       <div class="field"><label>الترتيب</label><select id="laylaSort">
         <option value="new">الأحدث أولًا</option>
         <option value="old">الأقدم أولًا</option>
@@ -645,25 +441,21 @@ else if(!/Android/i.test(navigator.userAgent))document.documentElement.style.set
       </select></div>
       <button class="b-gold" id="btnLaylaRefreshTop">تحديث</button>
     </div>
-    <div id="laylaList" style="margin-top:6px"></div>
+    <div id="laylaList" style="margin-top:8px"></div>
   </section>
 
   <button class="b-ghost" id="btnAdvanced">متقدم</button>
-  <p class="explain" style="text-align:center;margin-top:6px">اختياري: مؤشرات، دفتر أوامر، إحصائيات، وإعدادات.</p>
 
   <div id="advanced" class="adv" style="display:none">
     <div class="panel">
-      <div class="sec-head"><h2>المؤشرات والتحليل</h2><span class="sec-tag">SMA • RSI • MACD</span></div>
-      <p class="explain">تظهر على الرسم تلقائيًا وأنت فاتح «متقدم».</p>
+      <h2>المؤشرات والتحليل</h2>
       <div class="small" id="taLine">جارٍ جلب الشموع اليومية…</div>
-      <div class="small" id="patternLine" style="margin-top:4px"></div>
-      <div class="row" style="margin-top:9px"><button class="b-gold" id="btnAnalyze">تحليل الآن</button></div>
-      <div class="small" style="margin-top:8px">الشموع اليومية من أسعار مرجعية حقيقية (البنك المركزي الأوروبي)، بلا فتائل. الحركة اللحظية محاكاة معلنة.</div>
+      <div class="small" id="patternLine" style="margin-top:6px"></div>
+      <div class="row" style="margin-top:10px"><button class="b-gold" id="btnAnalyze">تحليل الآن</button></div>
     </div>
 
     <div class="panel book">
-      <div class="sec-head"><h2>دفتر الأوامر</h2><span class="sec-tag">محاكاة</span></div>
-      <p class="explain">عمق تقريبي للتدريب فقط وليس سوقًا حقيقيًا.</p>
+      <h2>دفتر الأوامر (محاكاة)</h2>
       <div id="obAsks"></div><div class="ob-spread" id="obSpread">—</div><div id="obBids"></div>
       <h3>نوع الأمر</h3>
       <div class="tabs" id="orderTabs">
@@ -671,7 +463,7 @@ else if(!/Android/i.test(navigator.userAgent))document.documentElement.style.set
         <button data-type="limit">عند سعر</button>
         <button data-type="stop">عند كسر</button>
       </div>
-      <div class="field" id="priceField" style="display:none;margin-top:9px">
+      <div class="field" id="priceField" style="display:none;margin-top:10px">
         <label id="priceLabel">السعر المطلوب</label><input id="inPrice" inputmode="decimal" dir="ltr">
       </div>
       <h3>أوامر منتظرة</h3>
@@ -679,50 +471,48 @@ else if(!/Android/i.test(navigator.userAgent))document.documentElement.style.set
     </div>
 
     <div class="panel">
-      <div class="sec-head"><h2>إحصائياتك والحكم</h2><span class="sec-tag">150 صفقة</span></div>
+      <h2>إحصائياتك والحكم</h2>
       <div class="small" id="judgeLine"></div>
       <div class="bar"><i id="judgeBar" style="width:0%"></i></div>
       <div class="grid" id="statsGrid"></div>
       <h3>سجل الصفقات المقفولة</h3>
       <div id="logBody"></div>
       <div class="small" id="logEmpty">لسه ما فيش صفقات مقفولة.</div>
-      <div class="row" style="margin-top:10px">
-        <button class="b-ghost" id="btnExport" style="flex:1">تصدير السجل</button>
+      <div class="row" style="margin-top:12px">
+        <button class="b-ghost" id="btnExport" style="flex:1">تصدير</button>
         <button class="b-ghost" id="btnReset" style="flex:1">تصفير</button>
       </div>
     </div>
 
     <div class="panel">
       <h2>إعدادات الأسعار</h2>
-      <p class="explain">تحديث المرجع اليومي، إيقاف المحاكاة، أو تثبيت سعر يدوي.</p>
       <div class="row" style="align-items:flex-end">
         <div class="field"><label>العملة</label><select id="inPair"></select></div>
         <button class="b-ghost" id="btnRefresh">تحديث</button>
         <button class="b-ghost" id="btnTick">إيقاف</button>
       </div>
-      <div class="row" style="margin-top:9px;align-items:flex-end">
-        <div class="field"><label>سعر يدوي للعملة المختارة</label><input id="manualPrice" inputmode="decimal" placeholder="1.0850" dir="ltr"></div>
+      <div class="row" style="margin-top:10px;align-items:flex-end">
+        <div class="field"><label>سعر يدوي</label><input id="manualPrice" inputmode="decimal" placeholder="1.0850" dir="ltr"></div>
         <button class="b-ghost" id="btnManual">تثبيت</button>
       </div>
-      <div class="small" style="margin-top:9px">القواعد ثابتة: أقصى خسارة 0.5% للصفقة، 5 صفقات بالكتير، والهدف ضعف الوقف على الأقل.</div>
+      <div class="small" style="margin-top:10px">القواعد ثابتة: أقصى خسارة 0.5% للصفقة، 5 صفقات بالكتير، والهدف ضعف الوقف على الأقل.</div>
     </div>
 
     <div class="panel">
       <h2>تحديث صفقات ليلى</h2>
-      <p class="explain">بتتحدث تلقائيًا من الرابط العام، والاستيراد أو اللصق احتياطي.</p>
       <div class="row">
         <button class="b-gold" id="btnLaylaImport" style="flex:1">استيراد</button>
         <button class="b-ghost" id="btnLaylaPaste" style="flex:1">لصق</button>
         <button class="b-ghost" id="btnLaylaRefresh" style="flex:1">تحديث</button>
       </div>
       <input type="file" id="laylaFile" accept=".json,application/json" style="display:none">
-      <div id="laylaPasteBox" style="display:none;margin-top:9px">
+      <div id="laylaPasteBox" style="display:none;margin-top:10px">
         <div class="field"><label>الصق محتوى ملف صفقات ليلى</label>
         <textarea id="laylaPasteText" rows="4" style="width:100%"></textarea></div>
-        <button class="b-gold" id="btnLaylaPasteGo" style="margin-top:8px">حفظ البيانات</button>
+        <button class="b-gold" id="btnLaylaPasteGo" style="margin-top:8px">حفظ</button>
       </div>
       <div class="row" style="margin-top:10px;align-items:flex-end">
-        <div class="field"><label>رابط ملف الصفقات (اختياري)</label><input id="laylaUrl" inputmode="url" placeholder="https://…/layla-trades.json" dir="ltr"></div>
+        <div class="field"><label>رابط ملف الصفقات</label><input id="laylaUrl" inputmode="url" placeholder="https://…/layla-trades.json" dir="ltr"></div>
         <button class="b-ghost" id="btnLaylaUrl">حفظ</button>
       </div>
       <div class="msg" id="laylaMsg"></div>
@@ -730,7 +520,7 @@ else if(!/Android/i.test(navigator.userAgent))document.documentElement.style.set
 
     <div class="panel">
       <h2>تحديثات التطبيق</h2>
-      <p class="explain">إصدارك الحالي <span class="ltr" id="updVerLine">1.0.0.12</span> — تحديث OTA جوه التطبيق مباشرة.</p>
+      <p class="explain">إصدارك الحالي <span class="ltr" id="updVerLine">1.0.0.13</span></p>
       <div class="row" style="align-items:flex-end">
         <div class="field"><label>رابط مصدر التحديث</label><input id="updUrl" inputmode="url" placeholder="https://…/manifest.json" dir="ltr"></div>
         <button class="b-ghost" id="btnUpdUrl">حفظ</button>
@@ -738,13 +528,13 @@ else if(!/Android/i.test(navigator.userAgent))document.documentElement.style.set
     </div>
   </div>
 
-  <div class="small" style="margin-top:14px;text-align:center;opacity:.85">
-    بياناتك محفوظة على موبايلك بس. الأسعار المرجعية يومية حقيقية، والحركة اللحظية ودفتر الأوامر محاكاة للتدريب، فما تعتمدش عليها في أي قرار بفلوس حقيقية.
+  <div class="small" style="margin-top:14px;text-align:center">
+    بياناتك على موبايلك بس. المرجع يومي حقيقي، والحركة اللحظية ودفتر الأوامر محاكاة للتدريب.
   </div>
 </div>
 
-<script>var OTA_VERSION=12;var APP_VERSION="1.0.0.12";</script>
-<script>"use strict";(()=>{var Kt="https://dataa7.github.io/prep3-models-update/paper-trading/layla-trades.json",Pe="https://dataa7.github.io/prep3-models-update/paper-trading/manifest.json",V=[{sym:"EUR/USD",base:"EUR",quote:"USD",fallback:1.085},{sym:"GBP/USD",base:"GBP",quote:"USD",fallback:1.273},{sym:"USD/JPY",base:"USD",quote:"JPY",fallback:157.2},{sym:"USD/CHF",base:"USD",quote:"CHF",fallback:.885},{sym:"AUD/USD",base:"AUD",quote:"USD",fallback:.655},{sym:"USD/CAD",base:"USD",quote:"CAD",fallback:1.395},{sym:"NZD/USD",base:"NZD",quote:"USD",fallback:.605}],Me=["كل صفقة بقت سطر واحد زي ميتا تريدر: العملة والاتجاه والحجم والدخول والسعر الحالي والوقف والهدف والنتيجة بالأرقام ولونها.","المس أي سطر عشان تشوف التفاصيل والسبب والتحليل والتحكم، والمفتوحة والمقفولة وصفقاتك وصفقات ليلى كلها بنفس الشكل.","الحكم الكبير والإجمالي والتحكم في صفقات ليلى زي ما هما بالظبط."],R={state:"paperTradingV1",layla:"laylaTradesV1",laylaUrl:"laylaTradesUrl",laylaControl:"laylaControlV1",updUrl:"updManifestUrl",whatsNewSeen:"whatsNewSeen"};function tt(t){return V.find(e=>e.sym===t)??V[0]}function P(t){return t.includes("JPY")?.01:1e-4}function ss(t){return t.includes("JPY")?3:5}function m(t,e){return Number(e).toFixed(ss(t))}function h(t){let e=Math.abs(t)<.005?0:t;return(e<0?"-":"")+"$"+Math.abs(e).toFixed(2)}function ot(t){if(!t)return"—";let e=new Date(t);return isNaN(e.getTime())?t:e.toLocaleString("ar-EG",{day:"numeric",month:"numeric",hour:"numeric",minute:"2-digit"})}function M(t){return String(t).replace(/[&<>"']/g,e=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[e])}function Ht(t=new Date){return`${t.getFullYear()}-${t.getMonth()+1}-${t.getDate()}`}function Gt(t=new Date){let e=new Date(t.getFullYear(),t.getMonth(),t.getDate()),s=(e.getDay()+6)%7;return e.setDate(e.getDate()-s),Ht(e)}function i(t){let e=document.getElementById(t);if(!e)throw new Error("missing element: "+t);return e}function T(t){return i(t)}var w={},De={},vt=!0,g="EUR/USD",Xt=!1;for(let t of V)w[t.sym]=t.fallback,De[t.sym]=t.fallback;function Zt(t){g=t}function Ue(t){vt=t}function Bt(t,e){De[t]=w[t],w[t]=e}async function Ee(){let e=await(await fetch("https://open.er-api.com/v6/latest/USD",{cache:"no-store"})).json();if(e.result!=="success"||!e.rates)throw new Error("bad ref");for(let s of V){let r=s.base==="USD"?e.rates[s.quote]:1/(e.rates[s.base]??NaN);r&&isFinite(r)&&Bt(s.sym,r)}return Xt=!0,e.time_last_update_utc??""}function Ie(){for(let t of V){let e=P(t.sym),s=(Math.random()-.5)*2.4*e;Bt(t.sym,Math.max(e,w[t.sym]+s))}}var et="daily";function Re(t){et=t}var _t={},Qt={},Ce=0;function ns(t){let e=P(t),s=w[t],r=[];for(let a=0;a<60;a++){let c=s,n=s+(Math.random()-.5)*6*e;r.push({o:c,c:n,h:Math.max(c,n)+Math.random()*2*e,l:Math.min(c,n)-Math.random()*2*e}),s=n}Qt[t]=r}for(let t of V)ns(t.sym);function Oe(){let t=Date.now(),e=t-Ce>=3e4;e&&(Ce=t);for(let s of V){let r=Qt[s.sym],a=w[s.sym];if(e)r.push({o:a,c:a,h:a,l:a}),r.length>90&&r.shift();else{let c=r[r.length-1];c.c=a,a>c.h&&(c.h=a),a<c.l&&(c.l=a)}}}async function Ne(t){let e=tt(t),s=$=>$.toISOString().slice(0,10),r=new Date,a=new Date(Date.now()-260*864e5),c=`https://api.frankfurter.dev/v1/${s(a)}..${s(r)}?base=${e.base}&symbols=${e.quote}`,d=await(await fetch(c,{cache:"no-store"})).json();if(!d.rates)throw new Error("bad daily");let u=[],S=null;for(let $ of Object.keys(d.rates).sort()){let x=d.rates[$][e.quote];x&&x>0&&(S!=null&&u.push({date:$,o:S,c:x,h:Math.max(S,x),l:Math.min(S,x),noWick:!0}),S=x)}return _t[t]=u,u}function qt(){return et==="daily"?_t[g]??[]:Qt[g]??[]}function te(){return{balance:1024.6,open:[],pending:[],closed:[],seq:0,dayKey:Ht(),dayStart:1024.6,weekKey:Gt(),weekStart:1024.6,peak:1024.6,maxDD:0}}function rs(){try{let t=JSON.parse(localStorage.getItem(R.state)??"null");return!t||typeof t.balance!="number"?te():(Array.isArray(t.pending)||(t.pending=[]),Array.isArray(t.open)||(t.open=[]),Array.isArray(t.closed)||(t.closed=[]),t)}catch{return te()}}var p=rs();function ft(){try{localStorage.setItem(R.state,JSON.stringify(p))}catch{}}function He(){p=te(),ft()}function Tt(){let t=Ht(),e=Gt(),s=!1;p.dayKey!==t&&(p.dayKey=t,p.dayStart=p.balance,s=!0),p.weekKey!==e&&(p.weekKey=e,p.weekStart=p.balance,s=!0),s&&ft()}function Be(t,e){let s=tt(t),r=P(t);return s.quote==="USD"?r*1e5:r*1e5/e}function _e(t,e){let s=1/2*P(t);return e==="buy"?w[t]+s:w[t]-s}function At(t){let e=1/2*P(t.sym);return t.side==="buy"?w[t.sym]-e:w[t.sym]+e}function jt(t,e){let s=t.side==="buy"?1:-1;return(e-t.entry)*s/P(t.sym)*Be(t.sym,e)*t.lot}function ne(){return p.open.reduce((t,e)=>t+jt(e,At(e)),0)}function wt(){return p.balance+ne()}function ae(){return wt()-p.dayStart}function re(){return wt()-p.weekStart}function Lt(){return ae()<=-.015*p.dayStart?"وصلت حد الخسارة اليومي 1.5% — ممنوع صفقات جديدة اليوم.":re()<=-.04*p.weekStart?"وصلت حد الخسارة الأسبوعي 4% — أوقف وراجع الخطة قبل أي صفقة جديدة.":""}function oe(t,e){let s=p.balance*.005,r=e*Be(t,w[t]),a=r>0?Math.floor(s/r*100)/100:0;return{lot:a,riskUsd:s,actualRisk:a*r}}function qe(t){if(Tt(),p.open.length>=5)return{ok:!1,message:"أقصى خمس صفقات مفتوحة في نفس الوقت."};let e=Lt();if(e)return{ok:!1,message:e};if(!(t.slPips>0)||!(t.tpPips>0))return{ok:!1,message:"اكتب وقف الخسارة والهدف بالنقاط."};if(t.tpPips<2*t.slPips)return{ok:!1,message:"الهدف لازم يكون ضعف الوقف على الأقل، وإلا الصفقة ما تستاهلش."};if(!t.reason.trim())return{ok:!1,message:"اكتب سبب الدخول في جملة واحدة قبل الفتح."};let s=oe(t.sym,t.slPips);if(s.lot<.01)return{ok:!1,message:"الوقف واسع لدرجة إن أصغر حجم (0.01 لوت) يخاطر بأكثر من 0.5% — ضيّق الوقف."};if(t.type!=="market"){let n=t.trigger??NaN;if(!(n>0))return{ok:!1,message:"اكتب سعر تنفيذ الأمر."};let d=w[t.sym];return t.type==="limit"&&t.side==="buy"&&n>=d?{ok:!1,message:"أمر الشراء المحدد لازم سعره أقل من السعر الحالي."}:t.type==="limit"&&t.side==="sell"&&n<=d?{ok:!1,message:"أمر البيع المحدد لازم سعره أعلى من السعر الحالي."}:t.type==="stop"&&t.side==="buy"&&n<=d?{ok:!1,message:"أمر شراء الوقف لازم سعره أعلى من السعر الحالي."}:t.type==="stop"&&t.side==="sell"&&n>=d?{ok:!1,message:"أمر بيع الوقف لازم سعره أقل من السعر الحالي."}:(p.seq++,p.pending.push({id:p.seq,sym:t.sym,side:t.side,type:t.type,trigger:n,lot:s.lot,slPips:t.slPips,tpPips:t.tpPips,risk:s.actualRisk,reason:t.reason.trim(),createdAt:new Date().toISOString()}),ft(),{ok:!0,message:`pending:${t.sym}`})}let r=P(t.sym),a=t.side==="buy"?1:-1,c=_e(t.sym,t.side);return p.seq++,p.open.push({id:p.seq,sym:t.sym,side:t.side,lot:s.lot,entry:c,sl:c-a*t.slPips*r,tp:c+a*t.tpPips*r,slPips:t.slPips,tpPips:t.tpPips,risk:s.actualRisk,reason:t.reason.trim(),openedAt:new Date().toISOString()}),ft(),{ok:!0,message:`opened:${t.sym}:${s.lot}:${s.actualRisk}`}}function $t(t,e,s){let r=p.open.findIndex(S=>S.id===t);if(r<0)return null;let a=p.open[r],c=typeof s=="number"?s:At(a),n=jt(a,c);p.balance+=n,p.closed.push({id:a.id,sym:a.sym,side:a.side,lot:a.lot,entry:a.entry,exit:c,sl:a.sl,tp:a.tp,pl:n,r:a.risk>0?n/a.risk:0,why:e,reason:a.reason,openedAt:a.openedAt,closedAt:new Date().toISOString()}),p.open.splice(r,1);let d=wt();d>p.peak&&(p.peak=d);let u=p.peak>0?(p.peak-d)/p.peak:0;return u>p.maxDD&&(p.maxDD=u),ft(),{sym:a.sym,why:e,pl:n}}function We(t){p.pending=p.pending.filter(e=>e.id!==t),ft()}function Pt(){let t=[];for(let e of p.pending.slice()){let s=w[e.sym];if(!(e.type==="limit"?e.side==="buy"?s<=e.trigger:s>=e.trigger:e.side==="buy"?s>=e.trigger:s<=e.trigger)||p.open.length>=5||Lt())continue;p.pending=p.pending.filter(d=>d.id!==e.id);let a=P(e.sym),c=e.side==="buy"?1:-1,n=_e(e.sym,e.side);p.open.push({id:e.id,sym:e.sym,side:e.side,lot:e.lot,entry:n,sl:n-c*e.slPips*a,tp:n+c*e.tpPips*a,slPips:e.slPips,tpPips:e.tpPips,risk:e.risk,reason:`${e.reason} (أمر ${e.type==="limit"?"محدد":"وقف"})`,openedAt:new Date().toISOString()}),ft(),t.push(`اتنفذ الأمر المنتظر ${e.sym}.`)}for(let e of p.open.slice()){let s=At(e);e.side==="buy"?s<=e.sl?$t(e.id,"وقف الخسارة",e.sl):s>=e.tp&&$t(e.id,"الهدف",e.tp):s>=e.sl?$t(e.id,"وقف الخسارة",e.sl):s<=e.tp&&$t(e.id,"الهدف",e.tp)}return t}function je(){let t=p.closed,e=t.filter(c=>c.pl>0),s=t.filter(c=>c.pl<0),r=e.reduce((c,n)=>c+n.pl,0),a=-s.reduce((c,n)=>c+n.pl,0);return{n:t.length,net:t.reduce((c,n)=>c+n.pl,0),winRate:t.length?e.length/t.length*100:0,avgWin:e.length?r/e.length:0,avgLoss:s.length?a/s.length:0,pf:a>0?r/a:r>0?1/0:0,avgR:t.length?t.reduce((c,n)=>c+n.r,0)/t.length:0}}var le={balanceApprox:1006.94,currency:"USD",demo:!0,historySummary:{closedBeforeFileApprox:9,netUsdApprox:24.6,note:"جولات سابقة قبل ملف البيانات هذا، أُغلقت كلها 2026-12-31 07:08 بطلب صاحب التجربة. الصافي التقريبي +24.6 دولار وهمي قبل سبريد الإغلاق، والرصيد التقريبي 1,024.6 دولار. التفاصيل في محفظة-فوركس-تجريبية.md."},judgeAfterTrades:150,note:"صفقات ورقية بأموال وهمية فقط — لا تنفيذ حقيقي ولا وعد بربح.",schema:"layla-paper-trades/v1",trades:[{analysis:"ماروبوزو هابط؛ إغلاق مرجعي 1.0585 تحت متوسط20 (1.0740) ومتوسط50 (1.0941)؛ RSI14=21.2 (تشبع بيعي، حذر من ارتداد)؛ MACD hist=-0.00031 سالب؛ الميل هابط (score -3). المصدر: إغلاقات يومية ECB عبر Frankfurter.",closeWhy:"تجاوز الوقف عند السعر المسجل 21:43",closedAt:"2026-12-31T21:46:38+02:00",currentPrice:1.06033,entry:1.0545,exit:1.06033,id:10,lot:.01,market:"ليلة رأس السنة، سيولة ضعيفة وسبريد أوسع متوقع، السوق مفتوح شكليًا، إغلاق 1 يناير وفجوة إعادة فتح محتملة. الدولار قوي: اليورو −0.50%.",openedAt:"2026-12-31T21:01:00+02:00",plUsd:-5.83,reason:"استمرار قوة الدولار وكسر اليورو لقاعه اليومي في سيولة ضعيفة؛ تجربة مقصودة لظرف الإجازة كما طلب صاحب التجربة.",riskUsd:5,side:"sell",sl:1.0595,status:"closed",sym:"EUR/USD",tp:1.0445},{analysis:"ماروبوزو صاعد (نمط مضاد للبيع)؛ إغلاق مرجعي 1.2707 تحت متوسط20 (1.2852) ومتوسط50 (1.3093)؛ RSI14=25.6 قرب تشبع بيعي؛ MACD hist=-0.000018 سالب بسيط؛ الميل محايد (score -1) والاتجاه العام تحت المتوسطات. المصدر: إغلاقات يومية ECB عبر Frankfurter.",closeWhy:"عدّت ساعة من الفتح (21:01) فاتقفلت حسب القاعدة عند أحدث سعر مرجعي 1.2674 (20:00 UTC)، لا وقف ولا هدف تحقق",closedAt:"2026-12-31T22:02:38+02:00",currentPrice:1.2674,entry:1.2672,exit:1.2674,id:11,lot:.01,market:"ليلة رأس السنة، سيولة ضعيفة وسبريد أوسع متوقع، السوق مفتوح شكليًا، إغلاق 1 يناير وفجوة إعادة فتح محتملة. الإسترليني −0.22%.",openedAt:"2026-12-31T21:01:00+02:00",plUsd:-.2,reason:"نفس اتجاه الدولار القوي وضعف الإسترليني؛ الصفقتان في اتجاه واحد مع الدولار، إجمالي المخاطرة المفتوحة نحو 10 دولارات (0.98%).",riskUsd:5,side:"sell",sl:1.2722,status:"closed",sym:"GBP/USD",tp:1.2572},{analysis:"ماروبوزو صاعد؛ إغلاق مرجعي 162.60 فوق متوسط20 (161.6095) ومتوسط50 (159.8986)؛ RSI14=66.4؛ MACD hist=+0.0270 موجب؛ الميل صاعد (score +4). المصدر: إغلاقات يومية ECB عبر Frankfurter.",closeWhy:"تجاوز الوقف عند السعر المسجل 21:43",closedAt:"2026-12-31T21:46:38+02:00",currentPrice:162.4611,entry:162.868,exit:162.4611,id:12,lot:.01,market:"ليلة رأس السنة، سيولة ضعيفة وسبريد أوسع متوقع، السوق مفتوح شكليًا، إغلاق 1 يناير وفجوة إعادة فتح محتملة. كل الصفقات الخمس في اتجاه قوة الدولار فالارتباط عالٍ.",openedAt:"2026-12-31T21:30:38+02:00",plUsd:-2.5,reason:"ماروبوزو صاعد وفوق متوسطي 20/50 وRSI14=66.4 وMACD hist=+0.0270، مع الميل الصاعد الواضح (score +4).",riskUsd:1.54,side:"buy",sl:162.618,status:"closed",sym:"USD/JPY",tp:163.368},{analysis:"ماروبوزو هابط؛ إغلاق مرجعي 0.53395 تحت متوسط20 (0.5374645) ومتوسط50 (0.5484892)؛ RSI14=34.6؛ MACD hist=+0.00053 موجب مضاد للبيع ويُذكر صراحة؛ الميل هابط (score -2). المصدر: إغلاقات يومية ECB عبر Frankfurter.",closeWhy:"تجاوز الوقف عند السعر المسجل 21:43",closedAt:"2026-12-31T21:46:38+02:00",currentPrice:.53513,entry:.5324,exit:.53513,id:13,lot:.01,market:"ليلة رأس السنة، سيولة ضعيفة وسبريد أوسع متوقع، السوق مفتوح شكليًا، إغلاق 1 يناير وفجوة إعادة فتح محتملة. كل الصفقات الخمس في اتجاه قوة الدولار فالارتباط عالٍ.",openedAt:"2026-12-31T21:30:38+02:00",plUsd:-2.73,reason:"ماروبوزو هابط وتحت متوسطي 20/50 وRSI14=34.6 والميل هابط (score -2)، رغم MACD hist=+0.00053 المضاد، فالمخاطرة صغيرة.",riskUsd:1.7,side:"sell",sl:.5341,status:"closed",sym:"NZD/USD",tp:.529},{analysis:"ماروبوزو صاعد؛ إغلاق مرجعي 0.8700 فوق متوسط20 (0.8629235) ومتوسط50 (0.8437792)؛ RSI14=71.8 تشبع شرائي؛ MACD hist=-0.00062 سالب مضاد للشراء ويُذكر صراحة؛ الميل محايد (score +1). المصدر: إغلاقات يومية ECB عبر Frankfurter.",closeWhy:"تجاوز الوقف عند السعر المسجل 21:43",closedAt:"2026-12-31T21:46:38+02:00",currentPrice:.86854,entry:.8741,exit:.86854,id:14,lot:.01,market:"ليلة رأس السنة، سيولة ضعيفة وسبريد أوسع متوقع، السوق مفتوح شكليًا، إغلاق 1 يناير وفجوة إعادة فتح محتملة. كل الصفقات الخمس في اتجاه قوة الدولار فالارتباط عالٍ.",openedAt:"2026-12-31T21:30:38+02:00",plUsd:-6.4,reason:"ماروبوزو صاعد وفوق متوسطي 20/50، مع حذر صريح من RSI14=71.8 المتشبع شرائيًا وMACD hist=-0.00062 السالب، فالمخاطرة صغيرة.",riskUsd:1.94,side:"buy",sl:.8724,status:"closed",sym:"USD/CHF",tp:.8775}],updatedAt:"2026-12-31T22:02:38+02:00"};var Vt=le,St="all",Jt="new",ce=new Set,F=null,Ct=!1,U={paused:!1,closedIds:[],edits:{},updatedAt:""};try{let t=JSON.parse(localStorage.getItem(R.laylaControl)??"null");t&&Array.isArray(t.closedIds)&&(U=t)}catch{}function ie(){U.updatedAt=new Date().toISOString();try{localStorage.setItem(R.laylaControl,JSON.stringify(U))}catch{}}function os(){return Vt.trades.map(t=>{let e=U.edits[String(t.id)],s={...t,sl:e?.sl??t.sl,tp:e?.tp??t.tp};return t.status==="open"&&U.closedIds.includes(t.id)&&(s.status="closed",s.exit=t.entry,s.plUsd=0,s.closedAt=U.updatedAt||t.openedAt,s.closeWhy="أُقفلت بأمرك على موبايلك (محليًا، نتيجتها الفعلية عند ليلى)"),s})}function ls(){return"إشارة تحكم صفقات ليلى: "+JSON.stringify({paused:U.paused,closedIds:U.closedIds,edits:U.edits})}try{let t=JSON.parse(localStorage.getItem(R.layla)??"null");t&&t.updatedAt>le.updatedAt&&(Vt=t)}catch{}function Y(t,e=""){let s=i("laylaMsg");s.textContent=t,s.className="msg "+e}function is(t){let e=t;return!!e&&e.schema==="layla-paper-trades/v1"&&Array.isArray(e.trades)}function de(t,e){if(!is(t))return Y("البيانات دي مش ملف صفقات ليلى صحيح.","err"),!1;Vt=t;try{localStorage.setItem(R.layla,JSON.stringify(t))}catch{}return N(),Y(`اتحدثت صفقات ليلى (${e}) — آخر تحديث في الملف: ${t.updatedAt||"—"}`,"ok"),!0}function Je(t){let e=w[t.sym];return Xt&&e&&isFinite(e)&&e>0?e:t.currentPrice&&t.currentPrice>0?t.currentPrice:t.entry}function yt(t){if(t.status!=="open")return t.plUsd??0;let e=Je(t),s=P(t.sym),r=tt(t.sym).quote==="USD"?s*1e5:s*1e5/e,a=t.side==="buy"?1:-1;return(e-t.entry)*a/s*r*t.lot}var D=t=>(t>.004?"+":"")+h(t);function N(){let t=Vt,e=os(),s=e.filter(o=>o.status==="open"),r=e.filter(o=>o.status!=="open"),a=t.historySummary?.netUsdApprox??0,c=t.historySummary?.closedBeforeFileApprox??0,n=r.reduce((o,y)=>o+(y.plUsd??0),0),d=s.reduce((o,y)=>o+yt(y),0),u=a+n+d,S=r.filter(o=>(o.plUsd??0)>0),$=r.filter(o=>(o.plUsd??0)<0),x=r.length?Math.round(S.length/r.length*100):0,E=r.length?r.reduce((o,y)=>(y.plUsd??0)>(o.plUsd??0)?y:o):null,ct=r.length?r.reduce((o,y)=>(y.plUsd??0)<(o.plUsd??0)?y:o):null,l=new Date,O=new Date(l.getFullYear(),l.getMonth(),l.getDate()).getTime(),b=O-(l.getDay()+6)%7*864e5,v=o=>r.filter(y=>y.closedAt&&new Date(y.closedAt).getTime()>=o).reduce((y,A)=>y+(A.plUsd??0),0),ut=v(O),nt=v(b),L=o=>o>.004?"up":o<-.004?"dn":"",H=n+d,at=e.length?e.reduce((o,y)=>y.openedAt<o?y.openedAt:o,e[0].openedAt):"",dt=o=>o>.004?"win":o<-.004?"loss":"flat",xt=o=>o>.004?"كسبانة":o<-.004?"خسرانة":"متعادلة";i("laylaVerdict").innerHTML=`<div class="verdict ${dt(H)}"><div class="vsub" style="margin:0 0 2px;font-weight:800">الجولة الحالية${at?` — من ${ot(at)}`:""}</div><div class="vmain">ليلى ${xt(H)} <span class="ltr">${D(H)}</span></div><div class="vsub">مقفولة الجولة: <b class="ltr ${L(n)}">${D(n)}</b> (${r.length} صفقة)<br>المفتوحة دلوقتي: <b class="ltr ${L(d)}">${D(d)}</b> تقديري (${s.length} صفقة)</div></div><div class="verdict ${dt(u)}"><div class="vsub" style="margin:0 0 2px;font-weight:800">النتيجة الكلية من أول التجربة</div><div class="vmain">ليلى ${xt(u)} <span class="ltr">${D(u)}</span></div><div class="vsub">جولات سابقة: <b class="ltr ${L(a)}">${D(a)}</b> تقريبي (${c} صفقة)<br>الجولة الحالية: <b class="ltr ${L(H)}">${D(H)}</b> (${e.length} صفقة)</div></div>`;let rt=i("btnLaylaPause");rt.textContent=Ct?U.paused?"متأكد؟ تشغيل":"متأكد؟ إيقاف":U.paused?"تشغيل صفقات ليلى":"إيقاف صفقات ليلى",rt.className=U.paused?"b-grn":"b-red",i("laylaMeta").textContent=(U.paused?"صفقات ليلى موقوفة بأمرك على موبايلك. ":"")+`رصيدها الوهمي حوالي ${h(t.balanceApprox||0)} • آخر تحديث: ${ot(t.updatedAt)}.`+(a?` الجولات السابقة (${D(a)} تقريبي) منفصلة عن الجولة الحالية في الحكم فوق.`:"");let B=(o,y,A="")=>`<div class="stat"><span>${o}</span><b class="${A}">${y}</b></div>`;i("laylaBoard").innerHTML='<div class="grid" style="margin-top:9px">'+B("نتيجة الجولة الحالية",D(H),L(H))+B("النتيجة الكلية",D(u),L(u))+B("مفتوحة دلوقتي",D(d),L(d))+B("عدد الصفقات",`${c+e.length} (${s.length} مفتوحة)`)+B("مقفولة في السجل",`${r.length} — كسبت ${S.length} وخسرت ${$.length}`)+B("نسبة الكسب",r.length?x+"%":"—")+B("أفضل صفقة مقفولة",E?`${M(E.sym)} ${D(E.plUsd??0)}`:"—","up")+B("أسوأ صفقة مقفولة",ct?`${M(ct.sym)} ${D(ct.plUsd??0)}`:"—","dn")+B("نتيجة اليوم",D(ut),L(ut))+B("نتيجة الأسبوع",D(nt),L(nt))+"</div>";let gt=e.filter(o=>{let y=yt(o);return St==="open"?o.status==="open":St==="closed"?o.status!=="open":St==="win"?y>.004:St==="loss"?y<-.004:!0}),_=o=>new Date(o.closedAt??o.openedAt).getTime()||0;gt=gt.slice().sort((o,y)=>Jt==="old"?_(o)-_(y):Jt==="best"?yt(y)-yt(o):Jt==="worst"?yt(o)-yt(y):_(y)-_(o));let I=(o,y,A="")=>`<div class="poscell"><span>${o}</span><b class="${A}">${y}</b></div>`,Z=gt.length?`<div class="mt-head"><span>العملة</span><span>دخول→${St==="closed"?"إقفال":"حالي"}</span><span>وقف</span><span>هدف</span><span>النتيجة</span></div>`:"";for(let o of gt){let y=o.status==="open",A=yt(o),q=Je(o),bt=y?q:o.exit??q,f=o.riskUsd?A/o.riskUsd:0,k=t.balanceApprox?A/t.balanceApprox*100:0,C=tt(o.sym).quote==="USD"?P(o.sym)*1e5:P(o.sym)*1e5/q,Q=(o.tp-o.entry)*(o.side==="buy"?1:-1)/P(o.sym)*C*o.lot,W=A>.004?"up":A<-.004?"dn":"warn",G=y?A>.004?"كسبانة دلوقتي":A<-.004?"خسرانة دلوقتي":"متعادلة دلوقتي":A>.004?"كسبت":A<-.004?"خسرت":"اتقفلت متعادلة",J=ht=>F?.id===o.id&&F.act===ht;Z+=`<details class="mt" data-row="${o.id}"${ce.has(o.id)?" open":""}><summary class="mt-row" aria-label="صفقة ${o.id} ${M(o.sym)} ${o.side==="sell"?"بيع":"شراء"} النتيجة ${D(A)}"><span class="mt-sym">${M(o.sym.replace("/",""))}<span class="${o.side==="buy"?"up":"dn"}">${o.side==="buy"?"▲":"▼"}</span><small>${o.lot.toFixed(2).replace(/^0/,"")}</small></span><span class="mt-px">${m(o.sym,o.entry)}→${m(o.sym,bt)}</span><span class="mt-sl">${m(o.sym,o.sl)}</span><span class="mt-tp">${m(o.sym,o.tp)}</span><span class="mt-pl ${W}">${D(A)} <span class="mt-chev">▾</span></span></summary><div class="mt-detail"><div class="poshead"><b>#${o.id} <span class="ltr">${M(o.sym)}</span> <span class="ltr" style="color:var(--mut);font-size:13px">${o.lot} لوت</span></b><span class="sidebadge ${o.side}">${o.side==="sell"?"بيع ▼":"شراء ▲"}</span></div><div class="trade-result ${W}">${G} <span class="ltr">${D(A)}</span></div><div class="posgrid">`+I("سعر الدخول",m(o.sym,o.entry))+(y?I("السعر الحالي",m(o.sym,q),W):I("سعر الإقفال",o.exit!=null?m(o.sym,o.exit):"—"))+I("النتيجة",D(A),W)+I("الوقف",m(o.sym,o.sl),"dn")+I("الهدف",m(o.sym,o.tp),"up")+I("النسبة",`${k>=0?"+":""}${k.toFixed(2)}%`,W)+(y?I("باقي للهدف",(o.tp-q)*(o.side==="buy"?1:-1)<=0?"وصلت الهدف":`${Math.round((o.tp-q)*(o.side==="buy"?1:-1)/P(o.sym))} نقطة`,"up")+I("باقي للوقف",(q-o.sl)*(o.side==="buy"?1:-1)<=0?"عدّت الوقف":`${Math.round((q-o.sl)*(o.side==="buy"?1:-1)/P(o.sym))} نقطة`,"dn")+I("الحالة","مفتوحة","warn"):I("الحالة","مقفولة",W)+I("مدة الصفقة",o.closedAt?`${Math.max(0,Math.round((new Date(o.closedAt).getTime()-new Date(o.openedAt).getTime())/6e4))} دقيقة`:"—")+I("أقصى خسارة كانت",h(o.riskUsd??0),"dn"))+`</div><div class="meta">اتفتحت ${ot(o.openedAt)} • الحجم <span class="ltr">${o.lot}</span> لوت • أقصى خسارة <span class="ltr">${h(o.riskUsd??0)}</span> • <span class="ltr">${f>=0?"+":""}${f.toFixed(2)}R</span>`+(y?`<br>لو وصلت الهدف تكسب <span class="ltr">${D(Q)}</span>، ولو وصلت الوقف تخسر <span class="ltr">${h(o.riskUsd??0)}</span>. النتيجة تقديرية بسعر التطبيق الحالي.`:`<br>اتقفلت ${ot(o.closedAt)}${o.closeWhy?" — "+M(o.closeWhy):""}`)+`</div><div class="meta">السبب: ${M(o.reason||"—")}`+(o.analysis?`<br>تحليلها: ${M(o.analysis)}`:"")+(o.market?`<br>ظرف السوق: ${M(o.market)}`:"")+"</div>"+(y?`<div class="row" style="margin-top:8px"><div class="field"><label>وقف جديد</label><input id="sl-${o.id}" inputmode="decimal" dir="ltr" value="${m(o.sym,J("edit")&&F?.sl?F.sl:o.sl)}"></div><div class="field"><label>هدف جديد</label><input id="tp-${o.id}" inputmode="decimal" dir="ltr" value="${m(o.sym,J("edit")&&F?.tp?F.tp:o.tp)}"></div></div><div class="row" style="margin-top:8px"><button class="b-gold" data-act="edit" data-id="${o.id}">${J("edit")?"متأكد؟ حفظ":"حفظ التعديل"}</button><button class="b-red btn-close-pos" data-act="close" data-id="${o.id}">${J("close")?"متأكد؟ إقفال":"إقفال الصفقة"}</button></div>`:"")+"</div></details>"}let Ft=`<div class="verdict ${d>.004?"win":d<-.004?"loss":"flat"}" style="margin-top:12px"><div class="vsub">إجمالي ربح/خسارة الصفقات المفتوحة</div><div class="vmain"><span class="ltr">${D(d)}</span></div><div class="vsub">الرصيد حوالي <span class="ltr">${h(t.balanceApprox||0)}</span> • القيمة مع المفتوحة حوالي <span class="ltr">${h((t.balanceApprox||0)+d)}</span></div></div>`;document.activeElement instanceof HTMLInputElement&&i("laylaList").contains(document.activeElement)||(i("laylaList").innerHTML=(Z||'<div class="small" style="margin-top:8px">ما فيش صفقات في التصفية دي.</div>')+Ft)}async function Mt(t){let e="";try{e=(localStorage.getItem(R.laylaUrl)??"").trim()||Kt}catch{}try{let s=await fetch(e,{cache:"no-store"});de(await s.json(),"من الرابط")}catch{t||Y("تعذر جلب ملف الصفقات من الرابط.","err")}}function Ve(){i("btnLaylaImport").onclick=()=>T("laylaFile").click(),T("laylaFile").onchange=()=>{let t=T("laylaFile").files?.[0];if(!t)return;let e=new FileReader;e.onload=()=>{try{de(JSON.parse(String(e.result)),"من ملف")}catch{Y("الملف مش JSON صحيح.","err")}},e.readAsText(t),T("laylaFile").value=""},i("btnLaylaPaste").onclick=()=>{let t=i("laylaPasteBox");t.style.display=t.style.display==="none"?"block":"none"},i("btnLaylaPasteGo").onclick=()=>{try{de(JSON.parse(i("laylaPasteText").value),"من اللصق")}catch{Y("البيانات الملصقة مش JSON صحيح.","err")}},i("btnLaylaUrl").onclick=()=>{let t=T("laylaUrl").value.trim();try{t?localStorage.setItem(R.laylaUrl,t):localStorage.removeItem(R.laylaUrl)}catch{}Y(t?"اتحفظ الرابط، وهيتحدث تلقائيًا كل نص دقيقة.":"اتشال الرابط، وهنرجع للرابط الافتراضي.","ok"),t&&Mt(!1)},i("btnLaylaRefresh").onclick=()=>{Mt(!1)};try{T("laylaUrl").value=localStorage.getItem(R.laylaUrl)??Kt}catch{}document.querySelectorAll("#laylaFilter button").forEach(t=>{t.onclick=()=>{St=t.dataset.f??"all",document.querySelectorAll("#laylaFilter button").forEach(e=>e.classList.toggle("on",e===t)),N()}}),i("laylaSort").onchange=()=>{Jt=i("laylaSort").value,N()},i("btnLaylaRefreshTop").onclick=()=>{Mt(!1)},i("btnLaylaPause").onclick=()=>{if(!Ct){Ct=!0,i("btnLaylaPause").textContent=U.paused?"متأكد؟ تشغيل":"متأكد؟ إيقاف",setTimeout(()=>{Ct=!1,N()},4e3);return}Ct=!1,U.paused=!U.paused,ie(),N(),Y(U.paused?"اتوقفت صفقات ليلى على موبايلك. ابعت إشارة التحكم لليلى عشان توقف الفتح فعليًا.":"اتشغلت صفقات ليلى على موبايلك. ابعت إشارة التحكم لليلى عشان تشغل الفتح فعليًا.","warn")},i("btnLaylaSignal").onclick=async()=>{let t=ls();try{await navigator.clipboard.writeText(t),Y("اتنسخت إشارة التحكم. الصقها لليلى في المحادثة وهي تطبقها فورًا.","ok")}catch{Y(t,"warn")}},i("laylaList").addEventListener("toggle",t=>{let e=t.target,s=parseInt(e.dataset.row??"0",10);s&&(e.open?ce.add(s):ce.delete(s))},!0),i("laylaList").addEventListener("click",t=>{let e=t.target.closest("button[data-act]");if(!e)return;let s=parseInt(e.dataset.id??"0",10);if(e.dataset.act==="close"){if(!(F?.id===s&&F.act==="close")){F={id:s,act:"close"},N(),setTimeout(()=>{F=null,N()},4e3);return}F=null,U.closedIds.includes(s)||U.closedIds.push(s),ie(),N(),Y(`اتقفلت الصفقة #${s} على موبايلك. ابعت إشارة التحكم لليلى عشان تقفلها فعليًا.`,"warn")}else if(e.dataset.act==="edit"){let r=parseFloat(T(`sl-${s}`).value),a=parseFloat(T(`tp-${s}`).value);if(!(r>0)||!(a>0)){Y("اكتب وقف وهدف صحيحين بالأرقام.","err");return}if(!(F?.id===s&&F.act==="edit")){F={id:s,act:"edit",sl:r,tp:a},N(),setTimeout(()=>{F=null,N()},4e3);return}F=null,U.edits[String(s)]={sl:r,tp:a},ie(),N(),Y(`اتعدل وقف وهدف الصفقة #${s} على موبايلك. ابعت إشارة التحكم لليلى عشان تطبقه فعليًا.`,"warn")}}),N(),Mt(!0),setInterval(()=>{Mt(!0)},3e4)}var me=window.OTA_VERSION,pt=window.APP_VERSION;function ye(){try{return(localStorage.getItem(R.updUrl)??"").trim()||Pe}catch{return""}}var fe=null,Dt=null;function st(t,e){i("updBanner").style.display="block",i("updMsg").textContent=t,i("updActions").style.display=e?"flex":"none"}function Ye(){i("updBanner").style.display="none",i("updBarWrap").style.display="none"}function pe(t){i("updBarWrap").style.display="block",i("updBar").style.width=Math.max(0,Math.min(100,t))+"%"}async function ue(t){let e=i("btnUpdCheck");e.classList.add("spin");let s=ye();if(!s){e.classList.remove("spin"),t&&st(`أنت تستخدم أحدث نسخة ${pt}. مصدر التحديث لسه ما اتنشرش على رابط، فالتحقق التلقائي هيشتغل بعد نشره وحفظ رابطه هنا.`,!1);return}t&&st("جارٍ التحقق من التحديثات…",!1);let r="AbortController"in window?new AbortController:null,a=r?setTimeout(()=>r.abort(),2e4):null;try{let c=await fetch(s,{cache:"no-store",signal:r?.signal});if(!c.ok)throw new Error("http "+c.status);let n=await c.json();if(!n||typeof n.version!="number"||!n.ota)throw new Error("manifest");n.version>me?(fe=n,st(`يتوفر تحديث جديد 1.0.0.${n.version}. حدّث الآن للاستمرار بأحدث نسخة.`,!0)):t&&st(`أنت تستخدم أحدث نسخة ${pt}.`,!1)}catch{t&&st(`تعذر التحقق من التحديثات الآن. أنت على النسخة ${pt}، وحاول تاني بعد شوية.`,!1)}finally{a&&clearTimeout(a),e.classList.remove("spin")}}async function cs(){if(!fe?.ota)return;let t=fe,e;try{e=new URL(t.ota,ye()).href}catch{e=t.ota}st(`جارٍ تنزيل التحديث 1.0.0.${t.version}…`,!1),pe(2),Dt="AbortController"in window?new AbortController:null;let s=Dt?setTimeout(()=>Dt?.abort(),6e4):null;try{let r=await fetch(e,{cache:"no-store",signal:Dt?.signal});if(!r.ok)throw new Error("http "+r.status);let a=parseInt(r.headers.get("Content-Length")??"0",10),c;if(!r.body?.getReader)c=await r.text();else{let u=r.body.getReader(),S=[],$=0;for(;;){let x=await u.read();if(x.done)break;S.push(x.value),$+=x.value.length,a>0&&pe(Math.round($/a*100))}c=await new Blob(S).text()}if(!c||c.length<1e4||!c.includes("</html>"))throw new Error("bad ota");let n=c.match(/OTA_VERSION\s*=\s*(\d+)/);if(!n||parseInt(n[1],10)!==t.version)throw new Error("version mismatch");pe(100);let d=window.AndroidBridge;if(d?.saveOta){if(!d.saveOta(c))throw new Error("save failed");st(`اكتمل التحديث إلى 1.0.0.${t.version}. جارٍ إعادة تحميل التطبيق…`,!1),setTimeout(()=>{d.reloadApp?d.reloadApp():location.reload()},700)}else st(`نزل التحديث 1.0.0.${t.version}، لكن تطبيقه بيتم جوه تطبيق الأندرويد بس، مش من المتصفح.`,!1)}catch(r){let a=r instanceof Error&&r.name==="AbortError";st(a?`اتلغى تنزيل التحديث. أنت لسه على النسخة ${pt}.`:`تعذر تنزيل التحديث. أنت لسه على النسخة ${pt}، وحاول تاني بعد شوية.`,!1),i("updBarWrap").style.display="none"}finally{s&&clearTimeout(s)}}function ze(){i("verLine").textContent="الإصدار "+pt,i("updVerLine").textContent=pt,i("btnUpdCheck").onclick=()=>{ue(!0)};try{T("updUrl").value=ye()}catch{}i("btnUpdUrl").onclick=()=>{let e=T("updUrl").value.trim();try{e?localStorage.setItem(R.updUrl,e):localStorage.removeItem(R.updUrl)}catch{}st(e?"اتحفظ رابط مصدر التحديث.":"اتشال رابط مصدر التحديث.",!1),e&&ue(!0)},i("btnUpdGo").onclick=()=>{cs()},i("btnUpdLater").onclick=Ye,i("btnUpdClose").onclick=()=>{try{Dt?.abort()}catch{}Ye()};let t=null;try{t=localStorage.getItem(R.whatsNewSeen)}catch{}t!==String(me)&&(i("wnTitle").textContent="ما الجديد في "+pt,i("wnList").innerHTML=Me.map(e=>`<li>✔️ ${e}</li>`).join(""),i("whatsNew").style.display="flex"),i("btnWnOk").onclick=()=>{try{localStorage.setItem(R.whatsNewSeen,String(me))}catch{}i("whatsNew").style.display="none"},setTimeout(()=>{ue(!1)},2500)}function Ut(t,e){let s=[],r=0;for(let a=0;a<t.length;a++)r+=t[a],a>=e&&(r-=t[a-e]),s.push(a>=e-1?r/e:null);return s}function ge(t,e){let s=new Array(t.length).fill(null);if(t.length<e)return s;let r=2/(e+1),a=0;for(let c=0;c<e;c++)a+=t[c];a/=e,s[e-1]=a;for(let c=e;c<t.length;c++)s[c]=t[c]*r+s[c-1]*(1-r);return s}function be(t,e=14){let s=new Array(t.length).fill(null);if(t.length<=e)return s;let r=0,a=0;for(let c=1;c<=e;c++){let n=t[c]-t[c-1];n>0?r+=n:a-=n}r/=e,a/=e,s[e]=a===0?100:100-100/(1+r/a);for(let c=e+1;c<t.length;c++){let n=t[c]-t[c-1];r=(r*(e-1)+(n>0?n:0))/e,a=(a*(e-1)+(n<0?-n:0))/e,s[c]=a===0?100:100-100/(1+r/a)}return s}function he(t){let e=ge(t,12),s=ge(t,26),r=t.map((d,u)=>e[u]!=null&&s[u]!=null?e[u]-s[u]:null),a=r.findIndex(d=>d!=null),c=new Array(t.length).fill(null),n=new Array(t.length).fill(null);if(a>=0){let d=ge(r.slice(a),9);for(let u=0;u<d.length;u++)c[a+u]=d[u],d[u]!=null&&(n[a+u]=r[a+u]-d[u])}return{macd:r,signal:c,hist:n}}function Yt(t){return{body:Math.abs(t.c-t.o),range:Math.max(t.h-t.l,1e-12),upper:t.h-Math.max(t.o,t.c),lower:Math.min(t.o,t.c)-t.l,bull:t.c>t.o,bear:t.c<t.o}}function ds(t){let e=[];if(!t.length)return e;let s=t.length-1,r=t[s],a=Yt(r),c=(n,d)=>{e.push({name:n,dir:d})};if(a.body<=.1*a.range?c("دوجي (تردد)","neutral"):a.body>=.9*a.range&&c(a.bull?"ماروبوزو صاعد":"ماروبوزو هابط",a.bull?"bull":"bear"),a.body>0&&a.lower>=2*a.body&&a.upper<=.5*a.body&&c("مطرقة (انعكاس صاعد محتمل)","bull"),a.body>0&&a.upper>=2*a.body&&a.lower<=.5*a.body&&c("نجمة إطلاق (انعكاس هابط محتمل)","bear"),a.body>.1*a.range&&a.body<=.3*a.range&&a.upper>a.body&&a.lower>a.body&&c("قمة دوّارة (تردد)","neutral"),s>=1){let n=t[s-1],d=Yt(n);d.bear&&a.bull&&r.o<=n.c&&r.c>=n.o&&c("ابتلاع صاعد","bull"),d.bull&&a.bear&&r.o>=n.c&&r.c<=n.o&&c("ابتلاع هابط","bear")}if(s>=2){let n=t[s-2],d=t[s-1],u=Yt(n),S=Yt(d);u.bear&&S.body<=.3*u.body&&a.bull&&r.c>(n.o+n.c)/2&&c("نجمة صباح (انعكاس صاعد)","bull"),u.bull&&S.body<=.3*u.body&&a.bear&&r.c<(n.o+n.c)/2&&c("نجمة مساء (انعكاس هابط)","bear")}return e}function ve(t){let e=t.map(u=>u.c),s=Ut(e,20),r=Ut(e,50),a=be(e,14),c=he(e),n=e.length-1,d={close:e[n],sma20:s[n],sma50:r[n],rsi:a[n],macd:c.macd[n],signal:c.signal[n],hist:c.hist[n],patterns:ds(t),score:0,bias:"محايد"};d.sma20!=null&&(d.score+=d.close>d.sma20?1:-1),d.sma20!=null&&d.sma50!=null&&(d.score+=d.sma20>d.sma50?1:-1),d.hist!=null&&Math.abs(d.hist)>Math.abs(d.close)*1e-6&&(d.score+=d.hist>0?1:-1),d.rsi!=null&&(d.rsi>=70?d.score-=1:d.rsi<=30&&(d.score+=1));for(let u of d.patterns)u.dir==="bull"?d.score+=1:u.dir==="bear"&&(d.score-=1);return d.bias=d.score>=2?"صاعد":d.score<=-2?"هابط":"محايد",d}var z=60,Et=-1,It=!1;function Ke(t){It=t,lt()}function Ge(){z=Math.max(20,z-15),lt()}function Xe(){z=Math.min(120,z+15),lt()}function Se(){let t=qt();if(t.length<30)return"";let e=ve(t),s=e.patterns.length?e.patterns.map(r=>r.name).join("، "):"لا نمط واضح في آخر شمعة";return`${g} (${et==="daily"?"يومي حقيقي":"لحظي محاكاة"}): الاتجاه ${e.bias}، إغلاق ${m(g,e.close)}`+(e.sma20!=null?`، متوسط20 ${m(g,e.sma20)}`:"")+(e.sma50!=null?`، متوسط50 ${m(g,e.sma50)}`:"")+(e.rsi!=null?`، RSI ${e.rsi.toFixed(1)}`:"")+(e.hist!=null?`، MACD hist ${e.hist.toFixed(5)}`:"")+`، النمط: ${s}`}function $e(t,e,s,r,a,c,n,d){t.fillStyle=c,t.beginPath(),t.moveTo(e+4,s),t.lineTo(e+r-4,s),t.quadraticCurveTo(e+r,s,e+r,s+4),t.lineTo(e+r,s+a-4),t.quadraticCurveTo(e+r,s+a,e+r-4,s+a),t.lineTo(e+4,s+a),t.quadraticCurveTo(e,s+a,e,s+a-4),t.lineTo(e,s+4),t.quadraticCurveTo(e,s,e+4,s),t.closePath(),t.fill(),t.fillStyle=n,t.font="700 10px system-ui",t.fillText(d,e+5,s+a-4)}function lt(){let t=i("chart"),e=qt(),s=e.slice(-z),r=window.devicePixelRatio||1,a=t.clientWidth,c=It?346:260;if(t.style.height=c+"px",a===0)return;(t.width!==Math.round(a*r)||t.height!==Math.round(c*r))&&(t.width=Math.round(a*r),t.height=Math.round(c*r));let n=t.getContext("2d");if(!n)return;n.setTransform(r,0,0,r,0,0);let d=n.createLinearGradient(0,0,0,c);if(d.addColorStop(0,"#0A101A"),d.addColorStop(1,"#070B11"),n.fillStyle=d,n.fillRect(0,0,a,c),s.length<5){n.fillStyle="#8494A7",n.font="600 13px system-ui",n.fillText(et==="daily"?"جارٍ جلب الشموع اليومية…":"لا بيانات بعد",14,28);return}let u=e.map(f=>f.c),S=Ut(u,20).slice(-z),$=Ut(u,50).slice(-z),x=be(u,14).slice(-z),E=he(u),ct=E.macd.slice(-z),l=E.signal.slice(-z),O=E.hist.slice(-z),b=-1e18,v=1e18;for(let f of s)b=Math.max(b,f.h),v=Math.min(v,f.l);if(It)for(let f of[...S,...$])f!=null&&(b=Math.max(b,f),v=Math.min(v,f));let ut=(b-v)*.1||b*.001;b+=ut,v-=ut;let nt=56,L=a-nt,H=12,at=It?182:c-24,dt=204,xt=54,rt=270,B=66,gt=s.length,_=L/gt,I=Math.max(2.4,Math.min(10,_*.64)),Z=f=>H+(b-f)/(b-v)*at;n.save(),n.strokeStyle="rgba(148,163,184,0.10)",n.setLineDash([3,4]),n.font="600 10px system-ui";let Ft=4;for(let f=0;f<=Ft;f++){let k=b-(b-v)*f/Ft,C=Math.round(Z(k))+.5;n.beginPath(),n.moveTo(0,C),n.lineTo(L,C),n.stroke(),n.fillStyle="#6E8098",n.fillText(m(g,k),L+5,C+3)}for(let f=1;f<4;f++){let k=Math.round(L*f/4)+.5;n.beginPath(),n.moveTo(k,H),n.lineTo(k,H+at),n.stroke()}n.restore(),n.strokeStyle="rgba(148,163,184,0.14)",n.beginPath(),n.moveTo(L+.5,0),n.lineTo(L+.5,c),n.stroke(),s.forEach((f,k)=>{let C=k*_+_/2,W=f.c>=f.o?"#10D88A":"#F44369";n.strokeStyle=W,n.fillStyle=W,f.noWick||(n.lineWidth=1.2,n.beginPath(),n.moveTo(C,Z(f.h)),n.lineTo(C,Z(f.l)),n.stroke());let G=Z(Math.max(f.o,f.c)),J=Z(Math.min(f.o,f.c)),ht=Math.max(1.8,J-G);n.fillRect(C-I/2,G,I,ht)});let kt=s[s.length-1],o=kt.c>=kt.o,y=o?"#10D88A":"#F44369",A=Z(kt.c);n.save(),n.strokeStyle=o?"rgba(16,216,138,0.55)":"rgba(244,67,105,0.55)",n.setLineDash([4,3]),n.beginPath(),n.moveTo(0,A),n.lineTo(L,A),n.stroke(),n.restore(),$e(n,L+2,Math.max(2,Math.min(H+at-14,A-8)),nt-4,16,y,o?"#03190E":"#FFFFFF",m(g,kt.c));let q=(f,k,C,Q,W,G)=>{n.strokeStyle=k,n.lineWidth=1.5,n.beginPath();let J=!1;f.forEach((ht,es)=>{if(ht==null)return;let we=es*_+_/2,Le=C+(G-ht)/(G-W)*Q;J?n.lineTo(we,Le):(n.moveTo(we,Le),J=!0)}),n.stroke(),n.lineWidth=1};if(It){q(S,"#38BDF8",H,at,v,b),q($,"#E5BE53",H,at,v,b),$e(n,6,5,42,15,"rgba(56,189,248,0.16)","#38BDF8","SMA20"),$e(n,52,5,42,15,"rgba(229,190,83,0.16)","#E5BE53","SMA50"),n.strokeStyle="rgba(148,163,184,0.14)",n.beginPath(),n.moveTo(0,dt-4),n.lineTo(a,dt-4),n.stroke(),n.fillStyle="#8494A7",n.font="700 10px system-ui",n.fillText("RSI(14)",6,dt+10);for(let C of[30,70]){let Q=dt+(100-C)/100*xt;n.save(),n.strokeStyle="rgba(148,163,184,0.14)",n.setLineDash([2,3]),n.beginPath(),n.moveTo(0,Q),n.lineTo(L,Q),n.stroke(),n.restore(),n.fillStyle="#6E8098",n.fillText(String(C),L+6,Q+3)}q(x,"#C084FC",dt,xt,0,100),n.strokeStyle="rgba(148,163,184,0.14)",n.beginPath(),n.moveTo(0,rt-4),n.lineTo(a,rt-4),n.stroke();let f=[...ct,...l].filter(C=>C!=null),k=Math.max(...f.map(Math.abs),1e-9);n.fillStyle="#8494A7",n.fillText("MACD(12,26,9)",6,rt+10),O.forEach((C,Q)=>{if(C==null)return;let W=Q*_+_/2,G=rt+B/2,J=G-C/k*(B/2-4);n.fillStyle=C>=0?"rgba(16,216,138,0.48)":"rgba(244,67,105,0.48)",n.fillRect(W-I/2,Math.min(G,J),I,Math.max(1,Math.abs(G-J)))}),q(ct,"#38BDF8",rt,B,-k,k),q(l,"#F472B6",rt,B,-k,k)}if(Et>=0&&Et<s.length){let f=Et*_+_/2,k=Z(s[Et].c);n.save(),n.strokeStyle="rgba(229,190,83,0.65)",n.setLineDash([3,3]),n.beginPath(),n.moveTo(f,4),n.lineTo(f,H+at+4),n.moveTo(0,k),n.lineTo(L,k),n.stroke(),n.restore(),n.fillStyle="rgba(229,190,83,0.25)",n.beginPath(),n.arc(f,k,6.5,0,Math.PI*2),n.fill(),n.fillStyle="#E5BE53",n.beginPath(),n.arc(f,k,3.2,0,Math.PI*2),n.fill()}i("taLine").textContent=Se()||"بيانات غير كافية للتحليل بعد.";let bt=ve(e);i("patternLine").textContent="أنماط آخر شمعة: "+(bt.patterns.length?bt.patterns.map(f=>f.name).join("، "):"لا نمط أساسي واضح")+` • الميل العام: ${bt.bias} (نقاط ${bt.score}) — إشارة مساعدة فقط، لا وعد بنتيجة.`}function Ze(){let t=i("chart"),e=s=>{let r=t.getBoundingClientRect(),a=qt().slice(-z);if(!a.length)return;let c=r.width-56,n=Math.floor((s-r.left)/c*a.length);n=Math.max(0,Math.min(a.length-1,n)),Et=n,lt();let d=a[n];i("crossLine").innerHTML=(d.date?M(d.date)+" • ":"")+`فتح <span class="ltr">${m(g,d.o)}</span> • إغلاق <span class="ltr">${m(g,d.c)}</span>`+(d.noWick?" • بلا فتائل في المصدر":` • أعلى <span class="ltr">${m(g,d.h)}</span> • أدنى <span class="ltr">${m(g,d.l)}</span>`)};t.addEventListener("touchstart",s=>{s.touches[0]&&e(s.touches[0].clientX)},{passive:!0}),t.addEventListener("touchmove",s=>{s.touches[0]&&e(s.touches[0].clientX)},{passive:!0}),t.addEventListener("click",s=>e(s.clientX))}function xe(t){return!!_t[t]}var Rt="market",Ot=new Set,ke=t=>`<div class="mt-head"><span>العملة</span><span>دخول→${t}</span><span>وقف</span><span>هدف</span><span>النتيجة</span></div>`,Te=(t,e,s)=>`<span class="mt-sym">${M(t.replace("/",""))}<span class="${e==="buy"?"up":"dn"}">${e==="buy"?"▲":"▼"}</span><small>${s.toFixed(2).replace(/^0/,"")}</small></span>`,it=(t,e,s="")=>`<div class="poscell"><span>${t}</span><b class="${s}">${e}</b></div>`,ps={"EUR/USD":"يورو / دولار","GBP/USD":"جنيه إسترليني / دولار","USD/JPY":"دولار / ين ياباني","USD/CHF":"دولار / فرنك سويسري","AUD/USD":"دولار أسترالي / دولار","USD/CAD":"دولار / دولار كندي","NZD/USD":"دولار نيوزيلندي / دولار"};function X(t){return ps[t]??t}function K(t,e=""){let s=i("msg");s.textContent=t,s.className="msg "+e}function us(){let t=g,e=w[t],s=P(t),r=0;for(let n=0;n<t.length;n++)r+=t.charCodeAt(n)*(n+3);let a=n=>{let d=Math.sin(r*97+n*131+Math.floor(e/s))*1e4;return d-Math.floor(d)},c=n=>{let d=[],u=0;for(let $=1;$<=8;$++){let x=.4+a(n==="ask"?$:$+40)*4.6;d.push(x),x>u&&(u=x)}return(n==="ask"?[8,7,6,5,4,3,2,1]:[1,2,3,4,5,6,7,8]).map($=>{let x=e+(n==="ask"?$:-$)*s*1.6;return`<div class="ob-row ${n==="ask"?"ob-ask":"ob-bid"}"><i style="width:${Math.round(d[$-1]/u*100)}%"></i><span>${m(t,x)}</span><span>${d[$-1].toFixed(2)}</span></div>`}).join("")};i("obAsks").innerHTML=c("ask"),i("obBids").innerHTML=c("bid"),i("obSpread").textContent=`${m(t,e)}  •  spread 1.0 pip (sim)`}function j(t=!1){Tt();let e=ne();i("stBalance").textContent=h(p.balance),i("stEquity").textContent=h(wt());let s=i("stFloat");s.textContent=(e>.005?"+":"")+h(e),s.className=e>.005?"up":e<-.005?"dn":"";let r=i("stDay"),a=ae();r.textContent=(a>.005?"+":"")+h(a),r.className="ltr "+(a<-.005?"dn":"up");let c=i("stWeek"),n=re();c.textContent=(n>.005?"+":"")+h(n),c.className="ltr "+(n<-.005?"dn":"up"),i("stOpen").textContent=`${p.open.length} / ${5}`,i("limitsLine").textContent=`حماية الحساب: حد يومي ${h(.015*p.dayStart)} • حد أسبوعي ${h(.04*p.weekStart)}.`+(Lt()?` ⛔ ${Lt()}`:""),i("pairs").innerHTML=V.map(l=>{let O=w[l.sym],b=(O-l.fallback)/l.fallback*100,v=b>=0?"up":"dn";return`<div class="chip${g===l.sym?" sel":""}" data-sym="${l.sym}"><div class="nm">${X(l.sym)}</div><div class="sym">${l.sym}</div><div class="pr ${v}">${m(l.sym,O)}</div><div class="chg ${v}">${b>=0?"+":""}${b.toFixed(2)}%</div></div>`}).join("");let d=w[g],u=(d-tt(g).fallback)/tt(g).fallback*100;i("phSym").textContent=g,i("phName").textContent=X(g);let S=i("phPrice");S.textContent=m(g,d),S.className="bigprice "+(u>=0?"up":"dn"),i("phChg").innerHTML=`<span class="ltr ${u>=0?"up":"dn"}">${u>=0?"+":"-"}${Math.abs(u).toFixed(2)}%</span> عن المرجع`,us();let $=i("inPair").value||g,x=parseFloat(T("inSL").value)||0;if(x>0){let l=oe($,x);i("riskLine").textContent=l.lot>=.01?`أقصى خسارة للصفقة ≈ ${h(l.actualRisk)} • الحجم تلقائي (${l.lot.toFixed(2)} لوت).`:"وقف الخسارة واسع على رصيدك — قلّل عدد النقاط شوية."}i("openList").innerHTML=p.open.length?ke("حالي")+p.open.map(l=>{let O=At(l),b=jt(l,O),v=b>.004?"up":b<-.004?"dn":"warn",ut=b>.004?" is-up":b<-.004?" is-dn":"",nt=(b>.004?"+":"")+h(b);return`<details class="mt${ut}" data-row="o${l.id}"${Ot.has("o"+l.id)?" open":""}><summary class="mt-row" aria-label="صفقة ${M(l.sym)} ${l.side==="buy"?"شراء":"بيع"} النتيجة ${nt}">`+Te(l.sym,l.side,l.lot)+`<span class="mt-px">${m(l.sym,l.entry)}→${m(l.sym,O)}</span><span class="mt-sl">${m(l.sym,l.sl)}</span><span class="mt-tp">${m(l.sym,l.tp)}</span><span class="mt-pl ${v}">${nt}<span class="mt-chev">▾</span></span></summary><div class="mt-detail"><div class="poshead"><b>${X(l.sym)} <span class="ltr" style="color:var(--mut);font-size:12px">${l.lot.toFixed(2)} لوت</span></b><span class="sidebadge ${l.side}">${l.side==="buy"?"شراء ▲":"بيع ▼"}</span></div><div class="posgrid">`+it("سعر الدخول",m(l.sym,l.entry))+it("السعر الحالي",m(l.sym,O),v)+it("النتيجة",nt,v)+it("الوقف",m(l.sym,l.sl),"dn")+it("الهدف",m(l.sym,l.tp),"up")+it("أقصى خسارة",h(l.risk))+`</div><div class="meta">اتفتحت ${ot(l.openedAt)}<br>سببك: ${M(l.reason)}</div><button class="b-gold" style="width:100%" data-close="${l.id}">إقفال الآن</button></div></details>`}).join(""):'<div class="small">لسه ما فتحتش صفقات. اختر عملة ودوس «شراء» أو «بيع» فوق.</div>',i("pendingList").innerHTML=p.pending.length?ke("تنفيذ")+p.pending.map(l=>{let O=l.side==="buy"?1:-1,b=l.trigger-O*l.slPips*P(l.sym),v=l.trigger+O*l.tpPips*P(l.sym);return`<details class="mt is-pend" data-row="p${l.id}"${Ot.has("p"+l.id)?" open":""}><summary class="mt-row" aria-label="أمر منتظر ${M(l.sym)} عند ${m(l.sym,l.trigger)}">`+Te(l.sym,l.side,l.lot)+`<span class="mt-px">${m(l.sym,w[l.sym])}→${m(l.sym,l.trigger)}</span><span class="mt-sl">${m(l.sym,b)}</span><span class="mt-tp">${m(l.sym,v)}</span><span class="mt-pl warn">منتظر<span class="mt-chev">▾</span></span></summary><div class="mt-detail"><div class="meta">${X(l.sym)} — ${l.side==="buy"?"شراء":"بيع"} عند سعر <span class="ltr">${m(l.sym,l.trigger)}</span>، هيتنفذ لوحده لما السعر يوصل هناك<br>سببك: ${M(l.reason)}</div><button class="b-ghost" style="width:100%" data-cancel="${l.id}">إلغاء الأمر</button></div></details>`}).join(""):'<div class="small">ما فيش أوامر منتظرة.</div>';let E=je();i("judgeLine").textContent=E.n>=150?`كملت ${150} صفقة — دي أرقام الحكم الحقيقي على التجربة.`:`خلصت ${E.n} صفقة من ${150}. الحكم الحقيقي بعد ما تكملهم، والأرقام دلوقتي مبدئية.`,i("judgeBar").style.width=Math.min(100,E.n/150*100)+"%";let ct=[[String(E.n),"صفقات مقفولة"],[h(E.net),"الصافي"],[E.winRate.toFixed(0)+"%","نسبة الكسب"],[h(E.avgWin),"متوسط الربح"],[h(E.avgLoss),"متوسط الخسارة"],[E.pf===1/0?"∞":E.pf.toFixed(2),"عامل الربح"],[E.avgR.toFixed(2)+"R","متوسط R"],[(p.maxDD*100).toFixed(1)+"%","أكبر تراجع"],[h(p.balance-1024.6),"من البداية"]];i("statsGrid").innerHTML=ct.map(l=>`<div class="stat"><b>${l[0]}</b><span>${l[1]}</span></div>`).join(""),i("logEmpty").style.display=p.closed.length?"none":"block",i("logBody").innerHTML=p.closed.length?ke("إقفال")+p.closed.slice().reverse().map(l=>{let O=l.pl>.004?"up":l.pl<-.004?"dn":"warn",b=l.pl>.004?" is-up":l.pl<-.004?" is-dn":"",v=(l.pl>.004?"+":"")+h(l.pl);return`<details class="mt${b}" data-row="c${l.id}"${Ot.has("c"+l.id)?" open":""}><summary class="mt-row" aria-label="صفقة مقفولة ${M(l.sym)} النتيجة ${v}">`+Te(l.sym,l.side,l.lot)+`<span class="mt-px">${m(l.sym,l.entry)}→${m(l.sym,l.exit)}</span><span class="mt-sl">${l.sl!=null?m(l.sym,l.sl):"—"}</span><span class="mt-tp">${l.tp!=null?m(l.sym,l.tp):"—"}</span><span class="mt-pl ${O}">${v}<span class="mt-chev">▾</span></span></summary><div class="mt-detail"><div class="poshead"><b>#${l.id} ${X(l.sym)}</b><span class="sidebadge ${l.side}">${l.side==="buy"?"شراء ▲":"بيع ▼"}</span></div><div class="posgrid">`+it("الدخول",m(l.sym,l.entry))+it("الإقفال",m(l.sym,l.exit))+it("النتيجة",`${v} (${l.r>=0?"+":""}${l.r.toFixed(2)}R)`,O)+`</div><div class="meta">اتفتحت ${ot(l.openedAt)} • اتقفلت ${ot(l.closedAt)} — ${M(l.why)}<br>سببك: ${M(l.reason)}</div></div></details>`}).join(""):"",t&&(et==="daily"&&!xe(g)?Nt("daily"):lt())}async function Ae(){i("srcLine").textContent="جارٍ جلب الأسعار المرجعية…";try{let t=await Ee();i("srcLine").textContent=`السعر المرجعي الحقيقي آخر تحديث: ${t}، والحركة بين التحديثات تجريبية.`,Pt(),j(!0)}catch{i("srcLine").textContent="ما قدرناش نجيب الأسعار الحقيقية (الإنترنت؟) — الأسعار اللي شايفها تجريبية دلوقتي.",j(!0)}}async function Nt(t){if(Re(t),i("btnTfDaily").className=t==="daily"?"on":"",i("btnTfSim").className=t==="sim"?"on":"",t==="daily"&&!xe(g)){i("taLine").textContent=`جارٍ جلب شموع ${X(g)} اليومية…`;try{await Ne(g)}catch{i("taLine").textContent="ما قدرناش نجيب الشموع اليومية (الإنترنت؟) — جرّب «دلوقتي (محاكاة)»."}}lt()}function Qe(t){let e=i("inPair").value,s=qe({sym:e,side:t,type:Rt,slPips:parseFloat(T("inSL").value),tpPips:parseFloat(T("inTP").value),reason:T("inReason").value,trigger:parseFloat(T("inPrice").value)});if(j(!0),!s.ok){K(s.message,"err");return}if(s.message.startsWith("pending:")){let r=parseFloat(T("inPrice").value);K(`تمام، هن${t==="buy"?"شتري":"بيع"} ${X(e)} لما السعر يوصل ${m(e,r)}. هتلاقيه في «متقدم» تحت أوامر منتظرة.`,"ok")}else{let[,,,r]=s.message.split(":");K(`اتفتحت صفقتك: ${t==="buy"?"شراء":"بيع"} ${X(e)}، وأقصى خسارة فيها حوالي ${h(Number(r))}. هتلاقيها تحت في «صفقاتك المفتوحة».`,"ok")}}function ts(){let t=i("inPair");t.innerHTML=V.map(e=>`<option value="${e.sym}">${e.sym}</option>`).join(""),t.value=g,t.onchange=()=>{Zt(t.value),j(!0)},document.querySelectorAll("[data-goto]").forEach(e=>{e.onclick=()=>{i(e.dataset.goto).scrollIntoView({behavior:"smooth",block:"start"})}}),i("pairs").addEventListener("click",e=>{let s=e.target.closest("[data-sym]");s&&(Zt(s.dataset.sym),t.value=g,j(!0))});for(let e of["openList","pendingList","logBody"])i(e).addEventListener("toggle",s=>{let r=s.target,a=r.dataset.row??"";a&&(r.open?Ot.add(a):Ot.delete(a))},!0);i("openList").addEventListener("click",e=>{let s=e.target.closest("[data-close]");if(!s)return;let r=$t(parseInt(s.dataset.close,10),"إقفال يدوي");j(!0),r&&K(`اتقفلت صفقة ${X(r.sym)} بنتيجة ${h(r.pl)}.`,r.pl>=0?"ok":"warn")}),i("pendingList").addEventListener("click",e=>{let s=e.target.closest("[data-cancel]");s&&(We(parseInt(s.dataset.cancel,10)),j(!0),K("اتلغى الأمر المنتظر.","ok"))}),T("inSL").oninput=()=>j(),i("btnBuy").onclick=()=>Qe("buy"),i("btnSell").onclick=()=>Qe("sell"),i("btnRefresh").onclick=()=>{Ae()},i("btnTick").onclick=e=>{Ue(!vt),e.currentTarget.textContent=vt?"إيقاف":"تشغيل"},i("btnManual").onclick=()=>{let e=parseFloat(T("manualPrice").value);if(!(e>0)){K("اكتب سعرًا يدويًا صحيحًا للزوج المختار.","err");return}Bt(g,e),i("srcLine").textContent=`سعر ${X(g)} مضبوط بإيدك دلوقتي (${m(g,e)}) — ده سعر تجريبي منك.`,Pt(),j(!0),K(`اتثبت سعر ${X(g)} بإيدك.`,"ok")},i("btnExport").onclick=()=>{let e=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),demo:!0,state:p},null,2)],{type:"application/json"}),s=document.createElement("a");s.href=URL.createObjectURL(e),s.download="paper-trading-log.json",s.click(),setTimeout(()=>URL.revokeObjectURL(s.href),2e3)},i("btnReset").onclick=()=>{confirm(`تصفير التجربة والرجوع لرصيد ${h(1024.6)} وحذف السجل؟`)&&(He(),j(!0),N(),K("اتصفّرت التجربة.","ok"))},document.querySelectorAll("#orderTabs button").forEach(e=>{e.onclick=()=>{Rt=e.dataset.type,document.querySelectorAll("#orderTabs button").forEach(s=>{s.className=s===e?"on":""}),i("priceField").style.display=Rt==="market"?"none":"block",i("priceLabel").textContent=Rt==="limit"?"ننفذ لما السعر يوصل لكام؟":"ننفذ لما السعر يكسر كام؟",Rt!=="market"&&(T("inPrice").value=m(g,w[g]))}}),i("btnTfDaily").onclick=()=>{Nt("daily")},i("btnTfSim").onclick=()=>{Nt("sim")},i("btnZoomIn").onclick=Ge,i("btnZoomOut").onclick=Xe,i("btnAnalyze").onclick=()=>{let e=Se();if(!e){K("التحليل لسه بيتحمل — استنى لحظة وجرّب تاني.","warn");return}t.value=g,T("inReason").value=e,K("اتكتب التحليل في خانة السبب فوق — راجعه قبل ما تفتح أي صفقة.","ok")},i("btnAdvanced").onclick=()=>{let e=i("advanced"),s=e.style.display==="none";e.style.display=s?"block":"none",i("btnAdvanced").textContent=s?"إخفاء المتقدم":"متقدم",Ke(s),s&&e.scrollIntoView({behavior:"smooth",block:"start"})},Ze()}ts();Ve();ze();Tt();j(!0);Ae();Nt("daily");setInterval(()=>{if(!vt)return;Ie(),Oe();let t=Pt();j(et==="sim"),et==="sim"&&lt(),N();for(let e of t)K(e,"ok")},2e3);})();
+<script>var OTA_VERSION=13;var APP_VERSION="1.0.0.13";</script>
+<script>"use strict";(()=>{var zt="https://dataa7.github.io/prep3-models-update/paper-trading/layla-trades.json",Le="https://dataa7.github.io/prep3-models-update/paper-trading/manifest.json",J=[{sym:"EUR/USD",base:"EUR",quote:"USD",fallback:1.085},{sym:"GBP/USD",base:"GBP",quote:"USD",fallback:1.273},{sym:"USD/JPY",base:"USD",quote:"JPY",fallback:157.2},{sym:"USD/CHF",base:"USD",quote:"CHF",fallback:.885},{sym:"AUD/USD",base:"AUD",quote:"USD",fallback:.655},{sym:"USD/CAD",base:"USD",quote:"CAD",fallback:1.395},{sym:"NZD/USD",base:"NZD",quote:"USD",fallback:.605}],Me=["شكل جديد مختلف وأسهل: شاشة أنضف وأوضح، وكل حاجة في مكانها من أول نظرة.","كل صفقة سطر واحد، والمس السطر عشان تشوف التفاصيل والسبب والتحليل والتحكم.","حكم الجولة الحالية منفصل عن النتيجة الكلية، وكل واحدة بأرقامها قدامك."],R={state:"paperTradingV1",layla:"laylaTradesV1",laylaUrl:"laylaTradesUrl",laylaControl:"laylaControlV1",updUrl:"updManifestUrl",whatsNewSeen:"whatsNewSeen"};function Z(t){return J.find(e=>e.sym===t)??J[0]}function M(t){return t.includes("JPY")?.01:1e-4}function ts(t){return t.includes("JPY")?3:5}function m(t,e){return Number(e).toFixed(ts(t))}function v(t){let e=Math.abs(t)<.005?0:t;return(e<0?"-":"")+"$"+Math.abs(e).toFixed(2)}function nt(t){if(!t)return"—";let e=new Date(t);return isNaN(e.getTime())?t:e.toLocaleString("ar-EG",{day:"numeric",month:"numeric",hour:"numeric",minute:"2-digit"})}function P(t){return String(t).replace(/[&<>"']/g,e=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[e])}function Nt(t=new Date){return`${t.getFullYear()}-${t.getMonth()+1}-${t.getDate()}`}function Kt(t=new Date){let e=new Date(t.getFullYear(),t.getMonth(),t.getDate()),s=(e.getDay()+6)%7;return e.setDate(e.getDate()-s),Nt(e)}function i(t){let e=document.getElementById(t);if(!e)throw new Error("missing element: "+t);return e}function T(t){return i(t)}var w={},Ce={},bt=!0,g="EUR/USD",Gt=!1;for(let t of J)w[t.sym]=t.fallback,Ce[t.sym]=t.fallback;function Xt(t){g=t}function De(t){bt=t}function Ht(t,e){Ce[t]=w[t],w[t]=e}async function Ue(){let e=await(await fetch("https://open.er-api.com/v6/latest/USD",{cache:"no-store"})).json();if(e.result!=="success"||!e.rates)throw new Error("bad ref");for(let s of J){let r=s.base==="USD"?e.rates[s.quote]:1/(e.rates[s.base]??NaN);r&&isFinite(r)&&Ht(s.sym,r)}return Gt=!0,e.time_last_update_utc??""}function Ee(){for(let t of J){let e=M(t.sym),s=(Math.random()-.5)*2.4*e;Ht(t.sym,Math.max(e,w[t.sym]+s))}}var Q="daily";function Ie(t){Q=t}var Bt={},Zt={},Pe=0;function es(t){let e=M(t),s=w[t],r=[];for(let a=0;a<60;a++){let c=s,n=s+(Math.random()-.5)*6*e;r.push({o:c,c:n,h:Math.max(c,n)+Math.random()*2*e,l:Math.min(c,n)-Math.random()*2*e}),s=n}Zt[t]=r}for(let t of J)es(t.sym);function Re(){let t=Date.now(),e=t-Pe>=3e4;e&&(Pe=t);for(let s of J){let r=Zt[s.sym],a=w[s.sym];if(e)r.push({o:a,c:a,h:a,l:a}),r.length>90&&r.shift();else{let c=r[r.length-1];c.c=a,a>c.h&&(c.h=a),a<c.l&&(c.l=a)}}}async function Fe(t){let e=Z(t),s=x=>x.toISOString().slice(0,10),r=new Date,a=new Date(Date.now()-260*864e5),c=`https://api.frankfurter.dev/v1/${s(a)}..${s(r)}?base=${e.base}&symbols=${e.quote}`,d=await(await fetch(c,{cache:"no-store"})).json();if(!d.rates)throw new Error("bad daily");let u=[],S=null;for(let x of Object.keys(d.rates).sort()){let $=d.rates[x][e.quote];$&&$>0&&(S!=null&&u.push({date:x,o:S,c:$,h:Math.max(S,$),l:Math.min(S,$),noWick:!0}),S=$)}return Bt[t]=u,u}function _t(){return Q==="daily"?Bt[g]??[]:Zt[g]??[]}function Qt(){return{balance:1024.6,open:[],pending:[],closed:[],seq:0,dayKey:Nt(),dayStart:1024.6,weekKey:Kt(),weekStart:1024.6,peak:1024.6,maxDD:0}}function ns(){try{let t=JSON.parse(localStorage.getItem(R.state)??"null");return!t||typeof t.balance!="number"?Qt():(Array.isArray(t.pending)||(t.pending=[]),Array.isArray(t.open)||(t.open=[]),Array.isArray(t.closed)||(t.closed=[]),t)}catch{return Qt()}}var p=ns();function ft(){try{localStorage.setItem(R.state,JSON.stringify(p))}catch{}}function Ne(){p=Qt(),ft()}function St(){let t=Nt(),e=Kt(),s=!1;p.dayKey!==t&&(p.dayKey=t,p.dayStart=p.balance,s=!0),p.weekKey!==e&&(p.weekKey=e,p.weekStart=p.balance,s=!0),s&&ft()}function He(t,e){let s=Z(t),r=M(t);return s.quote==="USD"?r*1e5:r*1e5/e}function Be(t,e){let s=1/2*M(t);return e==="buy"?w[t]+s:w[t]-s}function xt(t){let e=1/2*M(t.sym);return t.side==="buy"?w[t.sym]-e:w[t.sym]+e}function Wt(t,e){let s=t.side==="buy"?1:-1;return(e-t.entry)*s/M(t.sym)*He(t.sym,e)*t.lot}function se(){return p.open.reduce((t,e)=>t+Wt(e,xt(e)),0)}function kt(){return p.balance+se()}function ne(){return kt()-p.dayStart}function ae(){return kt()-p.weekStart}function Tt(){return ne()<=-.015*p.dayStart?"وصلت حد الخسارة اليومي 1.5% — ممنوع صفقات جديدة اليوم.":ae()<=-.04*p.weekStart?"وصلت حد الخسارة الأسبوعي 4% — أوقف وراجع الخطة قبل أي صفقة جديدة.":""}function re(t,e){let s=p.balance*.005,r=e*He(t,w[t]),a=r>0?Math.floor(s/r*100)/100:0;return{lot:a,riskUsd:s,actualRisk:a*r}}function _e(t){if(St(),p.open.length>=5)return{ok:!1,message:"أقصى خمس صفقات مفتوحة في نفس الوقت."};let e=Tt();if(e)return{ok:!1,message:e};if(!(t.slPips>0)||!(t.tpPips>0))return{ok:!1,message:"اكتب وقف الخسارة والهدف بالنقاط."};if(t.tpPips<2*t.slPips)return{ok:!1,message:"الهدف لازم يكون ضعف الوقف على الأقل، وإلا الصفقة ما تستاهلش."};if(!t.reason.trim())return{ok:!1,message:"اكتب سبب الدخول في جملة واحدة قبل الفتح."};let s=re(t.sym,t.slPips);if(s.lot<.01)return{ok:!1,message:"الوقف واسع لدرجة إن أصغر حجم (0.01 لوت) يخاطر بأكثر من 0.5% — ضيّق الوقف."};if(t.type!=="market"){let n=t.trigger??NaN;if(!(n>0))return{ok:!1,message:"اكتب سعر تنفيذ الأمر."};let d=w[t.sym];return t.type==="limit"&&t.side==="buy"&&n>=d?{ok:!1,message:"أمر الشراء المحدد لازم سعره أقل من السعر الحالي."}:t.type==="limit"&&t.side==="sell"&&n<=d?{ok:!1,message:"أمر البيع المحدد لازم سعره أعلى من السعر الحالي."}:t.type==="stop"&&t.side==="buy"&&n<=d?{ok:!1,message:"أمر شراء الوقف لازم سعره أعلى من السعر الحالي."}:t.type==="stop"&&t.side==="sell"&&n>=d?{ok:!1,message:"أمر بيع الوقف لازم سعره أقل من السعر الحالي."}:(p.seq++,p.pending.push({id:p.seq,sym:t.sym,side:t.side,type:t.type,trigger:n,lot:s.lot,slPips:t.slPips,tpPips:t.tpPips,risk:s.actualRisk,reason:t.reason.trim(),createdAt:new Date().toISOString()}),ft(),{ok:!0,message:`pending:${t.sym}`})}let r=M(t.sym),a=t.side==="buy"?1:-1,c=Be(t.sym,t.side);return p.seq++,p.open.push({id:p.seq,sym:t.sym,side:t.side,lot:s.lot,entry:c,sl:c-a*t.slPips*r,tp:c+a*t.tpPips*r,slPips:t.slPips,tpPips:t.tpPips,risk:s.actualRisk,reason:t.reason.trim(),openedAt:new Date().toISOString()}),ft(),{ok:!0,message:`opened:${t.sym}:${s.lot}:${s.actualRisk}`}}function ht(t,e,s){let r=p.open.findIndex(S=>S.id===t);if(r<0)return null;let a=p.open[r],c=typeof s=="number"?s:xt(a),n=Wt(a,c);p.balance+=n,p.closed.push({id:a.id,sym:a.sym,side:a.side,lot:a.lot,entry:a.entry,exit:c,sl:a.sl,tp:a.tp,pl:n,r:a.risk>0?n/a.risk:0,why:e,reason:a.reason,openedAt:a.openedAt,closedAt:new Date().toISOString()}),p.open.splice(r,1);let d=kt();d>p.peak&&(p.peak=d);let u=p.peak>0?(p.peak-d)/p.peak:0;return u>p.maxDD&&(p.maxDD=u),ft(),{sym:a.sym,why:e,pl:n}}function qe(t){p.pending=p.pending.filter(e=>e.id!==t),ft()}function wt(){let t=[];for(let e of p.pending.slice()){let s=w[e.sym];if(!(e.type==="limit"?e.side==="buy"?s<=e.trigger:s>=e.trigger:e.side==="buy"?s>=e.trigger:s<=e.trigger)||p.open.length>=5||Tt())continue;p.pending=p.pending.filter(d=>d.id!==e.id);let a=M(e.sym),c=e.side==="buy"?1:-1,n=Be(e.sym,e.side);p.open.push({id:e.id,sym:e.sym,side:e.side,lot:e.lot,entry:n,sl:n-c*e.slPips*a,tp:n+c*e.tpPips*a,slPips:e.slPips,tpPips:e.tpPips,risk:e.risk,reason:`${e.reason} (أمر ${e.type==="limit"?"محدد":"وقف"})`,openedAt:new Date().toISOString()}),ft(),t.push(`اتنفذ الأمر المنتظر ${e.sym}.`)}for(let e of p.open.slice()){let s=xt(e);e.side==="buy"?s<=e.sl?ht(e.id,"وقف الخسارة",e.sl):s>=e.tp&&ht(e.id,"الهدف",e.tp):s>=e.sl?ht(e.id,"وقف الخسارة",e.sl):s<=e.tp&&ht(e.id,"الهدف",e.tp)}return t}function We(){let t=p.closed,e=t.filter(c=>c.pl>0),s=t.filter(c=>c.pl<0),r=e.reduce((c,n)=>c+n.pl,0),a=-s.reduce((c,n)=>c+n.pl,0);return{n:t.length,net:t.reduce((c,n)=>c+n.pl,0),winRate:t.length?e.length/t.length*100:0,avgWin:e.length?r/e.length:0,avgLoss:s.length?a/s.length:0,pf:a>0?r/a:r>0?1/0:0,avgR:t.length?t.reduce((c,n)=>c+n.r,0)/t.length:0}}var oe={balanceApprox:1006.94,currency:"USD",demo:!0,historySummary:{closedBeforeFileApprox:9,netUsdApprox:24.6,note:"جولات سابقة قبل ملف البيانات هذا، أُغلقت كلها 2026-12-31 07:08 بطلب صاحب التجربة. الصافي التقريبي +24.6 دولار وهمي قبل سبريد الإغلاق، والرصيد التقريبي 1,024.6 دولار. التفاصيل في محفظة-فوركس-تجريبية.md."},judgeAfterTrades:150,note:"صفقات ورقية بأموال وهمية فقط — لا تنفيذ حقيقي ولا وعد بربح.",schema:"layla-paper-trades/v1",trades:[{analysis:"ماروبوزو هابط؛ إغلاق مرجعي 1.0585 تحت متوسط20 (1.0740) ومتوسط50 (1.0941)؛ RSI14=21.2 (تشبع بيعي، حذر من ارتداد)؛ MACD hist=-0.00031 سالب؛ الميل هابط (score -3). المصدر: إغلاقات يومية ECB عبر Frankfurter.",closeWhy:"تجاوز الوقف عند السعر المسجل 21:43",closedAt:"2026-12-31T21:46:38+02:00",currentPrice:1.06033,entry:1.0545,exit:1.06033,id:10,lot:.01,market:"ليلة رأس السنة، سيولة ضعيفة وسبريد أوسع متوقع، السوق مفتوح شكليًا، إغلاق 1 يناير وفجوة إعادة فتح محتملة. الدولار قوي: اليورو −0.50%.",openedAt:"2026-12-31T21:01:00+02:00",plUsd:-5.83,reason:"استمرار قوة الدولار وكسر اليورو لقاعه اليومي في سيولة ضعيفة؛ تجربة مقصودة لظرف الإجازة كما طلب صاحب التجربة.",riskUsd:5,side:"sell",sl:1.0595,status:"closed",sym:"EUR/USD",tp:1.0445},{analysis:"ماروبوزو صاعد (نمط مضاد للبيع)؛ إغلاق مرجعي 1.2707 تحت متوسط20 (1.2852) ومتوسط50 (1.3093)؛ RSI14=25.6 قرب تشبع بيعي؛ MACD hist=-0.000018 سالب بسيط؛ الميل محايد (score -1) والاتجاه العام تحت المتوسطات. المصدر: إغلاقات يومية ECB عبر Frankfurter.",closeWhy:"عدّت ساعة من الفتح (21:01) فاتقفلت حسب القاعدة عند أحدث سعر مرجعي 1.2674 (20:00 UTC)، لا وقف ولا هدف تحقق",closedAt:"2026-12-31T22:02:38+02:00",currentPrice:1.2674,entry:1.2672,exit:1.2674,id:11,lot:.01,market:"ليلة رأس السنة، سيولة ضعيفة وسبريد أوسع متوقع، السوق مفتوح شكليًا، إغلاق 1 يناير وفجوة إعادة فتح محتملة. الإسترليني −0.22%.",openedAt:"2026-12-31T21:01:00+02:00",plUsd:-.2,reason:"نفس اتجاه الدولار القوي وضعف الإسترليني؛ الصفقتان في اتجاه واحد مع الدولار، إجمالي المخاطرة المفتوحة نحو 10 دولارات (0.98%).",riskUsd:5,side:"sell",sl:1.2722,status:"closed",sym:"GBP/USD",tp:1.2572},{analysis:"ماروبوزو صاعد؛ إغلاق مرجعي 162.60 فوق متوسط20 (161.6095) ومتوسط50 (159.8986)؛ RSI14=66.4؛ MACD hist=+0.0270 موجب؛ الميل صاعد (score +4). المصدر: إغلاقات يومية ECB عبر Frankfurter.",closeWhy:"تجاوز الوقف عند السعر المسجل 21:43",closedAt:"2026-12-31T21:46:38+02:00",currentPrice:162.4611,entry:162.868,exit:162.4611,id:12,lot:.01,market:"ليلة رأس السنة، سيولة ضعيفة وسبريد أوسع متوقع، السوق مفتوح شكليًا، إغلاق 1 يناير وفجوة إعادة فتح محتملة. كل الصفقات الخمس في اتجاه قوة الدولار فالارتباط عالٍ.",openedAt:"2026-12-31T21:30:38+02:00",plUsd:-2.5,reason:"ماروبوزو صاعد وفوق متوسطي 20/50 وRSI14=66.4 وMACD hist=+0.0270، مع الميل الصاعد الواضح (score +4).",riskUsd:1.54,side:"buy",sl:162.618,status:"closed",sym:"USD/JPY",tp:163.368},{analysis:"ماروبوزو هابط؛ إغلاق مرجعي 0.53395 تحت متوسط20 (0.5374645) ومتوسط50 (0.5484892)؛ RSI14=34.6؛ MACD hist=+0.00053 موجب مضاد للبيع ويُذكر صراحة؛ الميل هابط (score -2). المصدر: إغلاقات يومية ECB عبر Frankfurter.",closeWhy:"تجاوز الوقف عند السعر المسجل 21:43",closedAt:"2026-12-31T21:46:38+02:00",currentPrice:.53513,entry:.5324,exit:.53513,id:13,lot:.01,market:"ليلة رأس السنة، سيولة ضعيفة وسبريد أوسع متوقع، السوق مفتوح شكليًا، إغلاق 1 يناير وفجوة إعادة فتح محتملة. كل الصفقات الخمس في اتجاه قوة الدولار فالارتباط عالٍ.",openedAt:"2026-12-31T21:30:38+02:00",plUsd:-2.73,reason:"ماروبوزو هابط وتحت متوسطي 20/50 وRSI14=34.6 والميل هابط (score -2)، رغم MACD hist=+0.00053 المضاد، فالمخاطرة صغيرة.",riskUsd:1.7,side:"sell",sl:.5341,status:"closed",sym:"NZD/USD",tp:.529},{analysis:"ماروبوزو صاعد؛ إغلاق مرجعي 0.8700 فوق متوسط20 (0.8629235) ومتوسط50 (0.8437792)؛ RSI14=71.8 تشبع شرائي؛ MACD hist=-0.00062 سالب مضاد للشراء ويُذكر صراحة؛ الميل محايد (score +1). المصدر: إغلاقات يومية ECB عبر Frankfurter.",closeWhy:"تجاوز الوقف عند السعر المسجل 21:43",closedAt:"2026-12-31T21:46:38+02:00",currentPrice:.86854,entry:.8741,exit:.86854,id:14,lot:.01,market:"ليلة رأس السنة، سيولة ضعيفة وسبريد أوسع متوقع، السوق مفتوح شكليًا، إغلاق 1 يناير وفجوة إعادة فتح محتملة. كل الصفقات الخمس في اتجاه قوة الدولار فالارتباط عالٍ.",openedAt:"2026-12-31T21:30:38+02:00",plUsd:-6.4,reason:"ماروبوزو صاعد وفوق متوسطي 20/50، مع حذر صريح من RSI14=71.8 المتشبع شرائيًا وMACD hist=-0.00062 السالب، فالمخاطرة صغيرة.",riskUsd:1.94,side:"buy",sl:.8724,status:"closed",sym:"USD/CHF",tp:.8775}],updatedAt:"2026-12-31T22:02:38+02:00"};var Jt=oe,vt="all",jt="new",ie=new Set,N=null,Lt=!1,D={paused:!1,closedIds:[],edits:{},updatedAt:""};try{let t=JSON.parse(localStorage.getItem(R.laylaControl)??"null");t&&Array.isArray(t.closedIds)&&(D=t)}catch{}function le(){D.updatedAt=new Date().toISOString();try{localStorage.setItem(R.laylaControl,JSON.stringify(D))}catch{}}function as(){return Jt.trades.map(t=>{let e=D.edits[String(t.id)],s={...t,sl:e?.sl??t.sl,tp:e?.tp??t.tp};return t.status==="open"&&D.closedIds.includes(t.id)&&(s.status="closed",s.exit=t.entry,s.plUsd=0,s.closedAt=D.updatedAt||t.openedAt,s.closeWhy="أُقفلت بأمرك على موبايلك (محليًا، نتيجتها الفعلية عند ليلى)"),s})}function rs(){return"إشارة تحكم صفقات ليلى: "+JSON.stringify({paused:D.paused,closedIds:D.closedIds,edits:D.edits})}try{let t=JSON.parse(localStorage.getItem(R.layla)??"null");t&&t.updatedAt>oe.updatedAt&&(Jt=t)}catch{}function V(t,e=""){let s=i("laylaMsg");s.textContent=t,s.className="msg "+e}function os(t){let e=t;return!!e&&e.schema==="layla-paper-trades/v1"&&Array.isArray(e.trades)}function ce(t,e){if(!os(t))return V("البيانات دي مش ملف صفقات ليلى صحيح.","err"),!1;Jt=t;try{localStorage.setItem(R.layla,JSON.stringify(t))}catch{}return O(),V(`اتحدثت صفقات ليلى (${e}) — آخر تحديث في الملف: ${t.updatedAt||"—"}`,"ok"),!0}function je(t){let e=w[t.sym];return Gt&&e&&isFinite(e)&&e>0?e:t.currentPrice&&t.currentPrice>0?t.currentPrice:t.entry}function yt(t){if(t.status!=="open")return t.plUsd??0;let e=je(t),s=M(t.sym),r=Z(t.sym).quote==="USD"?s*1e5:s*1e5/e,a=t.side==="buy"?1:-1;return(e-t.entry)*a/s*r*t.lot}var C=t=>(t>.004?"+":"")+v(t);function O(){let t=Jt,e=as(),s=e.filter(o=>o.status==="open"),r=e.filter(o=>o.status!=="open"),a=t.historySummary?.netUsdApprox??0,c=t.historySummary?.closedBeforeFileApprox??0,n=r.reduce((o,y)=>o+(y.plUsd??0),0),d=s.reduce((o,y)=>o+yt(y),0),u=a+n+d,S=r.filter(o=>(o.plUsd??0)>0),x=r.filter(o=>(o.plUsd??0)<0),$=r.length?Math.round(S.length/r.length*100):0,U=r.length?r.reduce((o,y)=>(y.plUsd??0)>(o.plUsd??0)?y:o):null,ot=r.length?r.reduce((o,y)=>(y.plUsd??0)<(o.plUsd??0)?y:o):null,l=new Date,b=new Date(l.getFullYear(),l.getMonth(),l.getDate()).getTime(),h=b-(l.getDay()+6)%7*864e5,E=o=>r.filter(y=>y.closedAt&&new Date(y.closedAt).getTime()>=o).reduce((y,k)=>y+(k.plUsd??0),0),dt=E(b),F=E(h),H=o=>o>.004?"up":o<-.004?"dn":"",q=n+d,lt=e.length?e.reduce((o,y)=>y.openedAt<o?y.openedAt:o,e[0].openedAt):"",$t=o=>o>.004?"win":o<-.004?"loss":"flat",et=o=>o>.004?"كسبانة":o<-.004?"خسرانة":"متعادلة";i("laylaVerdict").innerHTML=`<div class="verdict ${$t(q)}"><div class="vsub" style="margin:0 0 2px;font-weight:800">الجولة الحالية${lt?` — من ${nt(lt)}`:""}</div><div class="vmain">ليلى ${et(q)} <span class="ltr">${C(q)}</span></div><div class="vsub">مقفولة الجولة: <b class="ltr ${H(n)}">${C(n)}</b> (${r.length} صفقة)<br>المفتوحة دلوقتي: <b class="ltr ${H(d)}">${C(d)}</b> تقديري (${s.length} صفقة)</div></div><div class="verdict ${$t(u)}"><div class="vsub" style="margin:0 0 2px;font-weight:800">النتيجة الكلية من أول التجربة</div><div class="vmain">ليلى ${et(u)} <span class="ltr">${C(u)}</span></div><div class="vsub">جولات سابقة: <b class="ltr ${H(a)}">${C(a)}</b> تقريبي (${c} صفقة)<br>الجولة الحالية: <b class="ltr ${H(q)}">${C(q)}</b> (${e.length} صفقة)</div></div>`;let pt=i("btnLaylaPause");pt.textContent=Lt?D.paused?"متأكد؟ تشغيل":"متأكد؟ إيقاف":D.paused?"تشغيل صفقات ليلى":"إيقاف صفقات ليلى",pt.className=D.paused?"b-grn":"b-red",i("laylaMeta").textContent=(D.paused?"صفقات ليلى موقوفة بأمرك على موبايلك. ":"")+`رصيدها الوهمي حوالي ${v(t.balanceApprox||0)} • آخر تحديث: ${nt(t.updatedAt)}.`+(a?` الجولات السابقة (${C(a)} تقريبي) منفصلة عن الجولة الحالية في الحكم فوق.`:"");let j=(o,y,k="")=>`<div class="stat"><span>${o}</span><b class="${k}">${y}</b></div>`;i("laylaBoard").innerHTML='<div class="grid" style="margin-top:9px">'+j("نتيجة الجولة الحالية",C(q),H(q))+j("النتيجة الكلية",C(u),H(u))+j("مفتوحة دلوقتي",C(d),H(d))+j("عدد الصفقات",`${c+e.length} (${s.length} مفتوحة)`)+j("مقفولة في السجل",`${r.length} — كسبت ${S.length} وخسرت ${x.length}`)+j("نسبة الكسب",r.length?$+"%":"—")+j("أفضل صفقة مقفولة",U?`${P(U.sym)} ${C(U.plUsd??0)}`:"—","up")+j("أسوأ صفقة مقفولة",ot?`${P(ot.sym)} ${C(ot.plUsd??0)}`:"—","dn")+j("نتيجة اليوم",C(dt),H(dt))+j("نتيجة الأسبوع",C(F),H(F))+"</div>";let B=e.filter(o=>{let y=yt(o);return vt==="open"?o.status==="open":vt==="closed"?o.status!=="open":vt==="win"?y>.004:vt==="loss"?y<-.004:!0}),st=o=>new Date(o.closedAt??o.openedAt).getTime()||0;B=B.slice().sort((o,y)=>jt==="old"?st(o)-st(y):jt==="best"?yt(y)-yt(o):jt==="worst"?yt(o)-yt(y):st(y)-st(o));let A=(o,y,k="")=>`<div class="poscell"><span>${o}</span><b class="${k}">${y}</b></div>`,ut=B.length?`<div class="mt-head"><span>العملة</span><span>دخول→${vt==="closed"?"إقفال":"حالي"}</span><span>وقف</span><span>هدف</span><span>النتيجة</span></div>`:"";for(let o of B){let y=o.status==="open",k=yt(o),f=je(o),I=y?f:o.exit??f,L=o.riskUsd?k/o.riskUsd:0,K=t.balanceApprox?k/t.balanceApprox*100:0,it=Z(o.sym).quote==="USD"?M(o.sym)*1e5:M(o.sym)*1e5/f,G=(o.tp-o.entry)*(o.side==="buy"?1:-1)/M(o.sym)*it*o.lot,_=k>.004?"up":k<-.004?"dn":"warn",Ft=y?k>.004?"كسبانة دلوقتي":k<-.004?"خسرانة دلوقتي":"متعادلة دلوقتي":k>.004?"كسبت":k<-.004?"خسرت":"اتقفلت متعادلة",gt=Ot=>N?.id===o.id&&N.act===Ot;ut+=`<details class="mt" data-row="${o.id}"${ie.has(o.id)?" open":""}><summary class="mt-row" aria-label="صفقة ${o.id} ${P(o.sym)} ${o.side==="sell"?"بيع":"شراء"} النتيجة ${C(k)}"><span class="mt-sym">${P(o.sym.replace("/",""))}<span class="${o.side==="buy"?"up":"dn"}">${o.side==="buy"?"▲":"▼"}</span><small>${o.lot.toFixed(2).replace(/^0/,"")}</small></span><span class="mt-px">${m(o.sym,o.entry)}→${m(o.sym,I)}</span><span class="mt-sl">${m(o.sym,o.sl)}</span><span class="mt-tp">${m(o.sym,o.tp)}</span><span class="mt-pl ${_}">${C(k)} <span class="mt-chev">▾</span></span></summary><div class="mt-detail"><div class="poshead"><b>#${o.id} <span class="ltr">${P(o.sym)}</span> <span class="ltr" style="color:var(--mut);font-size:13px">${o.lot} لوت</span></b><span class="sidebadge ${o.side}">${o.side==="sell"?"بيع ▼":"شراء ▲"}</span></div><div class="trade-result ${_}">${Ft} <span class="ltr">${C(k)}</span></div><div class="posgrid">`+A("سعر الدخول",m(o.sym,o.entry))+(y?A("السعر الحالي",m(o.sym,f),_):A("سعر الإقفال",o.exit!=null?m(o.sym,o.exit):"—"))+A("النتيجة",C(k),_)+A("الوقف",m(o.sym,o.sl),"dn")+A("الهدف",m(o.sym,o.tp),"up")+A("النسبة",`${K>=0?"+":""}${K.toFixed(2)}%`,_)+(y?A("باقي للهدف",(o.tp-f)*(o.side==="buy"?1:-1)<=0?"وصلت الهدف":`${Math.round((o.tp-f)*(o.side==="buy"?1:-1)/M(o.sym))} نقطة`,"up")+A("باقي للوقف",(f-o.sl)*(o.side==="buy"?1:-1)<=0?"عدّت الوقف":`${Math.round((f-o.sl)*(o.side==="buy"?1:-1)/M(o.sym))} نقطة`,"dn")+A("الحالة","مفتوحة","warn"):A("الحالة","مقفولة",_)+A("مدة الصفقة",o.closedAt?`${Math.max(0,Math.round((new Date(o.closedAt).getTime()-new Date(o.openedAt).getTime())/6e4))} دقيقة`:"—")+A("أقصى خسارة كانت",v(o.riskUsd??0),"dn"))+`</div><div class="meta">اتفتحت ${nt(o.openedAt)} • الحجم <span class="ltr">${o.lot}</span> لوت • أقصى خسارة <span class="ltr">${v(o.riskUsd??0)}</span> • <span class="ltr">${L>=0?"+":""}${L.toFixed(2)}R</span>`+(y?`<br>لو وصلت الهدف تكسب <span class="ltr">${C(G)}</span>، ولو وصلت الوقف تخسر <span class="ltr">${v(o.riskUsd??0)}</span>. النتيجة تقديرية بسعر التطبيق الحالي.`:`<br>اتقفلت ${nt(o.closedAt)}${o.closeWhy?" — "+P(o.closeWhy):""}`)+`</div><div class="meta">السبب: ${P(o.reason||"—")}`+(o.analysis?`<br>تحليلها: ${P(o.analysis)}`:"")+(o.market?`<br>ظرف السوق: ${P(o.market)}`:"")+"</div>"+(y?`<div class="row" style="margin-top:8px"><div class="field"><label>وقف جديد</label><input id="sl-${o.id}" inputmode="decimal" dir="ltr" value="${m(o.sym,gt("edit")&&N?.sl?N.sl:o.sl)}"></div><div class="field"><label>هدف جديد</label><input id="tp-${o.id}" inputmode="decimal" dir="ltr" value="${m(o.sym,gt("edit")&&N?.tp?N.tp:o.tp)}"></div></div><div class="row" style="margin-top:8px"><button class="b-gold" data-act="edit" data-id="${o.id}">${gt("edit")?"متأكد؟ حفظ":"حفظ التعديل"}</button><button class="b-red btn-close-pos" data-act="close" data-id="${o.id}">${gt("close")?"متأكد؟ إقفال":"إقفال الصفقة"}</button></div>`:"")+"</div></details>"}let Rt=`<div class="verdict ${d>.004?"win":d<-.004?"loss":"flat"}" style="margin-top:12px"><div class="vsub">إجمالي ربح/خسارة الصفقات المفتوحة</div><div class="vmain"><span class="ltr">${C(d)}</span></div><div class="vsub">الرصيد حوالي <span class="ltr">${v(t.balanceApprox||0)}</span> • القيمة مع المفتوحة حوالي <span class="ltr">${v((t.balanceApprox||0)+d)}</span></div></div>`;document.activeElement instanceof HTMLInputElement&&i("laylaList").contains(document.activeElement)||(i("laylaList").innerHTML=(ut||'<div class="small" style="margin-top:8px">ما فيش صفقات في التصفية دي.</div>')+Rt)}async function At(t){let e="";try{e=(localStorage.getItem(R.laylaUrl)??"").trim()||zt}catch{}try{let s=await fetch(e,{cache:"no-store"});ce(await s.json(),"من الرابط")}catch{t||V("تعذر جلب ملف الصفقات من الرابط.","err")}}function Je(){i("btnLaylaImport").onclick=()=>T("laylaFile").click(),T("laylaFile").onchange=()=>{let t=T("laylaFile").files?.[0];if(!t)return;let e=new FileReader;e.onload=()=>{try{ce(JSON.parse(String(e.result)),"من ملف")}catch{V("الملف مش JSON صحيح.","err")}},e.readAsText(t),T("laylaFile").value=""},i("btnLaylaPaste").onclick=()=>{let t=i("laylaPasteBox");t.style.display=t.style.display==="none"?"block":"none"},i("btnLaylaPasteGo").onclick=()=>{try{ce(JSON.parse(i("laylaPasteText").value),"من اللصق")}catch{V("البيانات الملصقة مش JSON صحيح.","err")}},i("btnLaylaUrl").onclick=()=>{let t=T("laylaUrl").value.trim();try{t?localStorage.setItem(R.laylaUrl,t):localStorage.removeItem(R.laylaUrl)}catch{}V(t?"اتحفظ الرابط، وهيتحدث تلقائيًا كل نص دقيقة.":"اتشال الرابط، وهنرجع للرابط الافتراضي.","ok"),t&&At(!1)},i("btnLaylaRefresh").onclick=()=>{At(!1)};try{T("laylaUrl").value=localStorage.getItem(R.laylaUrl)??zt}catch{}document.querySelectorAll("#laylaFilter button").forEach(t=>{t.onclick=()=>{vt=t.dataset.f??"all",document.querySelectorAll("#laylaFilter button").forEach(e=>e.classList.toggle("on",e===t)),O()}}),i("laylaSort").onchange=()=>{jt=i("laylaSort").value,O()},i("btnLaylaRefreshTop").onclick=()=>{At(!1)},i("btnLaylaPause").onclick=()=>{if(!Lt){Lt=!0,i("btnLaylaPause").textContent=D.paused?"متأكد؟ تشغيل":"متأكد؟ إيقاف",setTimeout(()=>{Lt=!1,O()},4e3);return}Lt=!1,D.paused=!D.paused,le(),O(),V(D.paused?"اتوقفت صفقات ليلى على موبايلك. ابعت إشارة التحكم لليلى عشان توقف الفتح فعليًا.":"اتشغلت صفقات ليلى على موبايلك. ابعت إشارة التحكم لليلى عشان تشغل الفتح فعليًا.","warn")},i("btnLaylaSignal").onclick=async()=>{let t=rs();try{await navigator.clipboard.writeText(t),V("اتنسخت إشارة التحكم. الصقها لليلى في المحادثة وهي تطبقها فورًا.","ok")}catch{V(t,"warn")}},i("laylaList").addEventListener("toggle",t=>{let e=t.target,s=parseInt(e.dataset.row??"0",10);s&&(e.open?ie.add(s):ie.delete(s))},!0),i("laylaList").addEventListener("click",t=>{let e=t.target.closest("button[data-act]");if(!e)return;let s=parseInt(e.dataset.id??"0",10);if(e.dataset.act==="close"){if(!(N?.id===s&&N.act==="close")){N={id:s,act:"close"},O(),setTimeout(()=>{N=null,O()},4e3);return}N=null,D.closedIds.includes(s)||D.closedIds.push(s),le(),O(),V(`اتقفلت الصفقة #${s} على موبايلك. ابعت إشارة التحكم لليلى عشان تقفلها فعليًا.`,"warn")}else if(e.dataset.act==="edit"){let r=parseFloat(T(`sl-${s}`).value),a=parseFloat(T(`tp-${s}`).value);if(!(r>0)||!(a>0)){V("اكتب وقف وهدف صحيحين بالأرقام.","err");return}if(!(N?.id===s&&N.act==="edit")){N={id:s,act:"edit",sl:r,tp:a},O(),setTimeout(()=>{N=null,O()},4e3);return}N=null,D.edits[String(s)]={sl:r,tp:a},le(),O(),V(`اتعدل وقف وهدف الصفقة #${s} على موبايلك. ابعت إشارة التحكم لليلى عشان تطبقه فعليًا.`,"warn")}}),O(),At(!0),setInterval(()=>{At(!0)},3e4)}var ue=window.OTA_VERSION,ct=window.APP_VERSION;function fe(){try{return(localStorage.getItem(R.updUrl)??"").trim()||Le}catch{return""}}var me=null,Mt=null;function tt(t,e){i("updBanner").style.display="block",i("updMsg").textContent=t,i("updActions").style.display=e?"flex":"none"}function Ve(){i("updBanner").style.display="none",i("updBarWrap").style.display="none"}function de(t){i("updBarWrap").style.display="block",i("updBar").style.width=Math.max(0,Math.min(100,t))+"%"}async function pe(t){let e=i("btnUpdCheck");e.classList.add("spin");let s=fe();if(!s){e.classList.remove("spin"),t&&tt(`أنت تستخدم أحدث نسخة ${ct}. مصدر التحديث لسه ما اتنشرش على رابط، فالتحقق التلقائي هيشتغل بعد نشره وحفظ رابطه هنا.`,!1);return}t&&tt("جارٍ التحقق من التحديثات…",!1);let r="AbortController"in window?new AbortController:null,a=r?setTimeout(()=>r.abort(),2e4):null;try{let c=await fetch(s,{cache:"no-store",signal:r?.signal});if(!c.ok)throw new Error("http "+c.status);let n=await c.json();if(!n||typeof n.version!="number"||!n.ota)throw new Error("manifest");n.version>ue?(me=n,tt(`يتوفر تحديث جديد 1.0.0.${n.version}. حدّث الآن للاستمرار بأحدث نسخة.`,!0)):t&&tt(`أنت تستخدم أحدث نسخة ${ct}.`,!1)}catch{t&&tt(`تعذر التحقق من التحديثات الآن. أنت على النسخة ${ct}، وحاول تاني بعد شوية.`,!1)}finally{a&&clearTimeout(a),e.classList.remove("spin")}}async function ls(){if(!me?.ota)return;let t=me,e;try{e=new URL(t.ota,fe()).href}catch{e=t.ota}tt(`جارٍ تنزيل التحديث 1.0.0.${t.version}…`,!1),de(2),Mt="AbortController"in window?new AbortController:null;let s=Mt?setTimeout(()=>Mt?.abort(),6e4):null;try{let r=await fetch(e,{cache:"no-store",signal:Mt?.signal});if(!r.ok)throw new Error("http "+r.status);let a=parseInt(r.headers.get("Content-Length")??"0",10),c;if(!r.body?.getReader)c=await r.text();else{let u=r.body.getReader(),S=[],x=0;for(;;){let $=await u.read();if($.done)break;S.push($.value),x+=$.value.length,a>0&&de(Math.round(x/a*100))}c=await new Blob(S).text()}if(!c||c.length<1e4||!c.includes("</html>"))throw new Error("bad ota");let n=c.match(/OTA_VERSION\s*=\s*(\d+)/);if(!n||parseInt(n[1],10)!==t.version)throw new Error("version mismatch");de(100);let d=window.AndroidBridge;if(d?.saveOta){if(!d.saveOta(c))throw new Error("save failed");tt(`اكتمل التحديث إلى 1.0.0.${t.version}. جارٍ إعادة تحميل التطبيق…`,!1),setTimeout(()=>{d.reloadApp?d.reloadApp():location.reload()},700)}else tt(`نزل التحديث 1.0.0.${t.version}، لكن تطبيقه بيتم جوه تطبيق الأندرويد بس، مش من المتصفح.`,!1)}catch(r){let a=r instanceof Error&&r.name==="AbortError";tt(a?`اتلغى تنزيل التحديث. أنت لسه على النسخة ${ct}.`:`تعذر تنزيل التحديث. أنت لسه على النسخة ${ct}، وحاول تاني بعد شوية.`,!1),i("updBarWrap").style.display="none"}finally{s&&clearTimeout(s)}}function Ye(){i("verLine").textContent="الإصدار "+ct,i("updVerLine").textContent=ct,i("btnUpdCheck").onclick=()=>{pe(!0)};try{T("updUrl").value=fe()}catch{}i("btnUpdUrl").onclick=()=>{let e=T("updUrl").value.trim();try{e?localStorage.setItem(R.updUrl,e):localStorage.removeItem(R.updUrl)}catch{}tt(e?"اتحفظ رابط مصدر التحديث.":"اتشال رابط مصدر التحديث.",!1),e&&pe(!0)},i("btnUpdGo").onclick=()=>{ls()},i("btnUpdLater").onclick=Ve,i("btnUpdClose").onclick=()=>{try{Mt?.abort()}catch{}Ve()};let t=null;try{t=localStorage.getItem(R.whatsNewSeen)}catch{}t!==String(ue)&&(i("wnTitle").textContent="ما الجديد في "+ct,i("wnList").innerHTML=Me.map(e=>`<li>✔️ ${e}</li>`).join(""),i("whatsNew").style.display="flex"),i("btnWnOk").onclick=()=>{try{localStorage.setItem(R.whatsNewSeen,String(ue))}catch{}i("whatsNew").style.display="none"},setTimeout(()=>{pe(!1)},2500)}function Pt(t,e){let s=[],r=0;for(let a=0;a<t.length;a++)r+=t[a],a>=e&&(r-=t[a-e]),s.push(a>=e-1?r/e:null);return s}function ye(t,e){let s=new Array(t.length).fill(null);if(t.length<e)return s;let r=2/(e+1),a=0;for(let c=0;c<e;c++)a+=t[c];a/=e,s[e-1]=a;for(let c=e;c<t.length;c++)s[c]=t[c]*r+s[c-1]*(1-r);return s}function ge(t,e=14){let s=new Array(t.length).fill(null);if(t.length<=e)return s;let r=0,a=0;for(let c=1;c<=e;c++){let n=t[c]-t[c-1];n>0?r+=n:a-=n}r/=e,a/=e,s[e]=a===0?100:100-100/(1+r/a);for(let c=e+1;c<t.length;c++){let n=t[c]-t[c-1];r=(r*(e-1)+(n>0?n:0))/e,a=(a*(e-1)+(n<0?-n:0))/e,s[c]=a===0?100:100-100/(1+r/a)}return s}function be(t){let e=ye(t,12),s=ye(t,26),r=t.map((d,u)=>e[u]!=null&&s[u]!=null?e[u]-s[u]:null),a=r.findIndex(d=>d!=null),c=new Array(t.length).fill(null),n=new Array(t.length).fill(null);if(a>=0){let d=ye(r.slice(a),9);for(let u=0;u<d.length;u++)c[a+u]=d[u],d[u]!=null&&(n[a+u]=r[a+u]-d[u])}return{macd:r,signal:c,hist:n}}function Vt(t){return{body:Math.abs(t.c-t.o),range:Math.max(t.h-t.l,1e-12),upper:t.h-Math.max(t.o,t.c),lower:Math.min(t.o,t.c)-t.l,bull:t.c>t.o,bear:t.c<t.o}}function is(t){let e=[];if(!t.length)return e;let s=t.length-1,r=t[s],a=Vt(r),c=(n,d)=>{e.push({name:n,dir:d})};if(a.body<=.1*a.range?c("دوجي (تردد)","neutral"):a.body>=.9*a.range&&c(a.bull?"ماروبوزو صاعد":"ماروبوزو هابط",a.bull?"bull":"bear"),a.body>0&&a.lower>=2*a.body&&a.upper<=.5*a.body&&c("مطرقة (انعكاس صاعد محتمل)","bull"),a.body>0&&a.upper>=2*a.body&&a.lower<=.5*a.body&&c("نجمة إطلاق (انعكاس هابط محتمل)","bear"),a.body>.1*a.range&&a.body<=.3*a.range&&a.upper>a.body&&a.lower>a.body&&c("قمة دوّارة (تردد)","neutral"),s>=1){let n=t[s-1],d=Vt(n);d.bear&&a.bull&&r.o<=n.c&&r.c>=n.o&&c("ابتلاع صاعد","bull"),d.bull&&a.bear&&r.o>=n.c&&r.c<=n.o&&c("ابتلاع هابط","bear")}if(s>=2){let n=t[s-2],d=t[s-1],u=Vt(n),S=Vt(d);u.bear&&S.body<=.3*u.body&&a.bull&&r.c>(n.o+n.c)/2&&c("نجمة صباح (انعكاس صاعد)","bull"),u.bull&&S.body<=.3*u.body&&a.bear&&r.c<(n.o+n.c)/2&&c("نجمة مساء (انعكاس هابط)","bear")}return e}function he(t){let e=t.map(u=>u.c),s=Pt(e,20),r=Pt(e,50),a=ge(e,14),c=be(e),n=e.length-1,d={close:e[n],sma20:s[n],sma50:r[n],rsi:a[n],macd:c.macd[n],signal:c.signal[n],hist:c.hist[n],patterns:is(t),score:0,bias:"محايد"};d.sma20!=null&&(d.score+=d.close>d.sma20?1:-1),d.sma20!=null&&d.sma50!=null&&(d.score+=d.sma20>d.sma50?1:-1),d.hist!=null&&Math.abs(d.hist)>Math.abs(d.close)*1e-6&&(d.score+=d.hist>0?1:-1),d.rsi!=null&&(d.rsi>=70?d.score-=1:d.rsi<=30&&(d.score+=1));for(let u of d.patterns)u.dir==="bull"?d.score+=1:u.dir==="bear"&&(d.score-=1);return d.bias=d.score>=2?"صاعد":d.score<=-2?"هابط":"محايد",d}var Y=60,Ct=-1,Dt=!1;function ze(t){Dt=t,at()}function Ke(){Y=Math.max(20,Y-15),at()}function Ge(){Y=Math.min(120,Y+15),at()}function $e(){let t=_t();if(t.length<30)return"";let e=he(t),s=e.patterns.length?e.patterns.map(r=>r.name).join("، "):"لا نمط واضح في آخر شمعة";return`${g} (${Q==="daily"?"يومي حقيقي":"لحظي محاكاة"}): الاتجاه ${e.bias}، إغلاق ${m(g,e.close)}`+(e.sma20!=null?`، متوسط20 ${m(g,e.sma20)}`:"")+(e.sma50!=null?`، متوسط50 ${m(g,e.sma50)}`:"")+(e.rsi!=null?`، RSI ${e.rsi.toFixed(1)}`:"")+(e.hist!=null?`، MACD hist ${e.hist.toFixed(5)}`:"")+`، النمط: ${s}`}function ve(t,e,s,r,a,c,n,d){t.fillStyle=c,t.beginPath(),t.moveTo(e+5,s),t.lineTo(e+r-5,s),t.quadraticCurveTo(e+r,s,e+r,s+5),t.lineTo(e+r,s+a-5),t.quadraticCurveTo(e+r,s+a,e+r-5,s+a),t.lineTo(e+5,s+a),t.quadraticCurveTo(e,s+a,e,s+a-5),t.lineTo(e,s+5),t.quadraticCurveTo(e,s,e+5,s),t.closePath(),t.fill(),t.fillStyle=n,t.font="700 10.5px system-ui",t.fillText(d,e+5,s+a-4)}function at(){let t=i("chart"),e=_t(),s=e.slice(-Y),r=window.devicePixelRatio||1,a=t.clientWidth,c=Dt?346:260;if(t.style.height=c+"px",a===0)return;(t.width!==Math.round(a*r)||t.height!==Math.round(c*r))&&(t.width=Math.round(a*r),t.height=Math.round(c*r));let n=t.getContext("2d");if(!n)return;if(n.setTransform(r,0,0,r,0,0),n.fillStyle="#FFFFFF",n.fillRect(0,0,a,c),s.length<5){n.fillStyle="#64748B",n.font="600 14px system-ui",n.fillText(Q==="daily"?"جارٍ جلب الشموع اليومية…":"لا بيانات بعد",14,28);return}let d=e.map(f=>f.c),u=Pt(d,20).slice(-Y),S=Pt(d,50).slice(-Y),x=ge(d,14).slice(-Y),$=be(d),U=$.macd.slice(-Y),ot=$.signal.slice(-Y),l=$.hist.slice(-Y),b=-1e18,h=1e18;for(let f of s)b=Math.max(b,f.h),h=Math.min(h,f.l);if(Dt)for(let f of[...u,...S])f!=null&&(b=Math.max(b,f),h=Math.min(h,f));let E=(b-h)*.1||b*.001;b+=E,h-=E;let dt=58,F=a-dt,H=12,q=Dt?182:c-24,lt=204,$t=54,et=270,pt=66,j=s.length,B=F/j,st=Math.max(2.6,Math.min(10,B*.66)),A=f=>H+(b-f)/(b-h)*q;n.save(),n.strokeStyle="#E2E8F0",n.setLineDash([3,4]),n.font="600 10.5px system-ui";for(let f=0;f<=4;f++){let I=b-(b-h)*f/4,L=Math.round(A(I))+.5;n.beginPath(),n.moveTo(0,L),n.lineTo(F,L),n.stroke(),n.fillStyle="#64748B",n.fillText(m(g,I),F+5,L+3)}n.restore(),n.strokeStyle="#E2E8F0",n.beginPath(),n.moveTo(F+.5,0),n.lineTo(F+.5,c),n.stroke(),s.forEach((f,I)=>{let L=I*B+B/2,it=f.c>=f.o?"#059669":"#DC2626";n.strokeStyle=it,n.fillStyle=it,f.noWick||(n.lineWidth=1.3,n.beginPath(),n.moveTo(L,A(f.h)),n.lineTo(L,A(f.l)),n.stroke());let G=A(Math.max(f.o,f.c)),_=A(Math.min(f.o,f.c));n.fillRect(L-st/2,G,st,Math.max(2,_-G))});let ut=s[s.length-1],Rt=ut.c>=ut.o,we=Rt?"#059669":"#DC2626",o=A(ut.c);n.save(),n.strokeStyle=Rt?"rgba(5,150,105,0.45)":"rgba(220,38,38,0.45)",n.setLineDash([4,3]),n.beginPath(),n.moveTo(0,o),n.lineTo(F,o),n.stroke(),n.restore(),ve(n,F+2,Math.max(2,Math.min(H+q-15,o-8)),dt-4,17,we,"#FFFFFF",m(g,ut.c));let y=(f,I,L,K,it,G)=>{n.strokeStyle=I,n.lineWidth=1.6,n.beginPath();let _=!1;f.forEach((Ft,gt)=>{if(Ft==null)return;let Ot=gt*B+B/2,Ae=L+(G-Ft)/(G-it)*K;_?n.lineTo(Ot,Ae):(n.moveTo(Ot,Ae),_=!0)}),n.stroke(),n.lineWidth=1};if(Dt){y(u,"#0284C7",H,q,h,b),y(S,"#D97706",H,q,h,b),ve(n,6,5,44,16,"#E0F2FE","#0369A1","SMA20"),ve(n,54,5,44,16,"#FEF3C7","#B45309","SMA50"),n.strokeStyle="#E2E8F0",n.beginPath(),n.moveTo(0,lt-4),n.lineTo(a,lt-4),n.stroke(),n.fillStyle="#475569",n.font="700 10.5px system-ui",n.fillText("RSI(14)",6,lt+10);for(let L of[30,70]){let K=lt+(100-L)/100*$t;n.save(),n.strokeStyle="#E2E8F0",n.setLineDash([2,3]),n.beginPath(),n.moveTo(0,K),n.lineTo(F,K),n.stroke(),n.restore(),n.fillStyle="#64748B",n.fillText(String(L),F+6,K+3)}y(x,"#7C3AED",lt,$t,0,100),n.strokeStyle="#E2E8F0",n.beginPath(),n.moveTo(0,et-4),n.lineTo(a,et-4),n.stroke();let f=[...U,...ot].filter(L=>L!=null),I=Math.max(...f.map(Math.abs),1e-9);n.fillStyle="#475569",n.fillText("MACD(12,26,9)",6,et+10),l.forEach((L,K)=>{if(L==null)return;let it=K*B+B/2,G=et+pt/2,_=G-L/I*(pt/2-4);n.fillStyle=L>=0?"rgba(5,150,105,0.4)":"rgba(220,38,38,0.4)",n.fillRect(it-st/2,Math.min(G,_),st,Math.max(1,Math.abs(G-_)))}),y(U,"#0284C7",et,pt,-I,I),y(ot,"#DB2777",et,pt,-I,I)}if(Ct>=0&&Ct<s.length){let f=Ct*B+B/2,I=A(s[Ct].c);n.save(),n.strokeStyle="rgba(15,118,110,0.55)",n.setLineDash([3,3]),n.beginPath(),n.moveTo(f,4),n.lineTo(f,H+q+4),n.moveTo(0,I),n.lineTo(F,I),n.stroke(),n.restore(),n.fillStyle="#0F766E",n.beginPath(),n.arc(f,I,4,0,Math.PI*2),n.fill()}i("taLine").textContent=$e()||"بيانات غير كافية للتحليل بعد.";let k=he(e);i("patternLine").textContent="أنماط آخر شمعة: "+(k.patterns.length?k.patterns.map(f=>f.name).join("، "):"لا نمط أساسي واضح")+` • الميل العام: ${k.bias} (نقاط ${k.score}) — إشارة مساعدة فقط، لا وعد بنتيجة.`}function Xe(){let t=i("chart"),e=s=>{let r=t.getBoundingClientRect(),a=_t().slice(-Y);if(!a.length)return;let c=r.width-58,n=Math.floor((s-r.left)/c*a.length);n=Math.max(0,Math.min(a.length-1,n)),Ct=n,at();let d=a[n];i("crossLine").innerHTML=(d.date?P(d.date)+" • ":"")+`فتح <span class="ltr">${m(g,d.o)}</span> • إغلاق <span class="ltr">${m(g,d.c)}</span>`+(d.noWick?" • بلا فتائل":` • أعلى <span class="ltr">${m(g,d.h)}</span> • أدنى <span class="ltr">${m(g,d.l)}</span>`)};t.addEventListener("touchstart",s=>{s.touches[0]&&e(s.touches[0].clientX)},{passive:!0}),t.addEventListener("touchmove",s=>{s.touches[0]&&e(s.touches[0].clientX)},{passive:!0}),t.addEventListener("click",s=>e(s.clientX))}function Se(t){return!!Bt[t]}var Ut="market",Et=new Set,xe=t=>`<div class="mt-head"><span>العملة</span><span>دخول→${t}</span><span>وقف</span><span>هدف</span><span>النتيجة</span></div>`,ke=(t,e,s)=>`<span class="mt-sym">${P(t.replace("/",""))}<span class="${e==="buy"?"up":"dn"}">${e==="buy"?"▲":"▼"}</span><small>${s.toFixed(2).replace(/^0/,"")}</small></span>`,rt=(t,e,s="")=>`<div class="poscell"><span>${t}</span><b class="${s}">${e}</b></div>`,cs={"EUR/USD":"يورو / دولار","GBP/USD":"جنيه إسترليني / دولار","USD/JPY":"دولار / ين ياباني","USD/CHF":"دولار / فرنك سويسري","AUD/USD":"دولار أسترالي / دولار","USD/CAD":"دولار / دولار كندي","NZD/USD":"دولار نيوزيلندي / دولار"};function X(t){return cs[t]??t}function z(t,e=""){let s=i("msg");s.textContent=t,s.className="msg "+e}function ds(){let t=g,e=w[t],s=M(t),r=0;for(let n=0;n<t.length;n++)r+=t.charCodeAt(n)*(n+3);let a=n=>{let d=Math.sin(r*97+n*131+Math.floor(e/s))*1e4;return d-Math.floor(d)},c=n=>{let d=[],u=0;for(let x=1;x<=8;x++){let $=.4+a(n==="ask"?x:x+40)*4.6;d.push($),$>u&&(u=$)}return(n==="ask"?[8,7,6,5,4,3,2,1]:[1,2,3,4,5,6,7,8]).map(x=>{let $=e+(n==="ask"?x:-x)*s*1.6;return`<div class="ob-row ${n==="ask"?"ob-ask":"ob-bid"}"><i style="width:${Math.round(d[x-1]/u*100)}%"></i><span>${m(t,$)}</span><span>${d[x-1].toFixed(2)}</span></div>`}).join("")};i("obAsks").innerHTML=c("ask"),i("obBids").innerHTML=c("bid"),i("obSpread").textContent=`${m(t,e)}  •  spread 1.0 pip (sim)`}function W(t=!1){St();let e=se();i("stBalance").textContent=v(p.balance),i("stEquity").textContent=v(kt());let s=i("stFloat");s.textContent=(e>.005?"+":"")+v(e),s.className=e>.005?"up":e<-.005?"dn":"";let r=i("stDay"),a=ne();r.textContent=(a>.005?"+":"")+v(a),r.className="ltr "+(a<-.005?"dn":"up");let c=i("stWeek"),n=ae();c.textContent=(n>.005?"+":"")+v(n),c.className="ltr "+(n<-.005?"dn":"up"),i("stOpen").textContent=`${p.open.length} / ${5}`,i("limitsLine").textContent=`حماية الحساب: حد يومي ${v(.015*p.dayStart)} • حد أسبوعي ${v(.04*p.weekStart)}.`+(Tt()?` ⛔ ${Tt()}`:""),i("pairs").innerHTML=J.map(l=>{let b=w[l.sym],h=(b-l.fallback)/l.fallback*100,E=h>=0?"up":"dn";return`<div class="chip${g===l.sym?" sel":""}" data-sym="${l.sym}"><div class="nm">${X(l.sym)}</div><div class="sym">${l.sym}</div><div class="pr ${E}">${m(l.sym,b)}</div><div class="chg ${E}">${h>=0?"+":""}${h.toFixed(2)}%</div></div>`}).join("");let d=w[g],u=(d-Z(g).fallback)/Z(g).fallback*100;i("phSym").textContent=g,i("phName").textContent=X(g);let S=i("phPrice");S.textContent=m(g,d),S.className="bigprice "+(u>=0?"up":"dn"),i("phChg").innerHTML=`<span class="ltr ${u>=0?"up":"dn"}">${u>=0?"+":"-"}${Math.abs(u).toFixed(2)}%</span> عن المرجع`,ds();let x=i("inPair").value||g,$=parseFloat(T("inSL").value)||0;if($>0){let l=re(x,$);i("riskLine").textContent=l.lot>=.01?`أقصى خسارة للصفقة ≈ ${v(l.actualRisk)} • الحجم تلقائي (${l.lot.toFixed(2)} لوت).`:"وقف الخسارة واسع على رصيدك — قلّل عدد النقاط شوية."}i("openList").innerHTML=p.open.length?xe("حالي")+p.open.map(l=>{let b=xt(l),h=Wt(l,b),E=h>.004?"up":h<-.004?"dn":"warn",dt=h>.004?" is-up":h<-.004?" is-dn":"",F=(h>.004?"+":"")+v(h);return`<details class="mt${dt}" data-row="o${l.id}"${Et.has("o"+l.id)?" open":""}><summary class="mt-row" aria-label="صفقة ${P(l.sym)} ${l.side==="buy"?"شراء":"بيع"} النتيجة ${F}">`+ke(l.sym,l.side,l.lot)+`<span class="mt-px">${m(l.sym,l.entry)}→${m(l.sym,b)}</span><span class="mt-sl">${m(l.sym,l.sl)}</span><span class="mt-tp">${m(l.sym,l.tp)}</span><span class="mt-pl ${E}">${F}<span class="mt-chev">▾</span></span></summary><div class="mt-detail"><div class="poshead"><b>${X(l.sym)} <span class="ltr" style="color:var(--mut);font-size:12px">${l.lot.toFixed(2)} لوت</span></b><span class="sidebadge ${l.side}">${l.side==="buy"?"شراء ▲":"بيع ▼"}</span></div><div class="posgrid">`+rt("سعر الدخول",m(l.sym,l.entry))+rt("السعر الحالي",m(l.sym,b),E)+rt("النتيجة",F,E)+rt("الوقف",m(l.sym,l.sl),"dn")+rt("الهدف",m(l.sym,l.tp),"up")+rt("أقصى خسارة",v(l.risk))+`</div><div class="meta">اتفتحت ${nt(l.openedAt)}<br>سببك: ${P(l.reason)}</div><button class="b-gold" style="width:100%" data-close="${l.id}">إقفال الآن</button></div></details>`}).join(""):'<div class="small">لسه ما فتحتش صفقات. اختر عملة ودوس «شراء» أو «بيع» فوق.</div>',i("pendingList").innerHTML=p.pending.length?xe("تنفيذ")+p.pending.map(l=>{let b=l.side==="buy"?1:-1,h=l.trigger-b*l.slPips*M(l.sym),E=l.trigger+b*l.tpPips*M(l.sym);return`<details class="mt is-pend" data-row="p${l.id}"${Et.has("p"+l.id)?" open":""}><summary class="mt-row" aria-label="أمر منتظر ${P(l.sym)} عند ${m(l.sym,l.trigger)}">`+ke(l.sym,l.side,l.lot)+`<span class="mt-px">${m(l.sym,w[l.sym])}→${m(l.sym,l.trigger)}</span><span class="mt-sl">${m(l.sym,h)}</span><span class="mt-tp">${m(l.sym,E)}</span><span class="mt-pl warn">منتظر<span class="mt-chev">▾</span></span></summary><div class="mt-detail"><div class="meta">${X(l.sym)} — ${l.side==="buy"?"شراء":"بيع"} عند سعر <span class="ltr">${m(l.sym,l.trigger)}</span>، هيتنفذ لوحده لما السعر يوصل هناك<br>سببك: ${P(l.reason)}</div><button class="b-ghost" style="width:100%" data-cancel="${l.id}">إلغاء الأمر</button></div></details>`}).join(""):'<div class="small">ما فيش أوامر منتظرة.</div>';let U=We();i("judgeLine").textContent=U.n>=150?`كملت ${150} صفقة — دي أرقام الحكم الحقيقي على التجربة.`:`خلصت ${U.n} صفقة من ${150}. الحكم الحقيقي بعد ما تكملهم، والأرقام دلوقتي مبدئية.`,i("judgeBar").style.width=Math.min(100,U.n/150*100)+"%";let ot=[[String(U.n),"صفقات مقفولة"],[v(U.net),"الصافي"],[U.winRate.toFixed(0)+"%","نسبة الكسب"],[v(U.avgWin),"متوسط الربح"],[v(U.avgLoss),"متوسط الخسارة"],[U.pf===1/0?"∞":U.pf.toFixed(2),"عامل الربح"],[U.avgR.toFixed(2)+"R","متوسط R"],[(p.maxDD*100).toFixed(1)+"%","أكبر تراجع"],[v(p.balance-1024.6),"من البداية"]];i("statsGrid").innerHTML=ot.map(l=>`<div class="stat"><b>${l[0]}</b><span>${l[1]}</span></div>`).join(""),i("logEmpty").style.display=p.closed.length?"none":"block",i("logBody").innerHTML=p.closed.length?xe("إقفال")+p.closed.slice().reverse().map(l=>{let b=l.pl>.004?"up":l.pl<-.004?"dn":"warn",h=l.pl>.004?" is-up":l.pl<-.004?" is-dn":"",E=(l.pl>.004?"+":"")+v(l.pl);return`<details class="mt${h}" data-row="c${l.id}"${Et.has("c"+l.id)?" open":""}><summary class="mt-row" aria-label="صفقة مقفولة ${P(l.sym)} النتيجة ${E}">`+ke(l.sym,l.side,l.lot)+`<span class="mt-px">${m(l.sym,l.entry)}→${m(l.sym,l.exit)}</span><span class="mt-sl">${l.sl!=null?m(l.sym,l.sl):"—"}</span><span class="mt-tp">${l.tp!=null?m(l.sym,l.tp):"—"}</span><span class="mt-pl ${b}">${E}<span class="mt-chev">▾</span></span></summary><div class="mt-detail"><div class="poshead"><b>#${l.id} ${X(l.sym)}</b><span class="sidebadge ${l.side}">${l.side==="buy"?"شراء ▲":"بيع ▼"}</span></div><div class="posgrid">`+rt("الدخول",m(l.sym,l.entry))+rt("الإقفال",m(l.sym,l.exit))+rt("النتيجة",`${E} (${l.r>=0?"+":""}${l.r.toFixed(2)}R)`,b)+`</div><div class="meta">اتفتحت ${nt(l.openedAt)} • اتقفلت ${nt(l.closedAt)} — ${P(l.why)}<br>سببك: ${P(l.reason)}</div></div></details>`}).join(""):"",t&&(Q==="daily"&&!Se(g)?It("daily"):at())}async function Te(){i("srcLine").textContent="جارٍ جلب الأسعار المرجعية…";try{let t=await Ue();i("srcLine").textContent=`السعر المرجعي الحقيقي آخر تحديث: ${t}، والحركة بين التحديثات تجريبية.`,wt(),W(!0)}catch{i("srcLine").textContent="ما قدرناش نجيب الأسعار الحقيقية (الإنترنت؟) — الأسعار اللي شايفها تجريبية دلوقتي.",W(!0)}}async function It(t){if(Ie(t),i("btnTfDaily").className=t==="daily"?"on":"",i("btnTfSim").className=t==="sim"?"on":"",t==="daily"&&!Se(g)){i("taLine").textContent=`جارٍ جلب شموع ${X(g)} اليومية…`;try{await Fe(g)}catch{i("taLine").textContent="ما قدرناش نجيب الشموع اليومية (الإنترنت؟) — جرّب «دلوقتي (محاكاة)»."}}at()}function Ze(t){let e=i("inPair").value,s=_e({sym:e,side:t,type:Ut,slPips:parseFloat(T("inSL").value),tpPips:parseFloat(T("inTP").value),reason:T("inReason").value,trigger:parseFloat(T("inPrice").value)});if(W(!0),!s.ok){z(s.message,"err");return}if(s.message.startsWith("pending:")){let r=parseFloat(T("inPrice").value);z(`تمام، هن${t==="buy"?"شتري":"بيع"} ${X(e)} لما السعر يوصل ${m(e,r)}. هتلاقيه في «متقدم» تحت أوامر منتظرة.`,"ok")}else{let[,,,r]=s.message.split(":");z(`اتفتحت صفقتك: ${t==="buy"?"شراء":"بيع"} ${X(e)}، وأقصى خسارة فيها حوالي ${v(Number(r))}. هتلاقيها تحت في «صفقاتك المفتوحة».`,"ok")}}function Qe(){let t=i("inPair");t.innerHTML=J.map(e=>`<option value="${e.sym}">${e.sym}</option>`).join(""),t.value=g,t.onchange=()=>{Xt(t.value),W(!0)},document.querySelectorAll("[data-goto]").forEach(e=>{e.onclick=()=>{i(e.dataset.goto).scrollIntoView({behavior:"smooth",block:"start"})}}),i("pairs").addEventListener("click",e=>{let s=e.target.closest("[data-sym]");s&&(Xt(s.dataset.sym),t.value=g,W(!0))});for(let e of["openList","pendingList","logBody"])i(e).addEventListener("toggle",s=>{let r=s.target,a=r.dataset.row??"";a&&(r.open?Et.add(a):Et.delete(a))},!0);i("openList").addEventListener("click",e=>{let s=e.target.closest("[data-close]");if(!s)return;let r=ht(parseInt(s.dataset.close,10),"إقفال يدوي");W(!0),r&&z(`اتقفلت صفقة ${X(r.sym)} بنتيجة ${v(r.pl)}.`,r.pl>=0?"ok":"warn")}),i("pendingList").addEventListener("click",e=>{let s=e.target.closest("[data-cancel]");s&&(qe(parseInt(s.dataset.cancel,10)),W(!0),z("اتلغى الأمر المنتظر.","ok"))}),T("inSL").oninput=()=>W(),i("btnBuy").onclick=()=>Ze("buy"),i("btnSell").onclick=()=>Ze("sell"),i("btnRefresh").onclick=()=>{Te()},i("btnTick").onclick=e=>{De(!bt),e.currentTarget.textContent=bt?"إيقاف":"تشغيل"},i("btnManual").onclick=()=>{let e=parseFloat(T("manualPrice").value);if(!(e>0)){z("اكتب سعرًا يدويًا صحيحًا للزوج المختار.","err");return}Ht(g,e),i("srcLine").textContent=`سعر ${X(g)} مضبوط بإيدك دلوقتي (${m(g,e)}) — ده سعر تجريبي منك.`,wt(),W(!0),z(`اتثبت سعر ${X(g)} بإيدك.`,"ok")},i("btnExport").onclick=()=>{let e=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),demo:!0,state:p},null,2)],{type:"application/json"}),s=document.createElement("a");s.href=URL.createObjectURL(e),s.download="paper-trading-log.json",s.click(),setTimeout(()=>URL.revokeObjectURL(s.href),2e3)},i("btnReset").onclick=()=>{confirm(`تصفير التجربة والرجوع لرصيد ${v(1024.6)} وحذف السجل؟`)&&(Ne(),W(!0),O(),z("اتصفّرت التجربة.","ok"))},document.querySelectorAll("#orderTabs button").forEach(e=>{e.onclick=()=>{Ut=e.dataset.type,document.querySelectorAll("#orderTabs button").forEach(s=>{s.className=s===e?"on":""}),i("priceField").style.display=Ut==="market"?"none":"block",i("priceLabel").textContent=Ut==="limit"?"ننفذ لما السعر يوصل لكام؟":"ننفذ لما السعر يكسر كام؟",Ut!=="market"&&(T("inPrice").value=m(g,w[g]))}}),i("btnTfDaily").onclick=()=>{It("daily")},i("btnTfSim").onclick=()=>{It("sim")},i("btnZoomIn").onclick=Ke,i("btnZoomOut").onclick=Ge,i("btnAnalyze").onclick=()=>{let e=$e();if(!e){z("التحليل لسه بيتحمل — استنى لحظة وجرّب تاني.","warn");return}t.value=g,T("inReason").value=e,z("اتكتب التحليل في خانة السبب فوق — راجعه قبل ما تفتح أي صفقة.","ok")},i("btnAdvanced").onclick=()=>{let e=i("advanced"),s=e.style.display==="none";e.style.display=s?"block":"none",i("btnAdvanced").textContent=s?"إخفاء المتقدم":"متقدم",ze(s),s&&e.scrollIntoView({behavior:"smooth",block:"start"})},Xe()}Qe();Je();Ye();St();W(!0);Te();It("daily");setInterval(()=>{if(!bt)return;Ee(),Re();let t=wt();W(Q==="sim"),Q==="sim"&&at(),O();for(let e of t)z(e,"ok")},2e3);})();
 </script>
 </body>
 </html>

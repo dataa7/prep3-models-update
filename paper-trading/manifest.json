@@ -1,6 +1,6 @@
 {
-  "version": 12,
+  "version": 13,
   "forced": false,
-  "note": "1.0.0.12 gemini redesign",
+  "note": "1.0.0.13 gemini redesign",
   "ota": "ota-index.html"
 }
