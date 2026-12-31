@@ -2048,7 +2048,7 @@ function onUpdateError(msg){
 function checkUpdateOnLaunch(){
   if(!UPDATE_MANIFEST_URL||!/^https:\/\//.test(UPDATE_MANIFEST_URL))return;
   fetch(UPDATE_MANIFEST_URL,{cache:"no-store"}).then(function(r){return r.ok?r.json():null;})
-  .then(function(pkg){if(pkg&&Number(pkg.version)>APP_VERSION)showUpdateBanner(pkg);})
+  .then(function(pkg){if(pkg&&Number(pkg.version)>OTA_VERSION)showUpdateBanner(pkg);})
   .catch(function(){});}
 
 function downloadUpdate(url){var b=document.getElementById('updateBanner');
@@ -2586,7 +2586,7 @@ function home(){
   app.innerHTML=h;if(!state._keepScroll)window.scrollTo(0,0);updateVoiceInfo();
 }
 
-var APP_VERSION="6.1";
+var APP_VERSION="1.0.0.196";
 function showAbout(){
   stopTimer();stopAudio();
   state.screen="about";state.subject=null;state.showExitConfirm=false;
@@ -5086,9 +5086,9 @@ r.onresult=function(e){var t=e.results[0][0].transcript;if(math)t=mathFromSpeech
 var el=document.querySelector('textarea');if(el){el.value=(el.value?el.value+' ':'')+t;el.dispatchEvent(new Event('input',{bubbles:true}))}};
 r.onerror=function(){toast('معرفتش أسمع، جرب تاني')};r.start();toast(math?'قول المعادلة':'اتكلم دلوقتي')}
 
-var APP_VERSION=195;
-var WHATS_NEW={195:["إصلاح تكرار شريط التحديث"],194:["تحديث OTA داخل التطبيق دون تثبيت","رقم الإصدار ظاهر في رسالة ما الجديد"],175:["إصلاح عرض المعادلات والكسور في الرياضيات","حفظ إجابتك عند الخروج من النموذج والعودة إليه","أيقونة تحديث أعلى الشاشة مع شريط تنزيل","تحسين صياغة رسائل التحديث"]};
-function showWhatsNew(){var v=APP_VERSION,k='prep3_seen_new_'+v;
+var OTA_VERSION=196;
+var WHATS_NEW={196:["إصلاح حلقة شريط التحديث نهائيًا"],195:["إصلاح تكرار شريط التحديث"],194:["تحديث OTA داخل التطبيق دون تثبيت","رقم الإصدار ظاهر في رسالة ما الجديد"],175:["إصلاح عرض المعادلات والكسور في الرياضيات","حفظ إجابتك عند الخروج من النموذج والعودة إليه","أيقونة تحديث أعلى الشاشة مع شريط تنزيل","تحسين صياغة رسائل التحديث"]};
+function showWhatsNew(){var v=OTA_VERSION,k='prep3_seen_new_'+v;
 try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1');}catch(e){}
 var items=WHATS_NEW[v];if(!items)return;
 var d=document.createElement('div');d.className='update-banner';d.style.flexDirection='column';d.style.alignItems='stretch';
