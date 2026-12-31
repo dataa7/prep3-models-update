@@ -1823,7 +1823,7 @@ body,.q-text,textarea,.feedback{-webkit-user-select:text;user-select:text;-webki
     <div style="min-width:0"><div id="topTitle" class="topbar-title">نماذج الصف الثالث الإعدادي</div><div class="topbar-sub" id="topSub">النماذج الاسترشادية الرسمية</div></div>
   </div>
   <div class="topbar-actions">
-    <button id="btnRefresh" class="icon-btn" onclick="if(document.getElementById('updateBanner')){toast('التحديث معروض أمامك.')}else{checkUpdateOnLaunch();toast('جارٍ التحقق من التحديثات…')}" aria-label="البحث عن تحديث"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+    <button id="btnRefresh" class="icon-btn" onclick="if(document.getElementById('updateBanner')){toast('التحديث معروض أمامك.')}else{checkUpdateOnLaunch(true);toast('جارٍ التحقق من التحديثات…')}" aria-label="البحث عن تحديث"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
     <button id="btnFont" class="icon-btn" onclick="toggleFont()" aria-label="تكبير أو تصغير الخط">أ+</button>
     <button id="btnTheme" class="icon-btn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي"></button>
   </div>
@@ -1990,7 +1990,7 @@ function showUpdateBanner(pkg){
 
 function toast(msg){var old=document.getElementById('appToast');if(old)old.remove();var d=document.createElement('div');d.id='appToast';d.style.cssText='position:fixed;bottom:84px;left:50%;transform:translateX(-50%);z-index:200;background:rgba(15,23,42,.92);color:#fff;padding:8px 18px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.25)';d.textContent=msg;document.body.appendChild(d);setTimeout(function(){d.remove();},2400);}
 function startBannerUpdate(){
-  if(window._pendingUpdate&&(window._pendingUpdate.ota||window._pendingUpdate.apk)){downloadUpdate(window._pendingUpdate.ota||window._pendingUpdate.apk);
+  if(window._pendingUpdate&&window._pendingUpdate.ota){downloadUpdate(window._pendingUpdate.ota);
   }else{
     var b=document.getElementById('updateBanner');if(b)b.remove();
     confirmOnlineUpdate();
@@ -2000,19 +2000,23 @@ function startBannerUpdate(){
 function downloadUpdate(url){
   var b=document.getElementById('updateBanner');
   if(!b){b=document.createElement('div');b.className='update-banner';b.id='updateBanner';document.body.appendChild(b);}
-  b.innerHTML="<b>جارٍ تنزيل التحديث…</b><div class='progress' style='flex:1;margin:0'><div class='fill' id='updFill' style='width:2%'></div></div><b id='updPct'>"+arNum(2)+"٪</b>";
+  b.innerHTML="<b>جارٍ تنزيل التحديث…</b><div class='progress' style='flex:1;margin:0'><div class='fill' id='updFill' style='width:2%'></div></div><b id='updPct'>"+arNum(2)+"٪</b><button class='ghost' aria-label='إلغاء' onclick='if(window._otaAbort)window._otaAbort.abort();this.parentElement.remove()'>✕</button>";
   var otaUrl=(window._pendingUpdate&&window._pendingUpdate.ota)||url;
-  fetch(otaUrl,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;
+  var ctl=(window.AbortController?new AbortController():null);window._otaAbort=ctl;
+  var timer=setTimeout(function(){if(ctl)ctl.abort();},60000);
+  fetch(otaUrl,{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){if(!r.ok)throw 0;
     var total=+r.headers.get('content-length')||0,got=0,chunks=[],rd=r.body.getReader();
     function step(){return rd.read().then(function(x){if(x.done)return new Blob(chunks);
       chunks.push(x.value);got+=x.value.length;
       onUpdateProgress(total?Math.min(99,Math.round(got/total*100)):50);return step();});}
-    return step();}).then(function(blob){return blob.text();}).then(function(html){
+    return step();}).then(function(blob){return blob.text();}).then(function(html){clearTimeout(timer);
+    var vm=html.match(/OTA_VERSION=(\d+)/),want=window._pendingUpdate&&Number(window._pendingUpdate.version);
+    if(!vm||(want&&Number(vm[1])!==want)){onUpdateError('ملف التحديث غير مطابق للإصدار المعلن.');return;}
     if(window.AndroidBridge&&AndroidBridge.saveOta&&AndroidBridge.saveOta(html)){
       onUpdateProgress(100);toast('اكتمل التحديث. جارٍ إعادة التشغيل…');
       setTimeout(function(){AndroidBridge.reloadApp();},700);
     }else{onUpdateError('تعذر حفظ التحديث داخل التطبيق.');}
-  }).catch(function(){onUpdateError('تعذر تنزيل التحديث. تأكد من الإنترنت وحاول مجددًا.');});
+  }).catch(function(){clearTimeout(timer);if(document.getElementById('updateBanner'))onUpdateError('تعذر تنزيل التحديث. تأكد من الإنترنت وحاول مجددًا.');});
 }
 function onUpdateProgress(pct){
   var f=document.getElementById('updFill'),t=document.getElementById('updPct');
@@ -2045,11 +2049,11 @@ function onUpdateError(msg){
       +"<button class='ghost' aria-label='إغلاق' onclick='this.parentElement.remove()'>✕</button>";
   }
 }
-function checkUpdateOnLaunch(){
+function checkUpdateOnLaunch(manual){
   if(!UPDATE_MANIFEST_URL||!/^https:\/\//.test(UPDATE_MANIFEST_URL))return;
   fetch(UPDATE_MANIFEST_URL,{cache:"no-store"}).then(function(r){return r.ok?r.json():null;})
-  .then(function(pkg){if(pkg&&Number(pkg.version)>OTA_VERSION)showUpdateBanner(pkg);})
-  .catch(function(){});}
+  .then(function(pkg){if(pkg&&Number(pkg.version)>OTA_VERSION)showUpdateBanner(pkg);else if(manual)toast('أنت تستخدم أحدث نسخة 1.0.0.'+OTA_VERSION);})
+  .catch(function(){if(manual)toast('تعذر التحقق من التحديثات. تأكد من الإنترنت.');});}
 
 function confirmOnlineUpdate(){
   if(!window._pendingUpdate)return;
@@ -2173,6 +2177,17 @@ function _fmtMathInner(expr){
   x=x.replace(/√\(([^()]+)\)/g,"√<span class='rad'>$1</span>");
   /* 3) الكسور: [(بسط)/(مقام)] ثم (بسط)/(مقام) ثم بسط/(مقام) ثم (بسط)/مقام ثم بسط/مقام */
   var atom="(?:√<span class='rad'>[^<]+<\\/span>|√[0-9A-Za-z]+|[0-9A-Za-z\\u0391-\\u03C9]+(?:<sup>[^<]+<\\/sup>|[⁰¹²³⁴⁵⁶⁷⁸⁹ˣʸⁿ]+)*)";
+  x=x.replace(/√\[([^\[\]]+)\]/g,"√<span class='rad'>$1</span>");
+  x=x.replace(/\^\[([^\[\]]+)\]/g,"<sup>$1</sup>");
+  for(var _fi=0;_fi<4;_fi++){
+    var _before=x;
+    x=x.replace(/\[([^\[\]]+)\]\/\[([^\[\]]+)\]/g,"<span class='frac'><span class='num'>$1</span><span class='den'>$2</span></span>");
+    x=x.replace(/\[([^\[\]]+)\]\/\(([^()]+)\)/g,"<span class='frac'><span class='num'>$1</span><span class='den'>$2</span></span>");
+    x=x.replace(/\(([^()]+)\)\/\[([^\[\]]+)\]/g,"<span class='frac'><span class='num'>$1</span><span class='den'>$2</span></span>");
+    x=x.replace(new RegExp("\\[([^\\[\\]]+)\\]\\/("+atom+")","g"),"<span class='frac'><span class='num'>$1</span><span class='den'>$2</span></span>");
+    x=x.replace(new RegExp("("+atom+")\\/\\[([^\\[\\]]+)\\]","g"),"<span class='frac'><span class='num'>$1</span><span class='den'>$2</span></span>");
+    if(x===_before)break;
+  }
   x=x.replace(/\[\(([^()]+)\)\/\(([^()]+)\)\]/g,"<span class='frac'><span class='num'>$1</span><span class='den'>$2</span></span>");
   x=x.replace(/\(([^()]+)\)\/\(([^()]+)\)/g,"<span class='frac'><span class='num'>$1</span><span class='den'>$2</span></span>");
   x=x.replace(new RegExp("("+atom+")\\/\\(([^()]+)\\)","g"),"<span class='frac'><span class='num'>$1</span><span class='den'>$2</span></span>");
@@ -2295,7 +2310,7 @@ function recordAttempt(subjectId,pct,correct,total,wrongIndices){
 function getDraft(){try{var raw=localStorage.getItem(DRAFT_KEY);if(raw)return JSON.parse(raw);}catch(e){}return null;}
 function saveDraft(){
   if(!state.subject)return;
-  try{localStorage.setItem(DRAFT_KEY,JSON.stringify({subjectId:state.subject.id,mode:state.mode,modelNum:state.modelNum,qIndices:state.qIndices,idx:state.idx,answers:state.answers,essay:state.essay,left:state.left,screen:state.screen,selfMarks:state.selfMarks,revealed:state.revealed,freeText:state.freeText,locked:state.locked,drawings:state.drawings,generated:state.generated,genQuestions:state.generated?state.genQuestions:null}));}catch(e){}
+  try{localStorage.setItem(DRAFT_KEY,JSON.stringify({subjectId:state.subject.id,mode:state.mode,modelNum:state.modelNum,qIndices:state.qIndices,idx:state.idx,answers:state.answers,essay:state.essay,left:state.left,screen:state.screen,selfMarks:state.selfMarks,revealed:state.revealed,freeText:state.freeText,locked:state.locked,drawings:state.drawings,generated:state.generated,genQuestions:state.generated?state.genQuestions:null}));}catch(e){try{localStorage.setItem(DRAFT_KEY,JSON.stringify({subjectId:state.subject.id,mode:state.mode,modelNum:state.modelNum,qIndices:state.qIndices,idx:state.idx,answers:state.answers,essay:state.essay,left:state.left,screen:state.screen,selfMarks:state.selfMarks,revealed:state.revealed,freeText:state.freeText,locked:state.locked,drawings:{},generated:state.generated,genQuestions:state.generated?state.genQuestions:null}));}catch(e2){}}
 }
 function clearDraft(){try{localStorage.removeItem(DRAFT_KEY);}catch(e){}}
 function findSubject(id){for(var i=0;i<SUBJECTS.length;i++){if(SUBJECTS[i].id===id)return SUBJECTS[i];}return null;}
@@ -2577,7 +2592,7 @@ function home(){
   app.innerHTML=h;if(!state._keepScroll)window.scrollTo(0,0);updateVoiceInfo();
 }
 
-var APP_VERSION="1.0.0.197";
+var APP_VERSION="1.0.0.198";
 function showAbout(){
   stopTimer();stopAudio();
   state.screen="about";state.subject=null;state.showExitConfirm=false;
@@ -2629,7 +2644,7 @@ function resumeDraftLoaded(draft){
   if(state.mode==="exam"&&qAnswered(state.idx))state.locked[state.idx]=true;
   state.essayChecked=false;state.left=draft.left||15*60;state.showExitConfirm=false;state.selfMarks=draft.selfMarks||{};state.revealed=draft.revealed||{};state.freeText=draft.freeText||{};state.locked=draft.locked||{};state.drawings=draft.drawings||{};state.generated=!!draft.generated;state.genQuestions=draft.genQuestions||null;
   if(state.mode==="exam"&&state.left>0&&draft.screen!=="essay")startExamTimer();
-  showQ();
+  if(draft.screen==="essay"&&typeof showEssay==="function")showEssay();else showQ();
 }
 function discardDraft(){
   var draft=getDraft();clearDraft();
@@ -3927,6 +3942,11 @@ function openDraw(){
     +"<button class='tpl-math' onclick='drawTemplate(\"parabola\")' title='منحنى' aria-label='قالب منحنى'>∪</button>"
     +"<button class='tpl-math' onclick='drawTemplate(\"circle\")' title='دائرة بقطر' aria-label='قالب دائرة'>⊘</button>"
     +"<button class='tpl-math' onclick='drawTemplate(\"rect\")' title='مستطيل' aria-label='قالب مستطيل'>▭</button>"
+    +"<button class='tpl-math' onclick='drawTemplate(\"para\")' title='متوازي أضلاع' aria-label='قالب متوازي أضلاع'><svg viewBox='0 0 24 24'><path d='M7 6h14l-4 12H3z'/></svg></button>"
+    +"<button class='tpl-math' onclick='drawTemplate(\"trap\")' title='شبه منحرف' aria-label='قالب شبه منحرف'><svg viewBox='0 0 24 24'><path d='M8 6h8l5 12H3z'/></svg></button>"
+    +"<button class='tpl-math' onclick='drawTemplate(\"rhombus\")' title='معين' aria-label='قالب معين'><svg viewBox='0 0 24 24'><path d='M12 3l8 9-8 9-8-9z'/></svg></button>"
+    +"<button class='tpl-math' onclick='drawTemplate(\"penta\")' title='خماسي' aria-label='قالب خماسي'><svg viewBox='0 0 24 24'><path d='M12 3l9 7-3.5 10h-11L3 10z'/></svg></button>"
+    +"<button class='tpl-math' onclick='drawTemplate(\"hexa\")' title='سداسي' aria-label='قالب سداسي'><svg viewBox='0 0 24 24'><path d='M7 4h10l4 8-4 8H7L3 12z'/></svg></button>"
     +"<button class='tpl-science' onclick='drawTemplate(\"circuit\")' title='دائرة كهربية' aria-label='قالب دائرة كهربية'>⏚</button>"
     +"<button class='tpl-science' onclick='drawTemplate(\"lens\")' title='عدسة' aria-label='قالب عدسة'>◐</button>"
     +"<button class='tpl-science' onclick='drawTemplate(\"cell\")' title='خلية' aria-label='قالب خلية'>⬡</button></div></div>"
@@ -4372,6 +4392,25 @@ function redrawDraw(cur,forSave){
       c.fillStyle='rgba(100,116,139,.95)';c.font='bold 16px sans-serif';
       c.fillText(Math.round(Math.hypot(sh.b[0]-sh.a[0],sh.b[1]-sh.a[1])/45*_draw.unit)+(_draw.unit===10?' مم':' سم'),mx+8,my-8);
     }
+    if(sh.t==='poly'&&sh.measure&&!forSave){
+      var cx=0,cy=0;sh.pts.forEach(function(p){cx+=p[0];cy+=p[1];});cx/=sh.pts.length;cy/=sh.pts.length;
+      c.font='bold 16px sans-serif';
+      sh.pts.forEach(function(p,i){
+        var n=sh.pts[(i+1)%sh.pts.length],mx2=(p[0]+n[0])/2,my2=(p[1]+n[1])/2;
+        var dx=mx2-cx,dy=my2-cy,dl=Math.hypot(dx,dy)||1;
+        c.fillStyle='rgba(100,116,139,.95)';
+        c.fillText(Math.round(Math.hypot(n[0]-p[0],n[1]-p[1])/45*_draw.unit)+(_draw.unit===10?' مم':' سم'),mx2+dx/dl*14-14,my2+dy/dl*14);
+        var pv=sh.pts[(i+sh.pts.length-1)%sh.pts.length];
+        var v1=[pv[0]-p[0],pv[1]-p[1]],v2=[n[0]-p[0],n[1]-p[1]];
+        var cos=(v1[0]*v2[0]+v1[1]*v2[1])/((Math.hypot(v1[0],v1[1])*Math.hypot(v2[0],v2[1]))||1);
+        var deg=Math.round(Math.acos(Math.max(-1,Math.min(1,cos)))*180/Math.PI);
+        var ix=cx-p[0],iy=cy-p[1],il=Math.hypot(ix,iy)||1;
+        c.strokeStyle='rgba(180,83,9,.85)';c.lineWidth=2;
+        c.beginPath();c.arc(p[0],p[1],30,Math.atan2(v1[1],v1[0]),Math.atan2(v2[1],v2[0]));c.stroke();
+        c.fillStyle='#b45309';
+        c.fillText(deg+'°',p[0]+ix/il*52-14,p[1]+iy/il*52+6);
+      });
+    }
   });
 
   if(!forSave){
@@ -4548,19 +4587,28 @@ function drawFill(){
     }
   });
   redrawDraw();
-  drawLabel(filled?'اتظلّل الشكل':'التظليل للمثلث والمستطيل والدائرة');
+  drawLabel(filled?'اتظلّل الشكل':'التظليل للأشكال المغلقة');
 }
 function drawTemplate(kind){
   _draw.hist.push(JSON.stringify(_draw.shapes));_draw.redo=[];
   var c=_draw.color,w=_draw.width,gid='g'+(++_draw.gidSeq),startIdx=_draw.shapes.length;
   if(kind==='tri'){
     _draw.shapes.push(
-      {t:'poly',pts:[[180,540],[360,270],[540,540]],w:w,c:c,gid:gid},
+      {t:'poly',pts:[[180,540],[360,270],[540,540]],w:w,c:c,gid:gid,measure:true},
       {t:'label',a:[152,575],text:'A',c:c,gid:gid,vIdx:0},
       {t:'label',a:[350,250],text:'B',c:c,gid:gid,vIdx:1},
       {t:'label',a:[548,575],text:'C',c:c,gid:gid,vIdx:2}
     );
   }
+  function polyTpl(pts,lab){
+    _draw.shapes.push({t:'poly',pts:pts,w:w,c:c,gid:gid,measure:true});
+    pts.forEach(function(q,i){_draw.shapes.push({t:'label',a:lab[i],text:String.fromCharCode(65+i),c:c,gid:gid,vIdx:i});});
+  }
+  if(kind==='para')polyTpl([[180,540],[495,540],[585,315],[270,315]],[[150,575],[503,575],[590,302],[238,302]]);
+  if(kind==='trap')polyTpl([[135,540],[585,540],[450,315],[270,315]],[[105,575],[593,575],[458,302],[238,302]]);
+  if(kind==='rhombus')polyTpl([[135,405],[360,540],[585,405],[360,270]],[[95,415],[350,585],[593,415],[350,252]]);
+  if(kind==='penta')polyTpl([[360,225],[531,349],[466,551],[254,551],[189,349]],[[350,205],[545,345],[475,590],[225,590],[150,345]]);
+  if(kind==='hexa')polyTpl([[180,405],[270,561],[450,561],[540,405],[450,249],[270,249]],[[140,415],[255,600],[455,600],[548,415],[455,235],[245,235]]);
   if(kind==='parabola'){
     var pts=[];for(var x=-6;x<=6;x+=0.5)pts.push([360+x*45,540-x*x*11]);
     _draw.shapes.push({t:'pen',pts:pts,w:w,c:c,gid:gid});
@@ -4894,7 +4942,7 @@ function onSpeechResult(t){
 }
 function listenAgain(){var lang=currentLang();if(window.AndroidBridge&&AndroidBridge.listen)AndroidBridge.listen(lang);else listen()}
 function onSpeechCanceled(){micOn=false;var m=document.getElementById("speechmsg");if(m)m.innerHTML="";}
-function onSpeechUnavailable(msg){var m=document.getElementById("speechmsg");if(m)m.innerHTML="<div class='feedback warnbox'>"+esc(msg||T("تعذر استخدام الميكروفون حاليًا.","The microphone is not available right now."))+"</div>";}
+function onSpeechUnavailable(msg){micOn=false;var m=document.getElementById("speechmsg");if(m)m.innerHTML="<div class='feedback warnbox'>"+esc(msg||T("تعذر استخدام الميكروفون حاليًا.","The microphone is not available right now."))+"</div>";}
 
 function finish(){
   stopTimer();stopAudio();
@@ -5068,8 +5116,11 @@ if(_bootDraft&&_bootDraft.subjectId&&((_bootDraft.answers&&Object.keys(_bootDraf
 else home();
 if(!getPrefs().tourDone){setTimeout(function(){if(state.screen==="home")startTour();},450);}
 
-function mathFromSpeech(t){var m={'أس':'^','تربيع':'²','تكعيب':'³','زائد':'+','ناقص':'−','في':'×','على':'÷','يساوي':'=','قوس مفتوح':'(','قوس مقفول':')','جذر':'√','باي':'π','صفر':'0','واحد':'1','اتنين':'2','اثنين':'2','تلاتة':'3','ثلاثة':'3','أربعة':'4','اربعة':'4','خمسة':'5','ستة':'6','سبعة':'7','تمانية':'8','ثمانية':'8','تسعة':'9','عشرة':'10','إكس':'x','اكس':'x','واي':'y','سين':'x','صاد':'y'};
-Object.keys(m).forEach(function(k){t=t.split(k).join(' '+m[k]+' ')});return t.replace(/\s+/g,' ').trim()}
+function mathFromSpeech(t){var m={'جذر تربيعي':'√','قوس مفتوح':'(','قوس مقفول':')','قوس مغلق':')','تربيع':'²','تكعيب':'³','يساوي':'=','زائد':'+','ناقص':'−','سالب':'−','ضرب':'×','قسمة':'÷','على':'÷','في':'×','أس':'^','جذر':'√','باي':'π','فاصلة':'.','نص':'½','ربع':'¼','صفر':'0','واحد':'1','اتنين':'2','اثنين':'2','تلاتة':'3','ثلاثة':'3','أربعة':'4','اربعة':'4','خمسة':'5','ستة':'6','سبعة':'7','تمانية':'8','ثمانية':'8','تسعة':'9','عشرة':'10','إكس':'x','اكس':'x','واي':'y','نون':'n'};
+Object.keys(m).sort(function(a,b){return b.length-a.length;}).forEach(function(k){
+  var re=new RegExp('(^|\\s)'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?=\\s|$)','g');
+  t=t.replace(re,'$1'+m[k]+' ');
+});return t.replace(/\s+/g,' ').trim()}
 function voiceDictate(math){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(!SR){toast('الإملاء الصوتي مش متاح على الجهاز ده');return}
 var r=new SR();r.lang='ar-EG';r.interimResults=false;
@@ -5077,8 +5128,8 @@ r.onresult=function(e){var t=e.results[0][0].transcript;if(math)t=mathFromSpeech
 var el=document.querySelector('textarea');if(el){el.value=(el.value?el.value+' ':'')+t;el.dispatchEvent(new Event('input',{bubbles:true}))}};
 r.onerror=function(){toast('معرفتش أسمع، جرب تاني')};r.start();toast(math?'قول المعادلة':'اتكلم دلوقتي')}
 
-var OTA_VERSION=197;
-var WHATS_NEW={197:["إصلاح تحديث OTA بعد مراجعة جيمي"],196:["إصلاح حلقة شريط التحديث نهائيًا"],195:["إصلاح تكرار شريط التحديث"],194:["تحديث OTA داخل التطبيق دون تثبيت","رقم الإصدار ظاهر في رسالة ما الجديد"],175:["إصلاح عرض المعادلات والكسور في الرياضيات","حفظ إجابتك عند الخروج من النموذج والعودة إليه","أيقونة تحديث أعلى الشاشة مع شريط تنزيل","تحسين صياغة رسائل التحديث"]};
+var OTA_VERSION=198;
+var WHATS_NEW={198:["أشكال هندسية جديدة في الرسم: متوازي أضلاع وشبه منحرف ومعين وخماسي وسداسي بالحروف والزوايا وأطوال الأضلاع","تحسين عرض الكسور في المعادلات","استكمال الإجابة من نفس الشاشة","تحسين الإملاء الصوتي للمعادلات","تحديث OTA بمهلة وإلغاء ورسالة أحدث نسخة"],197:["إصلاح تحديث OTA بعد مراجعة جيمي"],196:["إصلاح حلقة شريط التحديث نهائيًا"],195:["إصلاح تكرار شريط التحديث"],194:["تحديث OTA داخل التطبيق دون تثبيت","رقم الإصدار ظاهر في رسالة ما الجديد"],175:["إصلاح عرض المعادلات والكسور في الرياضيات","حفظ إجابتك عند الخروج من النموذج والعودة إليه","أيقونة تحديث أعلى الشاشة مع شريط تنزيل","تحسين صياغة رسائل التحديث"]};
 function showWhatsNew(){var v=OTA_VERSION,k='prep3_seen_new_'+v;
 try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1');}catch(e){}
 var items=WHATS_NEW[v];if(!items)return;
