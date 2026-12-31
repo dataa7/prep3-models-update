@@ -1988,9 +1988,9 @@ function showUpdateBanner(pkg){
   document.body.appendChild(b);
 }
 
+function toast(msg){var old=document.getElementById('appToast');if(old)old.remove();var d=document.createElement('div');d.id='appToast';d.style.cssText='position:fixed;bottom:84px;left:50%;transform:translateX(-50%);z-index:200;background:rgba(15,23,42,.92);color:#fff;padding:8px 18px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.25)';d.textContent=msg;document.body.appendChild(d);setTimeout(function(){d.remove();},2400);}
 function startBannerUpdate(){
-  if(window._pendingUpdate&&window._pendingUpdate.apk){
-    downloadUpdate(window._pendingUpdate.apk);
+  if(window._pendingUpdate&&(window._pendingUpdate.ota||window._pendingUpdate.apk)){downloadUpdate(window._pendingUpdate.ota||window._pendingUpdate.apk);
   }else{
     var b=document.getElementById('updateBanner');if(b)b.remove();
     confirmOnlineUpdate();
@@ -2051,15 +2051,6 @@ function checkUpdateOnLaunch(){
   .then(function(pkg){if(pkg&&Number(pkg.version)>OTA_VERSION)showUpdateBanner(pkg);})
   .catch(function(){});}
 
-function downloadUpdate(url){var b=document.getElementById('updateBanner');
-if(b)b.innerHTML="<b>جارٍ تنزيل التحديث…</b><div class='progress' style='flex:1'><div class='fill' id='updFill' style='width:8%'></div></div><b id='updPct'>"+arNum(8)+"٪</b><button class='ghost' onclick='this.parentElement.remove()'>✕</button>";
-var pct=8,timer=setInterval(function(){pct=Math.min(92,pct+7);var f=document.getElementById('updFill'),t=document.getElementById('updPct');if(f)f.style.width=pct+'%';if(t)t.textContent=arNum(pct)+'٪';},600);
-if(window.AndroidBridge&&AndroidBridge.downloadUpdate){AndroidBridge.downloadUpdate(url);setTimeout(function(){clearInterval(timer);var f=document.getElementById('updFill'),t=document.getElementById('updPct');if(f)f.style.width='100%';if(t)t.textContent=arNum(100)+'٪';toast('بدأ التنزيل. افتح الإشعار للتثبيت.');},2500);return;}
-fetch(url).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(blob){clearInterval(timer);
-var f=document.getElementById('updFill'),t=document.getElementById('updPct');if(f)f.style.width='100%';if(t)t.textContent=arNum(100)+'٪';
-var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='prep3-update.apk';a.click();
-toast('اكتمل التنزيل. ثبّت التحديث الآن.');})
-.catch(function(){clearInterval(timer);location.href=url;});}
 function confirmOnlineUpdate(){
   if(!window._pendingUpdate)return;
   updateMsg("<div class='feedback warnbox'>جارٍ تثبيت النماذج الجديدة…</div>");
@@ -2586,7 +2577,7 @@ function home(){
   app.innerHTML=h;if(!state._keepScroll)window.scrollTo(0,0);updateVoiceInfo();
 }
 
-var APP_VERSION="1.0.0.196";
+var APP_VERSION="1.0.0.197";
 function showAbout(){
   stopTimer();stopAudio();
   state.screen="about";state.subject=null;state.showExitConfirm=false;
@@ -5086,8 +5077,8 @@ r.onresult=function(e){var t=e.results[0][0].transcript;if(math)t=mathFromSpeech
 var el=document.querySelector('textarea');if(el){el.value=(el.value?el.value+' ':'')+t;el.dispatchEvent(new Event('input',{bubbles:true}))}};
 r.onerror=function(){toast('معرفتش أسمع، جرب تاني')};r.start();toast(math?'قول المعادلة':'اتكلم دلوقتي')}
 
-var OTA_VERSION=196;
-var WHATS_NEW={196:["إصلاح حلقة شريط التحديث نهائيًا"],195:["إصلاح تكرار شريط التحديث"],194:["تحديث OTA داخل التطبيق دون تثبيت","رقم الإصدار ظاهر في رسالة ما الجديد"],175:["إصلاح عرض المعادلات والكسور في الرياضيات","حفظ إجابتك عند الخروج من النموذج والعودة إليه","أيقونة تحديث أعلى الشاشة مع شريط تنزيل","تحسين صياغة رسائل التحديث"]};
+var OTA_VERSION=197;
+var WHATS_NEW={197:["إصلاح تحديث OTA بعد مراجعة جيمي"],196:["إصلاح حلقة شريط التحديث نهائيًا"],195:["إصلاح تكرار شريط التحديث"],194:["تحديث OTA داخل التطبيق دون تثبيت","رقم الإصدار ظاهر في رسالة ما الجديد"],175:["إصلاح عرض المعادلات والكسور في الرياضيات","حفظ إجابتك عند الخروج من النموذج والعودة إليه","أيقونة تحديث أعلى الشاشة مع شريط تنزيل","تحسين صياغة رسائل التحديث"]};
 function showWhatsNew(){var v=OTA_VERSION,k='prep3_seen_new_'+v;
 try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1');}catch(e){}
 var items=WHATS_NEW[v];if(!items)return;
@@ -5095,6 +5086,7 @@ var d=document.createElement('div');d.className='update-banner';d.style.flexDire
 d.innerHTML="<b>ما الجديد في إصدار 1.0.0."+v+"؟</b>"+items.map(function(x){return "<div>✔️ "+esc(x)+"</div>"}).join("")+"<button class='alt' onclick='this.parentElement.remove()'>تمام</button>";
 document.body.appendChild(d);}
 setTimeout(showWhatsNew,1200);
+setTimeout(checkUpdateOnLaunch,1800);
 </script>
 <template id='gemCalc'>
 
