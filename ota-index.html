@@ -1820,6 +1820,8 @@ body,.q-text,textarea,.feedback{-webkit-user-select:text;user-select:text;-webki
 .math .frac .num,.math-line .frac .num{border-bottom:1.8px solid currentColor;padding:0 6px 2px;display:block}
 .math .frac .den,.math-line .frac .den{padding:2px 6px 0;display:block}
 .math .rad,.math-line .rad{border-top:1.8px solid currentColor;padding:0 3px}
+.math-preview{margin-top:8px;padding:8px 12px;border:1px dashed var(--line,#e5ddcb);border-radius:12px;background:var(--card,#fff);font-size:1.05em;line-height:1.7;white-space:pre-wrap;overflow-x:auto}
+.math-preview .mp-label{display:block;font-size:.78em;font-weight:800;opacity:.65;margin-bottom:2px}
 
 </style>
 </head>
@@ -2177,7 +2179,7 @@ function esc(s){
    Without isolation the bidi algorithm reverses e.g. 3^y = 2 into 2 = y^3. */
 /* تنسيق المعادلات والكسور والأسس: عزل المعادلة كاملة LTR أولاً ثم تنسيق الأسس والكسور بداخلها بدون قلب أو تسريب كود */
 function _fmtMathInner(expr){
-  var x=expr;
+  var x=expr.replace(/\s*\/\s*/g,"/");
   /* 1) الأسس أولاً حتى تعمل داخل البسط والمقام */
   x=x.replace(/\^\(([^()]+)\)/g,"<sup>$1</sup>");
   x=x.replace(/\^([+\-−]?[0-9A-Za-z]+)/g,"<sup>$1</sup>");
@@ -2219,6 +2221,17 @@ function mathFmt(s){
     var isDisplay=(core.length>=34&&/=/.test(core));
     return lead+(isDisplay?"<span class='math-line'>"+inner+"</span>":"<bdi dir='ltr' class='math'>"+inner+"</bdi>")+trail;
   });
+}
+function mathPreviewHtml(txt){
+  var t=String(txt||"");
+  if(!/[\^/÷√²³]/.test(t))return "";
+  return "<span class='mp-label'>معاينة المعادلة</span>"+mathFmt(t.replace(/÷/g,"/"));
+}
+function updateMathPreview(){
+  var box=document.getElementById("mathPreview"),ta=document.getElementById("freeAns");
+  if(!box||!ta)return;
+  var html=mathPreviewHtml(ta.value);
+  box.innerHTML=html;box.style.display=html?"":"none";
 }
 function arNum(n){
   var d=["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
@@ -3311,6 +3324,7 @@ function showQ(keepScroll){
   }else{
     var ft=state.freeText[state.idx]||"";
     h+="<div class='answer-box'><textarea id='freeAns' class='"+(ltr?"ltr":"")+"' placeholder='"+(ltr?"Write your answer here, or use voice dictation…":"اكتب إجابتك هنا، أو استخدم الإملاء الصوتي…")+"' oninput='onFreeInput()' aria-label='"+T("إجابتك","Your answer")+"'"+(isLocked()?" disabled":"")+">"+esc(ft)+"</textarea><button type='button' class='mic-circle' onclick='listenFree()' aria-label='"+T("أجب بصوتك","Answer by voice")+"' title='"+T("أجب بصوتك","Answer by voice")+"'"+(isLocked()?" disabled":"")+">"+ICO.mic+"</button></div>";
+    if(state.subject&&(state.subject.id==="math"||state.subject.id==="science")){var _mp=mathPreviewHtml(ft);h+="<div id='mathPreview' class='math-preview' aria-live='polite'"+(_mp?"":" style='display:none'")+">"+_mp+"</div>";}
     if(state.subject&&(state.subject.id==="math"||state.subject.id==="science")){
       var needsDraw=/ارسم|منحنى|مثلث|دائرة|شكل|هندس/.test(q.q||"");
       h+="<div class='sym-bar'>"+(state.subject.id==="math"?"<button type='button' onclick='toggleSymPop(this)'>∴ رموز</button>":"")+"<button type='button' onclick='openDraw()'"+(needsDraw?" style='background:rgba(212,175,55,.25);border-color:#D4AF37;color:#FFE259'":"")+">✎ "+(needsDraw?"ارسم — السؤال بيطلب رسم":"ارسم")+"</button><div class='sym-pop' id='symPop' style='display:none'>";
@@ -4785,6 +4799,7 @@ function onFreeInput(){
   var ta=document.getElementById("freeAns");if(!ta)return;
   state.freeText[state.idx]=ta.value;
   var wc=document.getElementById("wordCnt");if(wc)wc.textContent=T("عدد الكلمات: ","Words: ")+num(countWords(ta.value));
+  updateMathPreview();
   saveDraft();
 }
 function revealModel(){state.revealed[state.idx]=true;saveDraft();showQ(true);}
@@ -5031,8 +5046,8 @@ function renderResult(pct,correct,total,weak,wrongRealIndices){
       h+="<div class='meta"+(ltr?" ltr":"")+"'>"+T("الشرح:","Explanation:")+" "+esc(rq.why)+"</div>";
     }else{
       var ftxt=state.freeText[j]||"";
-      h+="<div class='meta"+(ltr?" ltr":"")+"' style='white-space:pre-wrap'>"+T("إجابتك:","Your answer:")+" <b>"+(ftxt?esc(ftxt):T("بدون إجابة","No answer"))+"</b></div>";
-      h+="<div class='meta"+(ltr?" ltr":"")+"' style='white-space:pre-wrap'>"+T("الإجابة النموذجية:","Model answer:")+" <b>"+esc(rq.model)+"</b></div>";
+      h+="<div class='meta"+(ltr?" ltr":"")+"' style='white-space:pre-wrap'>"+T("إجابتك:","Your answer:")+" <b>"+(ftxt?mathFmt(ftxt.replace(/÷/g,"/")):T("بدون إجابة","No answer"))+"</b></div>";
+      h+="<div class='meta"+(ltr?" ltr":"")+"' style='white-space:pre-wrap'>"+T("الإجابة النموذجية:","Model answer:")+" <b>"+mathFmt(rq.model)+"</b></div>";
       h+=matchHtml(ftxt,rq.model,total,rq.alt);
     }
     h+="<div class='mt-8'><button class='listen-btn' onclick='speakReviewItem("+rIdx+")' aria-label='"+T("استمع للإجابة","Listen to the answer")+"'>"+ICO.speak+"<span>"+T("استمع","Listen")+"</span></button></div></div>";
@@ -5132,12 +5147,12 @@ t=t.replace(/(^|\s)مرفوع\s+(?:ل{1,2}|إلى\s+|الى\s+)?(?:ال)?[اأإ
 t=t.replace(/(^|\s)(?:ال)?[اأإ]وس(?=\s|$)/g,"$1^ ");
 t=t.replace(/([\d٠-٩xXyY])\s*(?:ال)?[اأإ]س(?=[\d٠-٩\-−])/g,"$1^");
 t=t.replace(/(^|\s)(?:ال)?[اأإ]س(?=[\d٠-٩\-−])/g,"$1^");
-var m={'جذر تربيعي':'√','قوس مفتوح':'(','قوس مقفول':')','قوس مغلق':')','تربيع':'²','تكعيب':'³','يساوي':'=','زائد':'+','ناقص':'−','سالب':'−','ضرب':'×','قسمة':'÷','على':'÷','في':'×','أس':'^','اس':'^','إس':'^','أوس':'^','اوس':'^','الأس':'^','الاس':'^','قوة':'^','جذر':'√','باي':'π','فاصلة':'.','نص':'½','ربع':'¼','صفر':'0','واحد':'1','اتنين':'2','اثنين':'2','تلاتة':'3','ثلاثة':'3','أربعة':'4','اربعة':'4','خمسة':'5','ستة':'6','سبعة':'7','تمانية':'8','ثمانية':'8','تسعة':'9','عشرة':'10','إكس':'x','اكس':'x','واي':'y','نون':'n'};
+var m={'جذر تربيعي':'√','قوس مفتوح':'(','قوس مقفول':')','قوس مغلق':')','تربيع':'²','تكعيب':'³','يساوي':'=','زائد':'+','ناقص':'−','سالب':'−','ضرب':'×','قسمة':'÷','على':'/','في':'×','أس':'^','اس':'^','إس':'^','أوس':'^','اوس':'^','الأس':'^','الاس':'^','قوة':'^','جذر':'√','باي':'π','فاصلة':'.','نص':'½','ربع':'¼','صفر':'0','واحد':'1','اتنين':'2','اثنين':'2','تلاتة':'3','ثلاثة':'3','أربعة':'4','اربعة':'4','خمسة':'5','ستة':'6','سبعة':'7','تمانية':'8','ثمانية':'8','تسعة':'9','عشرة':'10','إكس':'x','اكس':'x','واي':'y','نون':'n'};
 Object.keys(m).sort(function(a,b){return b.length-a.length;}).forEach(function(k){
   var re=new RegExp('(^|\\s)'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?=\\s|$)','g');
   t=t.replace(re,'$1'+m[k]+' ');
 });
-return t.replace(/\s*\^\s*/g,'^').replace(/\s+/g,' ').trim()}
+return t.replace(/\s*\^\s*([−\-])\s*/g,'^$1').replace(/\s*\^\s*/g,'^').replace(/√\s+/g,'√').replace(/\s*\/\s*/g,'/').replace(/\s+/g,' ').trim()}
 function voiceDictate(math){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(!SR){toast('الإملاء الصوتي مش متاح على الجهاز ده');return}
 var r=new SR();r.lang='ar-EG';r.interimResults=false;
@@ -5145,8 +5160,8 @@ r.onresult=function(e){var t=e.results[0][0].transcript;if(math)t=mathFromSpeech
 var el=document.querySelector('textarea');if(el){el.value=(el.value?el.value+' ':'')+t;el.dispatchEvent(new Event('input',{bubbles:true}))}};
 r.onerror=function(){toast('معرفتش أسمع، جرب تاني')};r.start();toast(math?'قول المعادلة':'اتكلم دلوقتي')}
 
-var OTA_VERSION=202;
-var WHATS_NEW={202:["خط القاهرة في التطبيق كله","إصلاح نطق «أس» في الإملاء الصوتي للمعادلات بكل صوره"],201:["تحسينات عامة على الأداء والاستقرار"],200:["إصلاح نطق «أس» في الإملاء الصوتي للمعادلات بكل صوره"],199:["تحسينات عامة على الأداء والاستقرار"],198:["أشكال هندسية جديدة في الرسم: متوازي أضلاع وشبه منحرف ومعين وخماسي وسداسي بالحروف والزوايا وأطوال الأضلاع","تحسين عرض الكسور في المعادلات","استكمال الإجابة من نفس الشاشة","تحسين الإملاء الصوتي للمعادلات","تحديث OTA بمهلة وإلغاء ورسالة أحدث نسخة"],197:["إصلاح تحديث OTA بعد مراجعة جيمي"],196:["إصلاح حلقة شريط التحديث نهائيًا"],195:["إصلاح تكرار شريط التحديث"],194:["تحديث OTA داخل التطبيق دون تثبيت","رقم الإصدار ظاهر في رسالة ما الجديد"],175:["إصلاح عرض المعادلات والكسور في الرياضيات","حفظ إجابتك عند الخروج من النموذج والعودة إليه","أيقونة تحديث أعلى الشاشة مع شريط تنزيل","تحسين صياغة رسائل التحديث"]};
+var OTA_VERSION=203;
+var WHATS_NEW={203:["الأس المملا صوتيًا يظهر فوق مثل الأسئلة، و«على» تظهر بسطًا ومقامًا في معاينة حية تحت الإجابة"],202:["خط القاهرة في التطبيق كله","إصلاح نطق «أس» في الإملاء الصوتي للمعادلات بكل صوره"],201:["تحسينات عامة على الأداء والاستقرار"],200:["إصلاح نطق «أس» في الإملاء الصوتي للمعادلات بكل صوره"],199:["تحسينات عامة على الأداء والاستقرار"],198:["أشكال هندسية جديدة في الرسم: متوازي أضلاع وشبه منحرف ومعين وخماسي وسداسي بالحروف والزوايا وأطوال الأضلاع","تحسين عرض الكسور في المعادلات","استكمال الإجابة من نفس الشاشة","تحسين الإملاء الصوتي للمعادلات","تحديث OTA بمهلة وإلغاء ورسالة أحدث نسخة"],197:["إصلاح تحديث OTA بعد مراجعة جيمي"],196:["إصلاح حلقة شريط التحديث نهائيًا"],195:["إصلاح تكرار شريط التحديث"],194:["تحديث OTA داخل التطبيق دون تثبيت","رقم الإصدار ظاهر في رسالة ما الجديد"],175:["إصلاح عرض المعادلات والكسور في الرياضيات","حفظ إجابتك عند الخروج من النموذج والعودة إليه","أيقونة تحديث أعلى الشاشة مع شريط تنزيل","تحسين صياغة رسائل التحديث"]};
 
 /* ===== تفعيل تحديث 1.0.0.199 بكود خاص (أحمد): من يدخل الكود يعمل عنده التحديث ===== */
 var GATE199_HASH="009a54c7b52cfcb3";
