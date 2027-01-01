@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- OTA_VERSION=61 -->
+<!-- OTA_VERSION=62 -->
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>اختبارات المراحل التعليمية</title>
@@ -116,7 +116,7 @@ body.lowvision .card,body.lowvision .unit,body.lowvision .qcard{border:2px solid
 [dir=ltr] .mm-node{margin:6px 0 6px 26px;text-align:left}
 @media(max-width:380px){.grid{grid-template-columns:1fr 1fr}.hero h2{font-size:20px}.qtext{font-size:17.5px}}
 
-/* ===== فوتر وتنظيم النوافذ v2.6 ===== */
+/* ===== شريط سفلي وتنظيم النوافذ v2.6 ===== */
 main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 150px)}
 #footerbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;box-shadow:0 -4px 18px rgba(18,49,43,.08);border-top:1px solid #ecdfcc;padding:5px 6px calc(env(safe-area-inset-bottom,0px) + 5px)}
 #footerbar .fin{max-width:760px;margin:0 auto;display:flex}
@@ -144,7 +144,7 @@ body.nofooter .nav{bottom:0}
 body.focusmode #footerbar{display:none}
 @media print{#footerbar{display:none!important}}
 
-/* ===== v2.7: تنظيم وتسهيلية ===== */
+/* ===== v2.7: تنظيم والتيسير ===== */
 *{transition:none!important}
 .card,.unit{content-visibility:auto;contain-intrinsic-size:auto 84px}
 .grid{gap:8px}.card{padding:9px 10px;border-radius:14px;min-height:0}
@@ -488,7 +488,7 @@ body.quizfocus .qtext.passage{font-size:15px;font-weight:400;line-height:1.8;bac
 body.quizfocus .nav .btn:first-child{flex:0 0 30%}
 body.quizfocus .nav .btn:nth-child(2){flex:0 0 22%}
 body.quizfocus .nav .btn:last-child{flex:1}
-/* فوتر 60 بنقطة مؤشر */
+/* شريط سفلي 60 بنقطة مؤشر */
 #footerbar{background:#fff;border-top:1px solid var(--line);padding:4px 8px calc(env(safe-area-inset-bottom,0px) + 4px);box-shadow:none}
 #footerbar button{min-height:52px;border-radius:10px;color:var(--mut2);position:relative;padding:4px 0 6px}
 #footerbar button .fi{height:20px}#footerbar button .fi svg{width:20px;height:20px}
@@ -611,7 +611,7 @@ h3.sec:before,.setgroup:before{background:var(--brand)}
 .nav{background:rgba(255,255,255,.97);border-top:1px solid var(--line)}
 body.calm{background:#f3ead9}body.calm .hero{background:linear-gradient(150deg,#8a4a52,#5c2a30)}
 body.calm .btn.primary{background:#8a4a52}body.calm #footerbar button.on{color:#8a4a52}
-/* النظام الرفيع: أزرار قصيرة سطر واحد، كروت صغيرة، فوتر صغير، بلا ازدحام */
+/* النظام الرفيع: أزرار قصيرة سطر واحد، بطاقات صغيرة، شريط سفلي صغير، بلا ازدحام */
 .btn{height:34px;padding:0 12px;font-size:13px;border-radius:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .btn.small{height:30px;padding:0 9px;font-size:12px}
 .nav .btn{height:38px}
@@ -667,7 +667,7 @@ body.bigkids .btn{min-height:44px}
 #otaClose{position:absolute;top:6px;inset-inline-end:8px;border:0;background:none;font-size:15px;color:var(--mut2);cursor:pointer;padding:2px 6px}
 #verBadge{font-size:10.5px;color:var(--mut2);white-space:nowrap}
 
-/* v3.9: هيدر آمن تحت النوتش وفوتر كامل لآخر الشاشة بلا فراغ طاير */
+/* v3.9: رأس آمن تحت النتوء وشريط سفلي كامل إلى آخر الشاشة بلا فراغ عائم */
 :root{--safe-top:max(env(safe-area-inset-top,0px),48px);--safe-bottom:max(env(safe-area-inset-bottom,0px),14px);--footer-h:54px}
 html,body{margin:0;padding:0}
 header{position:sticky;top:0;margin:0;padding-top:calc(var(--safe-top) + 6px);padding-bottom:6px}
@@ -684,14 +684,14 @@ body.nofooter .nav{bottom:0}
 /* v3.10: مبدل المراحل ثابت في مكانه ولا يقفز لأعلى الشاشة */
 .stageswitch{position:sticky;top:calc(var(--safe-top) + 66px);z-index:15;background:rgba(246,239,228,.97);box-shadow:0 4px 14px rgba(74,8,23,.08)}
 
-/* v3.13: فيكتور تعليمي واضح محفور في الهيدر كله بما فيه جزء النوتش */
+/* v3.13: رسم تعليمي واضح محفور في الرأس كله بما فيه جزء النتوء */
 header{overflow:hidden;isolation:isolate}
 header>*{position:relative;z-index:1}
 .headervec{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.13}
 body.calm .headervec{opacity:.18}
 
 /* ===== v3.15 تصميم جيمي — الدفعة الأولى (12 واجهة) — المحتوى الأوسط فقط ===== */
-/* الهيدر والفوتر الحاليان كما هما؛ الاستثناء الوحيد ترس الإعدادات الأبيض */
+/* الرأس والشريط السفلي الحاليان كما هما؛ الاستثناء الوحيد ترس الإعدادات الأبيض */
 header .gearbtn.v315gear{background:#6e0e25;color:#fff;border-radius:50%;width:34px;height:34px;box-shadow:0 3px 9px rgba(74,8,23,.28)}
 header .gearbtn.v315gear svg{width:20px;height:20px}
 #view.v315 .card,#view.v315 .unit,#view.v315 .qcard,#view.v315 .orgdash,#view.v315 .orgnext{background:#fff;border:1px solid #eee0cb;border-radius:16px;box-shadow:0 3px 12px rgba(74,8,23,.06)}
@@ -918,7 +918,7 @@ header .gearbtn.v315gear svg{width:20px;height:20px}
 #view.v315-cert .certstamp svg{width:30px;height:30px}
 #view.v315-cert .certsign{margin-top:26px;text-align:start;color:#6f6157;font-size:12.5px}
 #view.v315-cert .certsign:before{content:"";display:block;width:130px;border-top:1px solid #c9a227;margin-bottom:6px}
-/* 02 شريط التحديث وما الجديد — ملتصق بالفوتر كما هو، بلا تغيير زر التحديث */
+/* 02 شريط التحديث وما الجديد — ملتصق بالشريط السفلي كما هو، بلا تغيير زر التحديث */
 #otaBar{border-top:4px solid #6e0e25;border-radius:18px 18px 0 0;padding:13px 16px 12px;box-shadow:0 -8px 28px rgba(74,8,23,.16)}
 #otaBar b{font-size:15px;color:#211713}
 #otaBar .otastar{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:linear-gradient(145deg,#d9a441,#b07d2b);color:#fff;vertical-align:-7px;margin-inline-end:7px}
@@ -946,7 +946,7 @@ body.font130 #view.v315 .btn,body.lowvision #view.v315 .btn{height:44px}
 #view.v315-subject .lesson label{flex:1 1 calc(100% - 34px)}
 #view.v315-subject .lesson .favbtn{margin-inline-start:auto}
 
-/* لمّ عام (معاينة قبل النشر): خطوط أصغر وبطاقات منفصلة وزحمة أقل في التطبيق كله.
+/* لمّ عام (معاينة قبل النشر): خطوط أصغر وبطاقات منفصلة وازدحام أقل في التطبيق كله.
    أوضاع الخط الكبير وضعاف البصر والأطفال والبسيط مستثناة من التصغير. */
 body:not(.lowvision):not(.font130):not(.font115):not(.simple){font-size:14px}
 body:not(.lowvision):not(.font130):not(.font115):not(.simple) header h1{font-size:14px}
@@ -997,7 +997,7 @@ body:not(.lowvision):not(.font130):not(.font115):not(.simple) .sheet p{font-size
 body:not(.lowvision):not(.font130):not(.font115):not(.simple) .stat b{font-size:15px}
 body:not(.lowvision):not(.font130):not(.font115):not(.simple) .seg button{height:28px;font-size:12px}
 body:not(.lowvision):not(.font130):not(.font115):not(.simple) .stageswitch button{height:26px;font-size:12px}
-/* الصغار (أولى–ثالثة ابتدائي) أكبر سنة من العادي بس مش بالحجم القديم */
+/* الصغار (أولى–ثالثة ابتدائي) أكبر قليلًا من العادي وليس بالحجم القديم */
 body.bigkids:not(.lowvision):not(.font130):not(.font115):not(.simple) .card b{font-size:14px}
 body.bigkids:not(.lowvision):not(.font130):not(.font115):not(.simple) .card span{font-size:11.5px}
 body.bigkids:not(.lowvision):not(.font130):not(.font115):not(.simple) .hero h2{font-size:17px}
@@ -1056,7 +1056,7 @@ body:not(.lowvision):not(.font130):not(.font115):not(.simple) #view.v315-home .g
 #view.v315-grade .subjcard328 .ghead b{font-size:11.5px;line-height:1.3;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #view.v315-grade .subjcard328 .gcounts{font-size:9.5px;color:#8a7a6e;white-space:nowrap;line-height:1.5}
 #view.v315-grade .subjcard328 .mastery{position:absolute;top:8px;inset-inline-end:9px;margin:0;padding:1px 6px;font-size:9px;line-height:1.5}
-/* v3.30 الخلفية أفتح شوية */
+/* v3.30 الخلفية أفتح قليلًا */
 :root{--bg:#fbf7ef}
 body{background:linear-gradient(180deg,#fdfaf4,#faf4e8 40%,#fbf7ef)}
 header{background:rgba(251,247,239,.97)}
@@ -235830,7 +235830,7 @@ function validateContent(d){
   for(const s of g.subjects){
    if(!s||!s.name||!Array.isArray(s.terms))return "بنية مادة غير صالحة في "+g.name;
    for(const t of s.terms){
-    if(!t||!Array.isArray(t.units))return "بنية ترم غير صالحة في "+s.name;
+    if(!t||!Array.isArray(t.units))return "بنية فصل دراسي غير صالحة في "+s.name;
     for(const u of t.units){
      if(!u||!Array.isArray(u.lessons))return "بنية وحدة غير صالحة في "+s.name;
      for(const l of u.lessons){
@@ -235860,7 +235860,7 @@ function home(){state.screen="home";setDir(false);nav("");
  const stages=[...new Set(DATA.grades.map(g=>g.stage))];
  let h=`<section class="hero"><h2>اختبار على كل درس ووحدة</h2><p>اختر الصف والمادة، ثم اختبر نفسك في درس واحد، أو وحدة كاملة، أو مجموعة دروس تختارها بنفسك.</p>
  <div class="badges"><span class="badge">12 صفًا</span><span class="badge">درس • وحدة • دروس مختارة</span><span class="badge">يعمل دون إنترنت</span><span class="badge">نسخة المحتوى ${DATA.version}${contentSource==="updated"?" (محدثة)":" (المدمجة)"}</span></div></section>
- <div class="row" style="margin-top:12px"><button class="btn primary" style="flex:1" onclick="openAnalysis()">📊 تحليل مستواي</button><button class="btn ghost" style="flex:1" onclick="openContentUpdate()">🔄 تحديث المحتوى</button></div>`;
+ <div class="row" style="margin-top:12px"><button class="btn primary" style="flex:1" onclick="openAnalysis()">📊 تحليل مستوايَ</button><button class="btn ghost" style="flex:1" onclick="openContentUpdate()">🔄 تحديث المحتوى</button></div>`;
  stages.forEach(st=>{h+=`<h3 class="sec">${esc(st)}</h3><div class="grid">`;
   DATA.grades.filter(g=>g.stage===st).forEach(g=>{
    const ready=g.status==="ready"||g.status==="ready-models";
@@ -236011,7 +236011,7 @@ function finish(auto){const z=state.quiz;if(!z||z.finished)return;z.finished=tru
  <p>${ltr?`You answered ${correct} of ${z.qs.length} correctly (1 mark per question). Pass mark: 50%.`:`أجبت عن ${correct} من ${z.qs.length} إجابة صحيحة (كل سؤال بدرجة). حد النجاح: 50%.`}</p>
  <div class="row" style="justify-content:center"><button class="btn primary" onclick="renderSubject()">${ltr?"Back to lessons":"رجوع للدروس"}</button>
  <button class="btn gold" onclick="retryWrong()">${ltr?"Retry mistakes":"إعادة الأخطاء"}</button>
- <button class="btn ghost" onclick="openAnalysis()">${ltr?"My analysis":"تحليل مستواي"}</button></div></section>`;
+ <button class="btn ghost" onclick="openAnalysis()">${ltr?"My analysis":"تحليل مستوايَ"}</button></div></section>`;
  h+=`<h3 class="sec">${ltr?"Breakdown by lesson":"التفصيل حسب الدرس"}</h3><section class="unit">`;
  breakdown.forEach(e=>{h+=`<div class="ana"><div class="top"><b>${esc(e.lessonTitle)}</b><span>${e.correct}/${e.total} • ${e.pct}%</span></div>
   <div class="bar"><i style="width:${e.pct}%"></i></div></div>`});
@@ -236068,9 +236068,9 @@ function retryMistakesPlan(gradeId,subjectId,term,lessonId){
 function openAnalysis(){state.screen="analysis";setDir(false);
  nav(`<button class="btn ghost" onclick="home()">رجوع للرئيسية</button>`);
  if(!history.length){
-  $("#view").innerHTML=`<div class="crumb"><b>تحليل مستواي</b></div>
+  $("#view").innerHTML=`<div class="crumb"><b>تحليل مستوايَ</b></div>
   <section class="qcard empty"><div style="font-size:44px">📊</div><b>لا توجد محاولات بعد</b><br>
-  أكمل اختبارًا أو تدريبًا واحدًا على الأقل، وسيظهر هنا تحليل نقاط قوتك وضعفك وخطة مراجعة مبنية على نتائجك الفعلية.
+  أكمل اختبارًا أو تدريبًا واحدًا على الأقل، وسيظهر هنا تحليل نقاط قوتك ونقاط ضعفك وخطة مراجعة مبنية على نتائجك الفعلية.
   <br><br><button class="btn primary" onclick="home()">ابدأ أول اختبار</button></section>`;
   window.scrollTo(0,0);return}
  let totC=0,totQ=0;const bySubj=new Map(),byLesson=new Map();
@@ -236091,7 +236091,7 @@ function openAnalysis(){state.screen="analysis";setDir(false);
  const overall=totQ?Math.round(totC/totQ*100):0,w=weakest[0];
  const dayFmt=d=>d.toLocaleDateString("ar-EG-u-nu-latn",{weekday:"long",day:"numeric",month:"long"});
  const today=new Date(),plus3=new Date(Date.now()+3*864e5),plus7=new Date(Date.now()+7*864e5);
- let h=`<div class="crumb"><b>تحليل مستواي</b> • مبني على ${history.length} محاولة محفوظة</div>
+ let h=`<div class="crumb"><b>تحليل مستوايَ</b> • مبني على ${history.length} محاولة محفوظة</div>
  <section class="qcard score"><div class="big">${overall}%</div>
  <p>مستواك العام: ${totC} إجابة صحيحة من ${totQ} سؤالًا في ${history.length} محاولة — ${gradeLabel(overall,false)}</p></section>
  <h3 class="sec">المواد (الأضعف أولًا)</h3><section class="unit">`;
@@ -236139,7 +236139,7 @@ function openContentUpdate(){state.screen="content";setDir(false);
  <div class="msg" id="updMsg"></div>
  <div style="height:16px"></div>
  <button class="btn ghost" style="width:100%" onclick="resetContent()" ${hasOverride?"":"disabled"}>رجوع للمحتوى المدمج</button>
- ${hasOverride?"":`<p style="margin:8px 0 0;font-size:12px;color:#948375;text-align:center">لا توجد نسخة محدثة محفوظة؛ أنت على المدمج أصلًا.</p>`}
+ ${hasOverride?"":`<p style="margin:8px 0 0;font-size:12px;color:#948375;text-align:center">لا توجد نسخة محدثة محفوظة؛ أنت تستخدم النسخة المدمجة بالفعل.</p>`}
  </section>`;
  window.scrollTo(0,0)}
 function applyContent(d){
@@ -236158,7 +236158,7 @@ async function doFetchUpdate(){const url=($("#updUrl").value||"").trim(),btn=$("
   if(!res.ok)throw new Error("رد الخادم بحالة "+res.status);
   let d;try{d=await res.json()}catch(e){throw new Error("الرد ليس JSON صالحًا")}
   applyContent(d)}
- catch(e){updMsg("err","فشل الجلب: "+e.message+" — تأكد من الإنترنت وصحة الرابط، وقد يمنع الخادم الجلب من داخل التطبيق (CORS)؛ عندها الصق JSON في الحقل بالأسفل كبديل.")}
+ catch(e){updMsg("err","فشل الجلب: "+e.message+" — تأكد من الإنترنت وصحة الرابط، وقد يمنع الخادم الجلب من داخل التطبيق (CORS)؛ عندها الصق JSON في الحقل الأسفل بديلًا.")}
  finally{btn.disabled=false;btn.textContent="تحديث من الرابط"}}
 function doPasteImport(){const txt=($("#updPaste").value||"").trim();
  if(!txt){updMsg("err","الصق محتوى JSON أولًا.");return}
@@ -236230,8 +236230,8 @@ function checkParentPin(){const v=document.getElementById("pinIn").value;
  else{const m=document.getElementById("pinMsg");m.className="msg err";m.textContent="الرقم السري غير صحيح."}}
 function renderParent(){const w=weeklyStats(),pin=lsGet("agParentPin","");
  let h=`<section class="qcard score"><div class="big">${w.pct}%</div>
- <p>مستوى آخر 7 أيام: ${w.c} إجابة صحيحة من ${w.t} سؤالًا في ${w.recent.length} محاولة</p></section>`;
- if(!w.recent.length)h+=`<section class="unit"><p style="margin:0;color:#7d6d60;font-size:13.5px;line-height:1.8">لا توجد محاولات في آخر 7 أيام بعد. سيظهر التقرير الأسبوعي هنا تلقائيًا بعد أول اختبار.</p></section>`;
+ <p>مستوى الأيام السبعة الأخيرة: ${w.c} إجابة صحيحة من ${w.t} سؤالًا في ${w.recent.length} محاولة</p></section>`;
+ if(!w.recent.length)h+=`<section class="unit"><p style="margin:0;color:#7d6d60;font-size:13.5px;line-height:1.8">لا توجد محاولات في الأيام السبعة الأخيرة بعد. سيظهر التقرير الأسبوعي هنا تلقائيًا بعد أول اختبار.</p></section>`;
  else{h+=`<h3 class="sec">المواد هذا الأسبوع (الأضعف أولًا)</h3><section class="unit">`;
   w.subjects.forEach(e=>{h+=`<div class="ana"><div class="top"><b>${esc(e.label)}</b><span>${e.correct}/${e.total} • ${e.pct}%</span></div>
    <small>${e.attempts} محاولة</small><div class="bar"><i style="width:${e.pct}%"></i></div></div>`});
@@ -236377,7 +236377,7 @@ function persistProfile(){const d=profileData();
  saveHistory=function(){_sh();persistProfile()}})();
 function openProfiles(){const ps=profiles(),cur=currentProfileId();
  let h=`<section class="unit"><h4>👤 حسابات الطلاب على هذا الجهاز</h4>
- <p>لكل طالب تقدمه ومحاولاته ونقاطه منفصلة. الحساب الحالي مظلل.</p>`;
+ <p>لكل طالب تقدمه ومحاولاته ونقاطه منفصلة. الحساب الحالي مميَّز بالتظليل.</p>`;
  ps.forEach(p=>{const g=gradeById(p.gradeId);
   h+=`<div class="plan" style="${p.id===cur?"border-color:#7d122c;background:#f9e9ec":""}">
    <div class="what"><b>${esc(p.name)}</b><small>${g?esc(g.name):""}${p.id===cur?" • الحساب الحالي":""}</small></div>
@@ -236415,7 +236415,7 @@ function backupObject(){const p=profiles().find(x=>x.id===currentProfileId());
  return{app:"all-grades-tests",backupVersion:1,exportedAt:new Date().toISOString(),
   profile:p,progress,history,challenges:lsGet("agChallenges",{})}}
 function exportBackup(){document.getElementById("backupBox").value=JSON.stringify(backupObject());
- const m=document.getElementById("bkMsg");m.className="msg ok";m.textContent="تم تجهيز النسخة الاحتياطية في الحقل بالأعلى — انسخها واحتفظ بها."}
+ const m=document.getElementById("bkMsg");m.className="msg ok";m.textContent="تم تجهيز النسخة الاحتياطية في الحقل العلوي — انسخها واحتفظ بها."}
 function downloadBackup(){const blob=new Blob([JSON.stringify(backupObject(),null,1)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="all-grades-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
@@ -236440,7 +236440,7 @@ function openTeacher(){const saved=lsGet("agTeacherQuizzes",[]);
  <div style="height:10px"></div><textarea class="search" id="teacherCode" placeholder="رمز الاختبار يظهر هنا"></textarea>
  <div class="row" style="margin-top:10px"><button class="btn gold" style="flex:1" onclick="copyText(document.getElementById('teacherCode').value,'تم نسخ رمز الاختبار.')">نسخ الرمز</button>
  <button class="btn ghost" style="flex:1" onclick="shareText(document.getElementById('teacherCode').value)">مشاركة الرمز</button></div></section>
- <section class="unit"><h4>🎓 أنا طالب: عندي رمز اختبار</h4>
+ <section class="unit"><h4>🎓 أنا طالب: لديّ رمز اختبار</h4>
  <textarea class="search" id="studentCode" placeholder="الصق رمز الاختبار هنا"></textarea>
  <div style="height:10px"></div><button class="btn primary" style="width:100%" onclick="playTeacherCode()">ابدأ اختبار المعلم</button>
  <div class="msg" id="tcMsg"></div></section>`;
@@ -236502,7 +236502,7 @@ function deleteExamDate(i){const dates=lsGet("agExamDates",[])
  lsSet("agExamDates",dates);openCountdown()}
 /* 4) أسئلة ذكاء وتفكير (أصلية) */
 const IQ_BANK={
-young:[["ما العدد التالي: 2، 4، 6، 8، ...؟",["9","10","12","14"],1,"نضيف 2 كل مرة."],
+young:[["ما العدد التالي: 2، 4، 6، 8، ...؟",["9","10","12","14"],1,"نضيف 2 في كل مرة."],
 ["أي شكل مختلف عن الباقي؟",["مربع","مثلث","دائرة","مستطيل"],2,"الدائرة بلا زوايا."],
 ["إذا كان معك 3 تفاحات وأخذت 2، كم معك؟",["1","2","3","5"],1,"أخذت اثنتين فهما معك."],
 ["ما عكس كلمة (فوق)؟",["أمام","تحت","يمين","بعيد"],1,"عكس فوق هو تحت."],
@@ -236515,7 +236515,7 @@ young:[["ما العدد التالي: 2، 4، 6، 8، ...؟",["9","10","12","14
 mid:[["ما العدد التالي: 1، 1، 2، 3، 5، 8، ...؟",["10","11","13","15"],2,"كل عدد مجموع السابقين: 5+8=13."],
 ["إذا كان عمر أحمد ضعف عمر أخيه، ومجموع عمريهما 18، فكم عمر أحمد؟",["9","12","14","16"],1,"الأخ 6 وأحمد 12."],
 ["أي كلمة لا تنتمي: قلم، مسطرة، كتاب، تفاحة؟",["قلم","مسطرة","كتاب","تفاحة"],3,"الباقي أدوات دراسة."],
-["ما العدد التالي: 3، 6، 12، 24، ...؟",["30","36","48","60"],2,"نضرب في 2 كل مرة."],
+["ما العدد التالي: 3، 6، 12، 24، ...؟",["30","36","48","60"],2,"نضرب في 2 في كل مرة."],
 ["قطار يسير 60 كم/ساعة، كم يقطع في ساعتين ونصف؟",["120 كم","140 كم","150 كم","180 كم"],2,"60 × 2.5 = 150."],
 ["إذا قلبنا الرقم 69 رأسًا على عقب يصبح؟",["96","69","66","99"],1,"يبدو كما هو."],
 ["ما نصف ربع العدد 80؟",["5","10","20","40"],1,"ربع 80 هو 20 ونصفه 10."],
@@ -236564,10 +236564,10 @@ home=function(){_homeG3();const v=document.getElementById("view");if(!v)return;
  if(anchor)anchor.after(div);else v.prepend(div)};
 
 /* ===== المجموعة الرابعة v2.3: مسابقات، خطة يومية، ملخصات صوتية، قاموس، تركيز ===== */
-/* 1) مسابقات بين الطلاب (لاعبان على نفس الجهاز بالتناوب) */
+/* 1) مسابقات بين الطلاب (لاعبان على الجهاز نفسه بالتناوب) */
 function openCompete(){screenShell("⚔️ مسابقة بين طالبين",`
  <section class="qcard"><p style="margin:0 0 12px;color:#6f6157;font-size:13.5px;line-height:1.8">
- لاعبان على نفس الجهاز بالتناوب: سؤال لكل لاعب، والنقطة للإجابة الصحيحة. 10 أسئلة لكل لاعب.</p>
+ لاعبان على الجهاز نفسه بالتناوب: سؤال لكل لاعب، والنقطة للإجابة الصحيحة. 10 أسئلة لكل لاعب.</p>
  <div class="row"><input class="search" id="cpName1" placeholder="اسم اللاعب الأول" style="flex:1">
  <input class="search" id="cpName2" placeholder="اسم اللاعب الثاني" style="flex:1"></div>
  <div style="height:10px"></div><label style="font-size:13px;font-weight:700">الصف</label><div style="height:6px"></div>${gradeSelect("cpGrade","g9")}
@@ -236586,7 +236586,7 @@ function renderCompete(){const c=state.compete;state.screen="compete";setDir(!!s
   <div class="big" style="font-size:34px">${win}</div>
   <div class="statrow"><div class="stat"><b>${a}</b><span>${esc(c.names[0])}</span></div>
   <div class="stat"><b>${b}</b><span>${esc(c.names[1])}</span></div></div>
-  <div class="row" style="justify-content:center"><button class="btn gold" onclick="shareText('⚔️ نتيجة مسابقة ${esc(c.subject)}: ${esc(c.names[0])} ${a} — ${b} ${esc(c.names[1])}. تقدر تكسبني؟')">مشاركة النتيجة</button>
+  <div class="row" style="justify-content:center"><button class="btn gold" onclick="shareText('⚔️ نتيجة مسابقة ${esc(c.subject)}: ${esc(c.names[0])} ${a} — ${b} ${esc(c.names[1])}. هل تستطيع التفوق عليّ؟')">مشاركة النتيجة</button>
   <button class="btn primary" onclick="openCompete()">مسابقة جديدة</button></div></section>`;
   nav(`<button class="btn ghost" onclick="home()">الرئيسية</button>`);window.scrollTo(0,0);return}
  const turn=c.i%2,q=c.qs[c.i],ltr=!!state.subject.ltr;
@@ -236707,7 +236707,7 @@ function filterGlossary(v){v=(v||"").trim().toLowerCase();const el=document.getE
  const hits=GLOSSARY.filter(([c,t,d])=>!v||c.toLowerCase().includes(v)||t.toLowerCase().includes(v)||d.toLowerCase().includes(v));
  el.innerHTML=hits.length?hits.map(([c,t,d])=>`<section class="unit" style="margin:8px 0">
   <h4>${esc(t)} <span class="pill ready">${esc(c)}</span></h4><p style="font-size:13.5px;color:#3a2a22">${esc(d)}</p>
-  <button class="btn ghost small" onclick="speak('${esc(t)}. ${esc(d)}','${c==="English"?"en-US":"ar-EG"}')">🔊 اسمعه</button></section>`).join("")
+  <button class="btn ghost small" onclick="speak('${esc(t)}. ${esc(d)}','${c==="English"?"en-US":"ar-EG"}')">🔊 استمع إليه</button></section>`).join("")
  :`<div class="empty">لا يوجد مصطلح مطابق. جرّب كلمة أخرى.</div>`}
 /* 5) وضع التركيز */
 let focusTimer=null,focusLeft=0;
@@ -236757,7 +236757,7 @@ home=function(){_homeG4();const v=document.getElementById("view");if(!v)return;
 let photoDataUrl="";
 function openPhotoQ(){const saved=lsGet("agPhotoQs",[]);
  let h=`<section class="qcard"><p style="margin:0 0 12px;color:#6f6157;font-size:13.5px;line-height:1.8">
- صوّر سؤالًا من كتابك أو اختر صورته، ثم اكتب نصه واختياراته ليصبح سؤالًا في بنكك الخاص تختبر نفسك فيه.
+ صوّر سؤالًا من كتابك أو اختر صورته، ثم اكتب نصه واختياراته ليصبح سؤالًا في بنك أسئلتك تختبر نفسك فيه.
  <b>بصراحة:</b> قراءة النص من الصورة تلقائيًا غير مضمونة على كل الأجهزة، فالكتابة اليدوية هي الأساس هنا.</p>
  <input type="file" accept="image/*" capture="environment" id="pqFile" class="search" style="padding:9px 14px;height:auto">
  <div id="pqPreview" style="margin-top:10px;text-align:center"></div>
@@ -236766,10 +236766,10 @@ function openPhotoQ(){const saved=lsGet("agPhotoQs",[]);
  <div style="height:10px"></div><label style="font-size:13px;font-weight:700">الإجابة الصحيحة</label><div style="height:6px"></div>
  <div class="seg" id="pqAnswer">${[0,1,2,3].map(i=>`<button data-v="${i}" class="${i===0?"on":""}" onclick="segPick(this)">${"أبجد"[i]}</button>`).join("")}</div>
  <div style="height:10px"></div><input class="search" id="pqWhy" placeholder="شرح الإجابة (اختياري)">
- <div style="height:14px"></div><button class="btn primary" style="width:100%" onclick="savePhotoQ()">حفظ في بنكي الخاص</button>
+ <div style="height:14px"></div><button class="btn primary" style="width:100%" onclick="savePhotoQ()">حفظ في بنك أسئلتي</button>
  <div class="msg" id="pqMsg"></div></section>`;
  if(saved.length)h+=`<div class="row" style="margin-top:14px">
-  <button class="btn gold" style="flex:1" onclick="testPhotoQs()">اختبرني في بنكي (${saved.length})</button>
+  <button class="btn gold" style="flex:1" onclick="testPhotoQs()">اختبرني في بنك أسئلتي (${saved.length})</button>
   <button class="btn ghost" style="flex:1" onclick="clearPhotoQs()">مسح البنك</button></div>
   <h3 class="sec">أسئلتي المصورة</h3>`+saved.map((q,i)=>`<section class="unit" style="margin:8px 0">
   ${q.img?`<figure class="qimg"><img src="${q.img}" alt="صورة السؤال"></figure>`:""}
@@ -236780,7 +236780,7 @@ function openPhotoQ(){const saved=lsGet("agPhotoQs",[]);
  f.onchange=()=>{const file=f.files&&f.files[0];if(!file)return;
   const r=new FileReader();r.onload=()=>{photoDataUrl=r.result;
    document.getElementById("pqPreview").innerHTML=
-    `<figure class="qimg"><img src="${photoDataUrl}" alt="صورة السؤال"><figcaption>اكتب نص السؤال من الصورة بالأسفل</figcaption></figure>`;
+    `<figure class="qimg"><img src="${photoDataUrl}" alt="صورة السؤال"><figcaption>اكتب نص السؤال من الصورة في الأسفل</figcaption></figure>`;
    tryOCR(file)};r.readAsDataURL(file)}}
 async function tryOCR(file){if(!("TextDetector" in window))return;
  try{const bmp=await createImageBitmap(file);
@@ -236798,18 +236798,18 @@ function savePhotoQ(){const m=document.getElementById("pqMsg");
   m.textContent="اكتب نص السؤال والاختيارات الأربعة كلها أولًا.";return}
  const saved=lsGet("agPhotoQs",[]);
  const item={q,o,a:segVal("pqAnswer"),w:document.getElementById("pqWhy").value.trim(),
-  lesson:"بنكي الخاص",lessonId:"photo-bank",unit:"أسئلة مصورة",unitId:"photo"};
+  lesson:"بنك أسئلتي",lessonId:"photo-bank",unit:"أسئلة مصورة",unitId:"photo"};
  if(photoDataUrl&&photoDataUrl.length<400000)item.img=photoDataUrl;
  saved.push(item);
  if(!lsSet("agPhotoQs",saved)){m.className="msg err";
   m.textContent="مساحة التخزين ممتلئة؛ احذف أسئلة قديمة أو صورة أصغر.";return}
  photoDataUrl="";openPhotoQ();
- setTimeout(()=>alert("تم حفظ السؤال في بنكك الخاص ✔"),50)}
+ setTimeout(()=>alert("تم حفظ السؤال في بنك أسئلتك ✔"),50)}
 function deletePhotoQ(i){const s=lsGet("agPhotoQs",[]);s.splice(i,1);lsSet("agPhotoQs",s);openPhotoQ()}
-function clearPhotoQs(){if(confirm("مسح كل أسئلة بنكك الخاص؟")){lsSet("agPhotoQs",[]);openPhotoQ()}}
+function clearPhotoQs(){if(confirm("مسح كل أسئلة بنك أسئلتك؟")){lsSet("agPhotoQs",[]);openPhotoQ()}}
 function testPhotoQs(){const saved=lsGet("agPhotoQs",[]);if(!saved.length)return;
  const g=DATA.grades[8];state.grade=g;state.subject=g.subjects[0];state.term=1;
- state.mode="train";state.secPerQ=60;beginQuiz("بنكي الخاص",shuffle(saved))}
+ state.mode="train";state.secPerQ=60;beginQuiz("بنك أسئلتي",shuffle(saved))}
 /* 2) تصحيح مقالي بنسبة تطابق */
 function normAr(s){return String(s).toLowerCase()
  .replace(/[ً-ٰٟ]/g,"").replace(/[إأآا]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
@@ -236853,7 +236853,7 @@ function gradeEssay(){const mine=document.getElementById("essayText").value;
  <p>${pct>=70?"✔ إجابة قوية غطت معظم النقاط":pct>=40?"إجابة متوسطة، أكمل النقاط الناقصة":"راجع الدرس ثم حاول مرة أخرى"}</p>
  <div class="bar"><i style="width:${pct}%"></i></div></div>
  ${hit.length?`<div class="why">✔ أصبت في: ${hit.slice(0,14).map(esc).join("، ")}</div>`:""}
- ${miss.length?`<div class="why" style="background:#fdecec;border-color:#f3b8b8">فاتك: ${miss.slice(0,14).map(esc).join("، ")}</div>`:""}
+ ${miss.length?`<div class="why" style="background:#fdecec;border-color:#f3b8b8">ما فاتك: ${miss.slice(0,14).map(esc).join("، ")}</div>`:""}
  <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700;color:#5c0b1f">الإجابة النموذجية</summary>
  <p style="line-height:1.9;font-size:14px">${esc(essayModel)}</p></details>`}
 /* 3) خرائط ذهنية للوحدة */
@@ -236899,9 +236899,9 @@ function checkReminder(){const r=lsGet("agReminder",null);if(!r||!r.on)return;
   lsSet("agReminderShown",today);
   if("Notification" in window&&Notification.permission==="granted"){
    try{new Notification("⏰ وقت المذاكرة",{body:"خطة اليوم جاهزة في التطبيق."})}catch(e){}}
-  setTimeout(()=>{if(confirm("⏰ وقت المذاكرة! تفتح خطة اليوم؟"))openDailyPlan()},600)}}
+  setTimeout(()=>{if(confirm("⏰ وقت المذاكرة! هل تفتح خطة اليوم؟"))openDailyPlan()},600)}}
 setTimeout(checkReminder,1500);
-/* 5) وضع ضعيف النظر */
+/* 5) وضع ضعف النظر */
 function toggleLowVision(){const on=!document.body.classList.contains("lowvision");
  document.body.classList.toggle("lowvision",on);lsSet("agLowVision",on);
  return on}
@@ -236911,11 +236911,11 @@ home=function(){_homeG5();const v=document.getElementById("view");if(!v)return;
  const grids=v.querySelectorAll(".grid");const anchor=grids[2]||grids[1]||grids[0];
  const div=document.createElement("div");div.className="grid";div.style.marginTop="11px";
  div.innerHTML=`
- <button class="card" onclick="openPhotoQ()"><span class="ic">📷</span><b>صورة سؤال</b><span>بنكي الخاص</span></button>
+ <button class="card" onclick="openPhotoQ()"><span class="ic">📷</span><b>صورة سؤال</b><span>بنك أسئلتي</span></button>
  <button class="card" onclick="openEssay()"><span class="ic">✍️</span><b>مقالي</b><span>نسبة تطابق</span></button>
  <button class="card" onclick="openMindMap()"><span class="ic">🧭</span><b>خريطة ذهنية</b><span>وحدة ودروسها</span></button>
  <button class="card" onclick="openReminder()"><span class="ic">⏰</span><b>تذكير</b><span>وقت المذاكرة</span></button>
- <button class="card" onclick="alert(toggleLowVision()?'تم تفعيل وضع ضعيف النظر: خط أكبر وتباين أعلى.':'تم إيقاف وضع ضعيف النظر.')"><span class="ic">👁️</span><b>ضعيف النظر</b><span>خط أكبر</span></button>`;
+ <button class="card" onclick="alert(toggleLowVision()?'تم تفعيل وضع ضعف النظر: خط أكبر وتباين أعلى.':'تم إيقاف وضع ضعف النظر.')"><span class="ic">👁️</span><b>ضعف النظر</b><span>خط أكبر</span></button>`;
  if(anchor)anchor.after(div);else v.prepend(div)};
 
 /* ===== المجموعة السادسة v2.5: حساب ذهني، كلمات إنجليزية، تجارب علوم، خرائط جغرافيا
@@ -236963,7 +236963,7 @@ function answerMental(){const m=state.mental,inp=document.getElementById("mental
  if(ok){m.score++;m.streak++}else m.streak=0;
  m.q=mentalQuestion(m.mode);renderMental();
  const msg=document.getElementById("mentalMsg");
- if(msg){msg.textContent=ok?"✔ صح!":"✘ خطأ، ركّز في التالية";
+ if(msg){msg.textContent=ok?"✔ صواب!":"✘ خطأ، ركّز في التالية";
   msg.style.color=ok?"#0e7a3d":"#b32626"}}
 function finishMental(){const m=state.mental;const best=lsGet("agMentalBest",0);
  if(m.score>best)lsSet("agMentalBest",m.score);
@@ -237145,9 +237145,9 @@ home=function(){_homeG6();const v=document.getElementById("view");if(!v)return;
  if(anchor)anchor.after(div);else v.prepend(div)};
 
 
-/* ===== v2.6: فوتر + توزيع الزحمة في نوافذ + أساليب أسئلة واختبارات ===== */
+/* ===== v2.6: شريط سفلي + توزيع المحتوى في نوافذ + أساليب أسئلة واختبارات ===== */
 let curTab="home";
-const TABS=[["home","🏠","الرئيسية"],["tests","📝","الاختبارات"],["tools","🧰","أدواتي"],["progress","📈","تقدمي"],["account","👤","حسابي"]];
+const TABS=[["home","🏠","الرئيسية"],["tests","📝","الاختبارات"],["tools","🧰","أدواتي"],["progress","📈","تقدّمي"],["account","👤","حسابي"]];
 function renderFooter(){
  const f=document.getElementById("footerbar");if(!f)return;
  const hide=["quiz","compete"].includes(state.screen);
@@ -237169,11 +237169,11 @@ function openTab(tab){
   ${featCard("🧠","ذكاء وتفكير","أسئلة منشطة","openIQ()")}
   ${featCard("✍️","مقالي","نسبة تطابق","openEssay()")}</div>
   <h3 class="sec">أسلوب الأسئلة في اختبارك القادم</h3>
-  <p style="font-size:12.5px;color:#7d6d60;line-height:1.8;margin:0 4px 10px">اختر أسلوبًا ويُطبق على أي اختبار تبدأه بعد ذلك، من درس أو وحدة أو بنك الامتحانات. الأسئلة نفسها، وطريقة عرضها تتغير.</p>
+  <p style="font-size:12.5px;color:#7d6d60;line-height:1.8;margin:0 4px 10px">اختر أسلوبًا ويُطبَّق على أي اختبار تبدأه بعد ذلك، من درس أو وحدة أو بنك الامتحانات. الأسئلة نفسها، وطريقة عرضها تتغير.</p>
   <div class="stylegrid" id="styleGrid">${QSTYLES.map(([id,t,d])=>`<button class="${qStyle()===id?"on":""}" onclick="setQStyle('${id}')"><b>${t}</b><span>${d}</span></button>`).join("")}</div>
   <h3 class="sec">طريقة الاختبار</h3><div class="grid compact">
   ${featCard("🙈",hideOpts()?"إظهار الاختيارات":"إخفاء الاختيارات","فكّر قبل الإظهار","toggleHideOpts()")}
-  ${featCard("🔀","خلط الاختيارات","مكان الإجابة يتغير كل مرة","alert('خلط الاختيارات يعمل دائمًا في كل اختبار.')")}
+  ${featCard("🔀","خلط الاختيارات","مكان الإجابة يتغير في كل مرة","alert('خلط الاختيارات يعمل دائمًا في كل اختبار.')")}
   </div>`);
  if(tab==="tools")return winShell(tab,"🧰 أدواتي","أدوات مذاكرة سريعة بجانب اختبارات الدروس.",`
   <div class="grid compact">
@@ -237183,11 +237183,11 @@ function openTab(tab){
   ${featCard("🗺️","خرائط جغرافيا","حقيقية وتفاعلية","openGeoMaps()")}
   ${featCard("📚","القاموس","مصطلحات مهمة","openGlossary()")}
   ${featCard("🧭","خريطة ذهنية","وحدة ودروسها","openMindMap()")}
-  ${featCard("📷","صورة سؤال","بنكي الخاص","openPhotoQ()")}
+  ${featCard("📷","صورة سؤال","بنك أسئلتي","openPhotoQ()")}
   ${featCard("🎯","التركيز","بلا مشتتات","openFocus()")}</div>`);
- if(tab==="progress")return winShell(tab,"📈 تقدمي","مستواك وخطتك ومواعيدك في مكان واحد.",`
+ if(tab==="progress")return winShell(tab,"📈 تقدّمي","مستواك وخطتك ومواعيدك في مكان واحد.",`
   <div class="grid compact">
-  ${featCard("📊","تحليل مستواي","ضعفك وخطة مراجعة","openAnalysis()")}
+  ${featCard("📊","تحليل مستوايَ","نقاط ضعفك وخطة مراجعة","openAnalysis()")}
   ${featCard("🗓️","خطة اليوم","مذاكرة يومية","openDailyPlan()")}
   ${featCard("⏳","العدّ التنازلي","مراجعة الامتحان","openCountdown()")}
   ${featCard("⏰","تذكير","وقت المذاكرة","openReminder()")}
@@ -237199,13 +237199,13 @@ function openTab(tab){
   ${featCard("👨‍👩‍👧","ولي الأمر","تقرير أسبوعي","openParent()")}
   ${featCard("🧑‍🏫","وضع المعلم","إنشاء اختبارات","openTeacher()")}
   ${featCard("🔄","تحديث المحتوى","دون تحديث التطبيق","openContentUpdate()")}
-  ${featCard("👁️","ضعيف النظر","خط أكبر","alert(toggleLowVision()?'تم تفعيل وضع ضعيف النظر: خط أكبر وتباين أعلى.':'تم إيقاف وضع ضعيف النظر.')")}</div>
+  ${featCard("👁️","ضعف النظر","خط أكبر","alert(toggleLowVision()?'تم تفعيل وضع ضعف النظر: خط أكبر وتباين أعلى.':'تم إيقاف وضع ضعف النظر.')")}</div>
   <footer>© 2026 Ahmed Elsayed — All rights reserved<br>أسئلة تدريبية أصلية من إعداد التطبيق، وليست جهة رسمية.</footer>`)}
 }
 /* الرئيسية نظيفة: بطاقة صغيرة + الصفوف فقط، بلا بطاقات أدوات */
 home=function(){curTab="home";state.screen="home";setDir(false);nav("");
  const stages=[...new Set(DATA.grades.map(g=>g.stage))];
- let h=``; /* بطاقة «اختبار على كل درس ووحدة» اتشالت بأمر أحمد: اختبار الدرس جوه المادة */
+ let h=``; /* بطاقة «اختبار على كل درس ووحدة» حُذفت بأمر أحمد: اختبار الدرس داخل المادة */
  stages.forEach(st=>{h+=`<h3 class="sec">${esc(st)}</h3><div class="grid">`;
   DATA.grades.filter(g=>g.stage===st).forEach(g=>{
    const done=progress[g.id]?.done||0;
@@ -237218,7 +237218,7 @@ home=function(){curTab="home";state.screen="home";setDir(false);nav("");
 /* ===== أساليب الأسئلة ===== */
 const QSTYLES=[
  ["normal","اختيار من متعدد","الأسلوب المعتاد باختيارات مخلوطة"],
- ["tf","صح أم خطأ","نعرض إجابة مقترحة وتحكم عليها"],
+ ["tf","صواب أم خطأ","نعرض إجابة مقترحة وتحكم عليها"],
  ["match","مطابقة","طابق كل سؤال بإجابته بين إجابات أسئلة أخرى"],
  ["reverse","سؤال عكسي","نعرض الإجابة وتختار سؤالها"],
  ["recall","استدعاء","فكّر في الإجابة قبل كشف الاختيارات"],
@@ -237239,7 +237239,7 @@ function applyQStyle(qs){
   out.sort((x,y)=>(w.get(x.lessonId)??0.5)-(w.get(y.lessonId)??0.5))}
  if(st==="tf")out=out.map(q=>{const wrong=q.o.filter((_,i)=>i!==q.a);
   const showCorrect=Math.random()<0.5,shown=showCorrect?q.o[q.a]:wrong[Math.floor(Math.random()*wrong.length)];
-  const ltr=state.subject&&state.subject.ltr;return{...q,q:q.q+"\n"+(ltr?"Suggested answer: ":"الإجابة المقترحة: ")+shown,o:ltr?["True","False"]:["صح","خطأ"],a:showCorrect?0:1}});
+  const ltr=state.subject&&state.subject.ltr;return{...q,q:q.q+"\n"+(ltr?"Suggested answer: ":"الإجابة المقترحة: ")+shown,o:ltr?["True","False"]:["صواب","خطأ"],a:showCorrect?0:1}});
  else if(st==="match"&&out.length>2)out=out.map((q,i)=>{
   const others=shuffle(out.filter((_,j)=>j!==i)).slice(0,3).map(x=>x.o[x.a]);
   const opts=shuffle([q.o[q.a],...others]);
@@ -237292,14 +237292,14 @@ window.__deviceBack=function(){
  lastBackAt=now;toast("اضغط رجوع مرة أخرى للخروج");return "handled"};
 
 
-/* ===== v2.7: تنظيم + تسهيلية + اختبارات + مساعد ===== */
+/* ===== v2.7: تنظيم + التيسير + اختبارات + مساعد ===== */
 function normAr(s){return String(s||"").toLowerCase().replace(/[ً-ٰٟ]/g,"").replace(/ـ/g,"")
  .replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").trim()}
 function matchSearch(hay,q){if(!q)return true;
  return q.split(/\s+/).filter(Boolean).every(t=>{
   const stem=t.replace(/^ال/,"").replace(/ه$/,"");
   return hay.includes(t)||hay.includes(stem)||hay.replace(/ال/g,"").includes(stem)})}
-const TABLBL={home:"الرئيسية",tests:"الاختبارات",tools:"أدواتي",progress:"تقدمي",account:"حسابي"};
+const TABLBL={home:"الرئيسية",tests:"الاختبارات",tools:"أدواتي",progress:"تقدّمي",account:"حسابي"};
 function pref(k,d){return lsGet(k,d)}function setPref(k,v){lsSet(k,v);applyPrefs()}
 function applyPrefs(){
  document.body.classList.toggle("simple",!!pref("agSimple",false));
@@ -237442,19 +237442,19 @@ function tglBtn(key,labelOn,labelOff){const on=!!pref(key,false);
 function openSettings(){curTab="account";state.screen="window";setDir(false);nav("");
  const myGrade=pref("agMyGrade",""),fs=pref("agFontSize",100),bk=pref("agBigKids","auto");
  const rows=[
-  ["👤","صفّي — دخول سريع","اختر صفك ليظهر زر دخول سريع في الرئيسية",
+  ["👤","صفّي — دخول سريع","اختر صفّك ليظهر زر دخول سريع في الرئيسية",
    `<select class="search" style="width:150px;flex:none" onchange="setPref('agMyGrade',this.value);openSettings()">
     <option value="">اختر الصف</option>${DATA.grades.map(g=>`<option value="${g.id}" ${g.id===myGrade?"selected":""}>${esc(g.name)}</option>`).join("")}</select>`,"حسابي"],
   ["🧒","أزرار كبيرة للصغار","تلقائي للصفوف الابتدائية الثلاثة الأولى",
-   `<button class="tgl ${bk!=="off"?"on":""}" onclick="cycleBigKids()">${bk==="auto"?"تلقائي":bk==="on"?"مفعّل":"موقوف"}</button>`,"تسهيلية"],
-  ["🧩","وضع بسيط","نوافذ أقل وأزرار أكبر وبلا زحمة",tglBtn("agSimple"),"تسهيلية"],
-  ["🔊","تعليمات صوتية","يقرأ إرشادًا قصيرًا عند فتح النوافذ",tglBtn("agVoiceGuide"),"تسهيلية"],
-  ["🗣️","قراءة السؤال تلقائيًا","يقرأ كل سؤال واختياراته عند ظهوره",tglBtn("agAutoRead"),"تسهيلية"],
+   `<button class="tgl ${bk!=="off"?"on":""}" onclick="cycleBigKids()">${bk==="auto"?"تلقائي":bk==="on"?"مفعّل":"موقوف"}</button>`,"التيسير"],
+  ["🧩","وضع بسيط","نوافذ أقل وأزرار أكبر وبلا ازدحام",tglBtn("agSimple"),"التيسير"],
+  ["🔊","تعليمات صوتية","يقرأ إرشادًا قصيرًا عند فتح النوافذ",tglBtn("agVoiceGuide"),"التيسير"],
+  ["🗣️","قراءة السؤال تلقائيًا","يقرأ كل سؤال واختياراته عند ظهوره",tglBtn("agAutoRead"),"التيسير"],
   ["🔠","خط أكبر","حجم خط الأسئلة والبطاقات",
-   `<button class="tgl ${fs>100?"on":""}" onclick="cycleFont()">${fs}%</button>`,"تسهيلية"],
-  ["👁️","ضعيف النظر","خط أكبر وتباين أعلى",
-   `<button class="tgl ${document.body.classList.contains("lowvision")?"on":""}" onclick="toggleLowVision();openSettings()">${document.body.classList.contains("lowvision")?"مفعّل":"موقوف"}</button>`,"تسهيلية"],
-  ["🎨","ألوان هادية","ألوان أهدأ وأقل تباينًا لراحة العين",tglBtn("agCalm"),"تسهيلية"],
+   `<button class="tgl ${fs>100?"on":""}" onclick="cycleFont()">${fs}%</button>`,"التيسير"],
+  ["👁️","ضعف النظر","خط أكبر وتباين أعلى",
+   `<button class="tgl ${document.body.classList.contains("lowvision")?"on":""}" onclick="toggleLowVision();openSettings()">${document.body.classList.contains("lowvision")?"مفعّل":"موقوف"}</button>`,"التيسير"],
+  ["🎨","ألوان هادئة","ألوان أهدأ وأقل تباينًا لراحة العين",tglBtn("agCalm"),"التيسير"],
   ["📳","اهتزاز عند الخطأ","يهتز الجهاز عند إجابة خاطئة في التدريب",
    `<button class="tgl ${pref("agVibrate",true)?"on":""}" onclick="setPref('agVibrate',${!pref("agVibrate",true)});openSettings()">${pref("agVibrate",true)?"مفعّل":"موقوف"}</button>`,"اختبارات"],
   ["🙈","إخفاء الدرجة","لا تظهر النتيجة إلا عندما تطلبها",tglBtn("agHideGrade"),"اختبارات"],
@@ -237476,9 +237476,9 @@ function openSettings(){curTab="account";state.screen="window";setDir(false);nav
    `<button class="tgl" onclick="clearSavedPlace()">مسح</button>`,"حسابي"],
  ];
  $("#view").innerHTML=`<div class="winhead"><h2>⚙️ الإعدادات</h2>
- <p>كل الإعدادات في مكان واحد: تسهيلية واختبارات وحسابك.</p></div>
+ <p>كل الإعدادات في مكان واحد: التيسير والاختبارات وحسابك.</p></div>
  <div class="filterbar"><input class="search" id="setQ" placeholder="ابحث في الإعدادات…" value="${esc(setQuery)}" autocomplete="off">
- <div class="chips">${["الكل","تسهيلية","اختبارات","حسابي"].map(c=>
+ <div class="chips">${["الكل","التيسير","اختبارات","حسابي"].map(c=>
  `<button class="chip ${c===setCat?"on":""}" onclick="filterSettings(this,'${c}')">${c}</button>`).join("")}</div></div>
  <div id="setNone" class="unit" style="display:none;text-align:center;color:#7d6d60">لا إعدادات مطابقة لبحثك — جرّب كلمة أخرى أو اختر «الكل».</div>
  ${rows.map(r=>setRow(r[0],r[1],r[2],r[3]).replace('class="setrow"',`class="setrow" data-cat="${r[4]}"`)).join("")}
@@ -237514,8 +237514,8 @@ home=function(){_home27();applyPrefs();
  const draft=lsGet("agQuizDraft",null),place=lsGet("agPlace",null),
   last=lsGet("agLastLesson",null),myG=gradeById(pref("agMyGrade",""));
  let q=`<div class="quickgrid">`;
- if(myG)q+=`<button class="card" data-cat="دخول سريع" onclick="openGrade('${myG.id}')"><span class="ic">🎒</span><b>صفّي: ${esc(myG.name)}</b><span>دخول سريع لصفك</span></button>`;
- else q+=`<button class="card" data-cat="دخول سريع" onclick="openSettings()"><span class="ic">🎒</span><b>اختر صفك</b><span>لدخول سريع كل مرة</span></button>`;
+ if(myG)q+=`<button class="card" data-cat="دخول سريع" onclick="openGrade('${myG.id}')"><span class="ic">🎒</span><b>صفّي: ${esc(myG.name)}</b><span>دخول سريع إلى صفّك</span></button>`;
+ else q+=`<button class="card" data-cat="دخول سريع" onclick="openSettings()"><span class="ic">🎒</span><b>اختر صفّك</b><span>لدخول سريع في كل مرة</span></button>`;
  if(draft)q+=`<button class="card" data-cat="دخول سريع" onclick="resumeDraft()"><span class="ic">▶️</span><b>أكمل الاختبار</b><span>${esc(draft.title)} — سؤال ${(draft.i||0)+1} من ${draft.qs.length}</span></button>`;
  else if(place&&place.screen&&place.screen!=="home")q+=`<button class="card" data-cat="دخول سريع" onclick="resumePlace()"><span class="ic">▶️</span><b>أكمل من حيث توقفت</b><span>${esc(placeDesc(place))}</span></button>`;
  if(last)q+=`<button class="card" data-cat="دخول سريع" onclick="goLesson('${attrId(last.gradeId)}','${attrId(last.subjectId)}',${last.term},'${attrId(last.lessonId)}')"><span class="ic">📘</span><b>آخر درس</b><span>${esc(last.title)} — ${esc(last.subjectName)}</span></button>`;
@@ -237524,16 +237524,16 @@ home=function(){_home27();applyPrefs();
  enhanceCards("ابحث عن صف أو مرحلة…",t=>{
   const g=DATA.grades.find(x=>x.name===t);return g?g.stage:"دخول سريع"});
  makeCollapsible();lazyImgs();savePlace();
- guide("الرئيسية. اختر صفك لتبدأ.")};
+ guide("الرئيسية. اختر صفّك لتبدأ.")};
 /* النوافذ المنفصلة: بحث وتصفية ومسار وطي */
 const WINCATS={
  "بنك الامتحانات":"امتحانات","اختبار ورقي":"امتحانات","مسابقة":"منافسة","التحديات":"منافسة",
  "ذكاء وتفكير":"مهارات","مقالي":"مهارات","إخفاء الاختيارات":"أسلوب","إظهار الاختيارات":"أسلوب",
  "خلط الاختيارات":"أسلوب","حساب ذهني":"تدريب","كلمات إنجليزية":"تدريب","تجارب علوم":"استكشاف",
  "خرائط جغرافيا":"استكشاف","القاموس":"استكشاف","خريطة ذهنية":"استكشاف","صورة سؤال":"أدوات",
- "التركيز":"أدوات","تحليل مستواي":"مستواي","خطة اليوم":"خطتي","العدّ التنازلي":"مواعيدي",
+ "التركيز":"أدوات","تحليل مستوايَ":"مستوايَ","خطة اليوم":"خطتي","العدّ التنازلي":"مواعيدي",
  "تذكير":"مواعيدي","حسابي":"حسابي","ولي الأمر":"حسابي","وضع المعلم":"حسابي",
- "تحديث المحتوى":"التطبيق","ضعيف النظر":"التطبيق","الإعدادات":"التطبيق"};
+ "تحديث المحتوى":"التطبيق","ضعف النظر":"التطبيق","الإعدادات":"التطبيق"};
 const _openTab27=openTab;
 openTab=function(tab){_openTab27(tab);applyPrefs();
  if(tab==="home")return;
@@ -237555,7 +237555,7 @@ function injectTestsExtras(){const grid=$("#view .grid");if(!grid)return;
 function injectProgressExtras(){const v=$("#view");
  const fav=favs().slice().sort((a,b)=>a.term-b.term||b.ts-a.ts);
  const recent=lsGet("agRecent",[]);
- let h=`<h3 class="sec">خطتي ومستواي</h3><div class="grid compact">
+ let h=`<h3 class="sec">خطتي ومستوايَ</h3><div class="grid compact">
  ${featCard("🗓️","خطة شخصية","خطة أسبوع على مستواك","openPersonalPlan()")}
  ${featCard("🔮","تنبؤ الامتحان","مستواك المتوقع","openPrediction()")}
  ${featCard("🧠","مراجعة قبل النسيان","دروس حان وقتها","openSpacedReview()")}
@@ -237764,7 +237764,7 @@ renderQuiz=function(){_renderQuiz27();const z=state.quiz;if(!z)return;
   if((state.mode==="train"||state.mode==="free")&&z.answers[z.i]!==undefined
    &&z.answers[z.i]!==q.a&&!card.querySelector(".explainbtn")){
    const eb=document.createElement("button");eb.className="btn gold small hintbtn explainbtn";
-   eb.textContent=ltr?"🤖 Explain my mistake":"🤖 اشرح لي الغلطة";
+   eb.textContent=ltr?"🤖 Explain my mistake":"🤖 اشرح لي الخطأ";
    eb.onclick=()=>explainMistake(z.i);card.appendChild(eb)}}
  const navBtns=document.querySelectorAll("#nav .btn");
  const lastBtn=navBtns[navBtns.length-1];
@@ -237801,7 +237801,7 @@ answer=function(i){const z=state.quiz,q=z.qs[z.i];
  saveDraft()};
 const _move27=move;
 move=function(d){stopQTimer();_move27(d);saveDraft()};
-/* النتيجة: إخفاء الدرجة، شهادة، طباعة، شرح الغلطة، تدريب حر بلا تسجيل */
+/* النتيجة: إخفاء الدرجة، شهادة، طباعة، شرح الخطأ، تدريب حر بلا تسجيل */
 const _finish27=finish;
 finish=function(auto){const z=state.quiz;stopQTimer();
  const histLen=history.length,progBefore=JSON.stringify(progress);
@@ -237820,7 +237820,7 @@ finish=function(auto){const z=state.quiz;stopQTimer();
   row.style.cssText="justify-content:center;margin-top:12px";
   row.innerHTML=`<button class="btn gold small" onclick="openCertificate(${pct})">🏅 ${ltr?"Certificate":"شهادة إنجاز"}</button>
   <button class="btn ghost small" onclick="printPage()">🖨️ ${ltr?"Print result":"طباعة النتيجة"}</button>
-  <button class="btn ghost small" onclick="startMistakesOnly()">🔁 ${ltr?"Mistakes only":"إعادة الأخطاء بس"}</button>`;
+  <button class="btn ghost small" onclick="startMistakesOnly()">🔁 ${ltr?"Mistakes only":"إعادة الأخطاء فقط"}</button>`;
   scoreCard.appendChild(row);
   if(pref("agHideGrade",false)&&!z.gradeShown){
    const hide=document.createElement("div");hide.id="gradeHidden";
@@ -237834,7 +237834,7 @@ finish=function(auto){const z=state.quiz;stopQTimer();
   const qi=z.qs.findIndex(q=>q.q===h4.textContent);
   if(qi>=0&&!u.querySelector(".explainbtn")){
    const eb=document.createElement("button");eb.className="btn gold small explainbtn";
-   eb.style.marginTop="8px";eb.textContent=ltr?"🤖 Explain my mistake":"🤖 اشرح لي الغلطة";
+   eb.style.marginTop="8px";eb.textContent=ltr?"🤖 Explain my mistake":"🤖 اشرح لي الخطأ";
    eb.onclick=()=>explainMistake(qi);u.appendChild(eb)}});
  makeCollapsible();lazyImgs();savePlace()};
 function showGrade(){const z=state.quiz;z.gradeShown=true;
@@ -237856,7 +237856,7 @@ ${sum?"\n<b>"+(ltr?"From the lesson summary:":"من ملخص الدرس:")+"</b>
 ${ltr?"Tip: reread the lesson summary, then retry the mistakes only."
  :"نصيحة: اقرأ ملخص الدرس، ثم أعد الأخطاء فقط حتى تثبت."}</div>
  <div class="row" style="margin-top:14px">
- <button class="btn primary" style="flex:1" onclick="closeModal();startMistakesOnly()">${ltr?"Retry mistakes":"إعادة الأخطاء بس"}</button>
+ <button class="btn primary" style="flex:1" onclick="closeModal();startMistakesOnly()">${ltr?"Retry mistakes":"إعادة الأخطاء فقط"}</button>
  <button class="btn ghost" style="flex:1" onclick="closeModal()">${ltr?"Close":"إغلاق"}</button>
  </div></div></div>`}
 function openCertificate(pct){if(!state.quiz||!state.subject||!state.grade){toast("أنهِ اختبارًا أولًا لتظهر شهادتك");return}const p=profiles().find(x=>x.id===currentProfileId());
@@ -237878,7 +237878,7 @@ function startMistakesOnly(){const z=state.quiz;
  if(z&&state.grade&&state.subject){
   const wrong=z.qs.filter((q,i)=>z.answers[i]!==q.a);
   if(wrong.length){state.mode="train";beginQuiz(
-   state.subject.ltr?"Mistakes only":"إعادة الأخطاء بس",shuffle(wrong));return}}
+   state.subject.ltr?"Mistakes only":"إعادة الأخطاء فقط",shuffle(wrong));return}}
  const w=weakLessonIds();
  const weak=[...w.entries()].filter(([,r])=>r<0.8).sort((a,b)=>a[1]-b[1]).slice(0,5)
   .map(([id])=>id);
@@ -237887,7 +237887,7 @@ function startMistakesOnly(){const z=state.quiz;
   const ls=subjLessons(s,term).filter(l=>weak.includes(l.id));
   if(ls.length){state.grade=g;state.subject=s;state.term=term;state.mode="train";
    state.selected=new Set();
-   beginQuiz("إعادة الأخطاء بس",shuffle(ls.flatMap(l=>
+   beginQuiz("إعادة الأخطاء فقط",shuffle(ls.flatMap(l=>
     l.questions.map(q=>({...q,lesson:l.title,lessonId:l.id})))));return}}
  toast("تعذر العثور على دروس الأخطاء")}
 /* خطة شخصية + تنبؤ + مراجعة قبل النسيان */
@@ -237950,7 +237950,7 @@ function openSpacedReview(){curTab="progress";
    inDays:Math.ceil((dueAt-now)/day)}})
   .sort((a,b)=>a.dueAt-b.dueAt);
  let h=`<section class="qcard"><p style="margin:0;color:#6f6157;font-size:13.5px;line-height:1.8">
- مراجعة ذكية قبل النسيان: الدرس القوي يرجع بعد أسبوعين، والضعيف غدًا.
+ مراجعة ذكية قبل النسيان: الدرس القوي يُراجَع بعد أسبوعين، والضعيف غدًا.
  المواعيد محسوبة من آخر محاولة ونتيجتها.</p></section>`;
  if(!due.length)h+=`<p class="fempty">لا دروس مجدولة بعد — ابدأ اختبارًا أولًا.</p>`;
  due.slice(0,15).forEach(e=>{
@@ -237973,7 +237973,7 @@ function openFriendChallenge(){curTab="tests";
  <div style="height:14px"></div>
  <button class="btn gold" style="width:100%" onclick="makeFriendChallenge()">إنشاء رمز التحدي واللعب</button>
  <div style="height:10px"></div><textarea class="search" id="fcCode" placeholder="رمز التحدي يظهر هنا"></textarea>
- </section><section class="unit"><h4>🎮 عندي رمز من صديق</h4>
+ </section><section class="unit"><h4>🎮 لديّ رمز من صديق</h4>
  <textarea class="search" id="fcJoin" placeholder="الصق رمز التحدي هنا"></textarea>
  <div style="height:10px"></div>
  <button class="btn primary" style="width:100%" onclick="joinFriendChallenge()">العب التحدي</button>
@@ -237998,11 +237998,11 @@ function joinFriendChallenge(){const m=document.getElementById("fcMsg");
    atob(document.getElementById("fcJoin").value.trim()))));
   if(!playFriendSpec(spec))throw new Error("bad")}
  catch(e){m.className="msg err";m.textContent="رمز التحدي غير صالح؛ تأكد من نسخه كاملًا."}}
-/* تأكيد قبل حذف أي حاجة */
+/* تأكيد قبل حذف أي عنصر */
 const _delDate27=deleteExamDate;
 deleteExamDate=function(i){if(confirm("حذف موعد الامتحان هذا؟"))_delDate27(i)};
 const _delPhoto27=deletePhotoQ;
-deletePhotoQ=function(i){if(confirm("حذف هذا السؤال من بنكك الخاص؟"))_delPhoto27(i)};
+deletePhotoQ=function(i){if(confirm("حذف هذا السؤال من بنك أسئلتك؟"))_delPhoto27(i)};
 const _reset27=resetContent;
 resetContent=function(){if(confirm("حذف المحتوى المحدث والرجوع للمدمج؟"))_reset27()};
 /* تكبير الصور بأزرار ولمس */
@@ -238193,7 +238193,7 @@ function enhanceHome31(){
   ${stages.map(st=>`<button data-stage="${esc(st)}" aria-selected="${cur===st}" class="${cur===st?"on":""}" onclick="setStage31('${st}')">${esc(st.replace("المرحلة ",""))}</button>`).join("")}
  </div>`;
  if(hero)hero.after(panel);else v.prepend(panel);
- v.querySelectorAll(".quickgrid .card").forEach(c=>{if(/صفّي:|اختر صفك/.test(c.textContent))c.style.display="none"});
+ v.querySelectorAll(".quickgrid .card").forEach(c=>{if(/صفّي:|اختر صفّك/.test(c.textContent))c.style.display="none"});
  const chips=v.querySelector(".filterbar .chips");if(chips)chips.style.display="none";
  applyStage31(cur);
 }
@@ -238267,7 +238267,7 @@ function mastery33(pct,attempts,ltr){
  if(!attempts)return["new",ltr?"Not started":"لم تبدأ"];
  if(pct<70)return["review",(ltr?"Needs review ":"يحتاج مراجعة ")+pct+"%"];
  if(pct<85)return["good",(ltr?"Good ":"جيد ")+pct+"%"];
- return["done",(ltr?"Mastered ":"متقن ")+pct+"%"];
+ return["done",(ltr?"Mastered ":"مُتقَن ")+pct+"%"];
 }
 function subjectStats33(gradeId,subjectId){
  const rows=history.filter(a=>a.gradeId===gradeId&&a.subjectId===subjectId);
@@ -238290,7 +238290,7 @@ function organizeHome33(){
  const all=eduCounts33(null),es=eduStats33();
  const draft=lsGet("agQuizDraft",null),last=lsGet("agLastLesson",null);
  const myG=gradeById(pref("agMyGrade",""));
- let title="مهمة اليوم",desc="ابدأ بخطوة صغيرة واضحة، ثم راجع أخطاءك في نفس الجلسة.";
+ let title="مهمة اليوم",desc="ابدأ بخطوة صغيرة واضحة، ثم راجع أخطاءك في الجلسة نفسها.";
  let cta=`<button class="btn primary" onclick="document.querySelector('.stagecard')?.scrollIntoView({behavior:'smooth',block:'center'})">اختر مرحلتك</button>`;
  let resumeBar="";
  if(draft){
@@ -238309,13 +238309,13 @@ function organizeHome33(){
   desc=`${last.title} — ${last.subjectName}.`;
   cta=`<button class="btn primary" onclick="goLesson('${attrId(last.gradeId)}','${attrId(last.subjectId)}',${last.term},'${attrId(last.lessonId)}')">تابع الدرس</button>`;
  }else if(myG){
-  title="ابدأ من صفك";
+  title="ابدأ من صفّك";
   desc=`${myG.name}: اختر مادة، ثم درسًا واحدًا للتدريب.`;
-  cta=`<button class="btn primary" onclick="openGrade('${myG.id}')">ادخل صفي</button>`;
+  cta=`<button class="btn primary" onclick="openGrade('${myG.id}')">ادخل صفّي</button>`;
  }
  const metrics=es.attempts?[
   [es.attempts,"محاولة"],[es.avg+"%","متوسط حديث"],
-  [es.mastered,"درس متقن"],[es.due.length,"مستحقة"]
+  [es.mastered,"درس مُتقَن"],[es.due.length,"مستحقة"]
  ]:[
   ["12","صفًا"],[all.lessons,"درسًا"],[all.questions,"سؤالًا"],["دون إنترنت","للاستخدام اليومي"]
  ];
@@ -238439,7 +238439,7 @@ function organizeSubject33(){
   if(rows.length&&!unit.querySelector(".unitprogress")){
    const p=document.createElement("div");p.className="unitprogress";
    p.innerHTML=ltr?`<span>${started}/${rows.length} started</span><span>${mastered} mastered</span><span>${review} need review</span>`
-    :`<span>بدأت ${started} من ${rows.length}</span><span>${mastered} متقن</span><span>${review} يحتاج مراجعة</span>`;
+    :`<span>بدأت ${started} من ${rows.length}</span><span>${mastered} مُتقَن</span><span>${review} يحتاج مراجعة</span>`;
    const btn=unit.querySelector(":scope > .btn");
    if(btn)btn.after(p);else unit.querySelector("p")?.after(p);
   }
@@ -238449,10 +238449,10 @@ const _renderSubject33=renderSubject;
 renderSubject=function(){_renderSubject33();organizeSubject33();iconify()};
 
 const ORG_TAB_GUIDE33={
- tests:["قيّم، ثم راجع","ابدأ بقياس مستواك، وبعد النتيجة راجع الأخطاء. أسلوب الأسئلة وإعداداتها في نهاية النافذة حتى لا تزحم البداية."],
- tools:["أدوات حسب الهدف","حساب ولغة وعلوم وتنظيم. اختر أداة واحدة لجلسة قصيرة، ثم عد لاختبار الدرس لتثبيت ما تعلمته."],
- progress:["اليوم، مستواي، مراجعتي","ابدأ بخطة اليوم، ثم راجع المستحق قبل النسيان، وبعدها انظر لتحليل المستوى والتنبؤ."],
- account:["الطالب والأسرة والتطبيق","حساب الطالب أولًا، ثم ولي الأمر والمعلم، وبعدها إعدادات التطبيق وتحديث المحتوى."]
+ tests:["قيّم، ثم راجع","ابدأ بقياس مستواك، وبعد النتيجة راجع الأخطاء. أسلوب الأسئلة وإعداداتها في نهاية النافذة حتى لا تُزحم البداية."],
+ tools:["أدوات حسب الهدف","حساب ولغة وعلوم وتنظيم. اختر أداة واحدة لجلسة قصيرة، ثم عُد إلى اختبار الدرس لتثبيت ما تعلمته."],
+ progress:["اليوم، مستوايَ، مراجعتي","ابدأ بخطة اليوم، ثم راجع المستحق قبل النسيان، ثم انظر إلى تحليل المستوى والتنبؤ."],
+ account:["الطالب والأسرة والتطبيق","حساب الطالب أولًا، ثم ولي الأمر والمعلم، ثم إعدادات التطبيق وتحديث المحتوى."]
 };
 function organizeTab33(tab){
  const v=$("#view");if(!v||tab==="home")return;
@@ -238539,12 +238539,12 @@ function organizeResult33(){
   action=`<button class="btn primary small" onclick="renderSubject()">${ltr?"Next lesson":"الدرس التالي"}</button>`;
  }
  score.querySelectorAll("button").forEach(btn=>{
-  if(/إعادة الأخطاء|تحليل مستواي|Retry mistakes|My analysis/.test(btn.textContent))btn.remove();
+  if(/إعادة الأخطاء|تحليل مستوايَ|Retry mistakes|My analysis/.test(btn.textContent))btn.remove();
  });
  const box=document.createElement("section");box.className="nextstep";
  box.innerHTML=`<b>${title}</b><p>${esc(text)}</p>
   <div class="row" style="margin-top:9px">${action}
-  <button class="btn ghost small" onclick="openAnalysis()">${ltr?"My analysis":"تحليل مستواي"}</button></div>`;
+  <button class="btn ghost small" onclick="openAnalysis()">${ltr?"My analysis":"تحليل مستوايَ"}</button></div>`;
  score.after(box);
 }
 const _finish33=finish;
@@ -238553,8 +238553,8 @@ finish=function(auto){_finish33(auto);organizeResult33();iconify()};
 /* الإعدادات: عناوين مجموعات واضحة تختفي مع التصفية */
 function organizeSettings33(){
  const v=$("#view");if(!v||v.querySelector(".setgroup"))return;
- const names={تسهيلية:"التسهيلية والوصول",اختبارات:"الاختبارات والتقييم",حسابي:"الحساب والتطبيق"};
- const order={تسهيلية:1,اختبارات:2,حسابي:3},footer=v.querySelector("footer");
+ const names={التيسير:"التيسير وإمكانية الوصول",اختبارات:"الاختبارات والتقييم",حسابي:"الحساب والتطبيق"};
+ const order={التيسير:1,اختبارات:2,حسابي:3},footer=v.querySelector("footer");
  [...v.querySelectorAll(".setrow")]
   .sort((a,b)=>(order[a.dataset.cat]||9)-(order[b.dataset.cat]||9))
   .forEach(row=>footer?footer.before(row):v.appendChild(row));
@@ -238594,7 +238594,7 @@ details.ensum .sum{margin-top:8px}
 .voicebar .btn{flex:1;white-space:nowrap}
 .sheet h3 svg{width:20px;height:20px;vertical-align:-4px}
 
-/* v3.16: زرار التحديث الجديد المعتمد — قرص عنابي بإطار كريمي وحافة ذهبية */
+/* v3.16: زر التحديث الجديد المعتمد — قرص عنابي بإطار كريمي وحافة ذهبية */
 #otaBtn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(176,125,43,.45);
  background:linear-gradient(145deg,#fffdf8,#f3e7d3);color:#6e0e25;padding:2px;
  box-shadow:0 3px 9px rgba(110,14,37,.16),inset 0 1px 0 #fff;position:relative}
@@ -238608,7 +238608,7 @@ details.ensum .sum{margin-top:8px}
 #otaBtn.spin{animation:none}
 #otaBtn.spin svg{animation:otaspin .9s linear infinite}
 @media(max-width:359px){#otaBtn{height:32px}}
-/* v3.23: رقم النسخة وزرار التحديث عنصر واحد */
+/* v3.23: رقم النسخة وزر التحديث عنصر واحد */
 #otaBtn{width:auto;height:34px;border-radius:999px;display:flex;align-items:center;gap:6px;padding:3px;background:#fffdf8;box-shadow:0 2px 8px rgba(74,8,23,.10)}
 #otaBtn .ota-disc{width:28px;height:28px;flex:none}
 #otaBtn #verBadge{font-size:11px;font-weight:800;color:#6e0e25;padding-inline-end:7px;letter-spacing:.2px}
@@ -238828,7 +238828,7 @@ function startExamNightTest35(n){
  state.mode="exam";state.secPerQ=60;state.section="curriculum";
  beginQuiz("ليلة الامتحان — "+s.name,qs)}
 
-/* مداخل ليلة الامتحان: الاختبارات وتقدمي والرئيسية */
+/* مداخل ليلة الامتحان: الاختبارات وتقدّمي والرئيسية */
 const _openTab35=openTab;
 openTab=function(tab){_openTab35(tab);
  if(tab==="tests"||tab==="progress"){
@@ -238934,7 +238934,7 @@ finish=function(auto){_finish315(auto);v315View("v315-result");
   const m=top.textContent.match(/(\d+)%/);if(!m)return;
   const pct=+m[1],pill=document.createElement("span");
   pill.className="anapill "+(pct>=85?"done":pct>=70?"good":"review");
-  pill.textContent=pct>=85?(ltr?"Mastered":"متقن"):pct>=70?(ltr?"Good":"جيد"):(ltr?"Needs review":"يحتاج مراجعة");
+  pill.textContent=pct>=85?(ltr?"Mastered":"مُتقَن"):pct>=70?(ltr?"Good":"جيد"):(ltr?"Needs review":"يحتاج مراجعة");
   top.appendChild(pill)})};
 const _openCertificate315=openCertificate;
 openCertificate=function(pct){_openCertificate315(pct);v315View("v315-cert");
@@ -239125,7 +239125,7 @@ function enhanceHomeSearch328(){
 }
 const _home326=home;
 home=function(){_home326();enhanceGradeCards326();enhanceHomeSearch328();iconify()};
-/* شاشة الصف على الوضع الأخير الرفيع وبلا زرار رجوع للصفوف */
+/* شاشة الصف على الوضع الأخير الرفيع وبلا زر رجوع للصفوف */
 const _openGrade328=openGrade;
 openGrade=function(id){_openGrade328(id);
  nav("");
@@ -239153,7 +239153,7 @@ addGear();applyPrefs();
 home();
 
 /* ===== تحديث OTA داخل التطبيق بلا تثبيت ولا صلاحيات ===== */
-var OTA_VERSION=61;var APP_VERSION="3.31";
+var OTA_VERSION=62;var APP_VERSION="3.32";
 var OTA_MANIFEST="https://dataa7.github.io/prep3-models-update/all-grades/manifest.json";
 var _otaPending=null;
 function otaMsg(t){var e=document.getElementById("otaText");if(e)e.textContent=t;}
@@ -239210,7 +239210,7 @@ function showWhatsNew(){
  var k="allGrades_seen_new_"+OTA_VERSION;
  try{if(localStorage.getItem(k))return;localStorage.setItem(k,"1");}catch(e){return;}
  document.getElementById("otaTitle").textContent="ما الجديد في "+APP_VERSION;
- otaMsg("ألوان البطاقات متناسقة مع الكريمي والعنابي والذهبي، وبطاقات الإعدادات أرفع، واللغة فصحى خفيفة.");
+ otaMsg("لغة التطبيق بالكامل فصحى، بلا أي عامية في الواجهات والنصوص.");
  document.getElementById("otaGo").disabled=true;
  document.getElementById("otaBar").style.display="block";}
 document.getElementById("verBadge").textContent=APP_VERSION;
