@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- OTA_VERSION=69 -->
+<!-- OTA_VERSION=70 -->
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>اختبارات المراحل التعليمية</title>
@@ -236372,21 +236372,36 @@ function startChallenge(){const{g,s}=fxPick("chGrade","chSubj");
  beginQuiz("تحدي اليوم — "+s.name,qs)}
 /* 4) صوت: قراءة وإجابة صوتية */
 let ttsRate=1;
-function speak(txt,lang){if(!("speechSynthesis" in window)){toast("القراءة الصوتية غير متاحة على هذا الجهاز");return}
+/* صوت أصلي: WebView أندرويد بلا speechSynthesis ولا SpeechRecognition،
+   فكل الصوتيات كانت ميتة على الهاتف. الجسر الأصلي هو الطريق الوحيد،
+   ومتصفح الويب يبقى رجوعًا عند غياب الجسر (أحمد 2027-01-01). */
+function nativeVoice(){return(window.AndroidBridge&&AndroidBridge.speak)?AndroidBridge:null}
+function stopSpeakAll(){const b=nativeVoice();if(b&&b.stopSpeak)b.stopSpeak();
+ if("speechSynthesis" in window)speechSynthesis.cancel()}
+window.onTtsUnavailable=function(msg){toast(msg||"القراءة الصوتية غير متاحة على هذا الجهاز")};
+window.onSpeechUnavailable=function(msg){alert(msg||"الإجابة الصوتية غير متاحة على هذا الجهاز")};
+window.onSpeechCanceled=function(){};
+window.onSpeechResult=function(txt){if(window.__voiceAnswerCb)window.__voiceAnswerCb(txt)};
+function speak(txt,lang){const b=nativeVoice();
+ if(b){b.speak(String(txt),lang||"ar-EG",ttsRate);return}
+ if(!("speechSynthesis" in window)){toast("القراءة الصوتية غير متاحة على هذا الجهاز");return}
  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);
  u.lang=lang||"ar-EG";u.rate=ttsRate;speechSynthesis.speak(u)}
 function speakQuestion(){const z=state.quiz;if(!z)return;const q=z.qs[z.i],ltr=!!state.subject.ltr;
  speak(q.q+". "+q.o.map((o,i)=>(ltr?"ABCD"[i]:"أبجد"[i])+". "+o).join(". "),ltr?"en-US":"ar-EG")}
 function voiceAnswer(){const z=state.quiz;if(!z)return;const ltr=!!state.subject.ltr;
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){alert(ltr?"Voice answering is not available on this device.":"الإجابة الصوتية غير متاحة على هذا الجهاز؛ اختر الإجابة باللمس.");return}
- const r=new SR();r.lang=ltr?"en-US":"ar-EG";r.interimResults=false;
- r.onresult=e=>{const said=e.results[0][0].transcript.trim().toLowerCase();const q=z.qs[z.i];
+ const handleHeard=raw=>{const said=String(raw).trim().toLowerCase();const q=z.qs[z.i];
   let idx=q.o.findIndex(o=>said.includes(String(o).trim().toLowerCase())||String(o).trim().toLowerCase().includes(said));
   if(idx<0){const letters=ltr?["a","b","c","d"]:["ألف","باء","جيم","دال","ا","ب","ج","د"];
    idx=letters.findIndex(L=>said===L||said.startsWith(L+" "));if(idx>3)idx-=4}
   if(idx>=0&&idx<q.o.length)answer(idx);
   else alert((ltr?"Heard: ":"سمعت: ")+said+(ltr?" — could not match an option.":" — لم أطابقها مع اختيار، حاول مرة أخرى."))};
+ const b=nativeVoice();
+ if(b&&b.listen){window.__voiceAnswerCb=handleHeard;b.listen(ltr?"en-US":"ar-EG");return}
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){alert(ltr?"Voice answering is not available on this device.":"الإجابة الصوتية غير متاحة على هذا الجهاز؛ اختر الإجابة باللمس.");return}
+ const r=new SR();r.lang=ltr?"en-US":"ar-EG";r.interimResults=false;
+ r.onresult=e=>handleHeard(e.results[0][0].transcript);
  r.onerror=()=>alert(ltr?"Microphone unavailable or permission denied.":"الميكروفون غير متاح أو الإذن مرفوض.");
  try{r.start()}catch(e){alert(ltr?"Could not start the microphone.":"تعذر تشغيل الميكروفون.")}}
 /* 5) طباعة اختبار ورقي */
@@ -236733,7 +236748,7 @@ openSummary=function(id){_openSummaryG4(id);
  document.getElementById("sumSpeak").onclick=()=>{
   const objs=Array.isArray(l.objectives)?l.objectives.join(". "):"";
   speak(l.title+". "+objs+". "+(Array.isArray(l.summary)?l.summary.join(" "):l.summary),ltr?"en-US":"ar-EG")};
- document.getElementById("sumStop").onclick=()=>{if("speechSynthesis" in window)speechSynthesis.cancel()}};
+ document.getElementById("sumStop").onclick=()=>stopSpeakAll()};
 /* 4) قاموس مصطلحات */
 const GLOSSARY=[
 ["اللغة العربية","الفاعل","اسم مرفوع يدل على من قام بالفعل."],
@@ -236809,7 +236824,7 @@ function setFocus(min){focusLeft=min*60;stopFocusTimer();
  const el=document.getElementById("focusClock");if(el)el.textContent=fmtTime(focusLeft);
  const b=document.getElementById("focusBtn");if(b)b.textContent="ابدأ التركيز"}
 function stopFocusTimer(){if(focusTimer){clearInterval(focusTimer);focusTimer=null}}
-function beep(){try{const ctx=new(window.AudioContext||window.webkitAudioContext)();
+function beep(){try{const ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.resume)ctx.resume();
  const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);
  o.frequency.value=880;g.gain.value=0.15;o.start();o.stop(ctx.currentTime+0.6)}catch(e){}}
 function toggleFocus(){const b=document.getElementById("focusBtn");
@@ -236918,11 +236933,14 @@ function startEssay(){const{g,s}=fxPick("esGrade","esSubj");
  <div class="row" style="margin-top:10px"><button class="btn gold" style="flex:1" onclick="gradeEssay()">صحّح إجابتي</button>
  <button class="btn ghost" style="flex:1" onclick="voiceEssay()">🎤 تسجيل صوتي</button></div>
  <div id="essayResult"></div>`}
-function voiceEssay(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function voiceEssay(){const put=txt=>{const box=document.getElementById("essayText");
+  if(box)box.value=(box.value+" "+txt).trim()};
+ const b=nativeVoice();
+ if(b&&b.listen){window.__voiceAnswerCb=put;b.listen("ar-EG");return}
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){alert("التسجيل الصوتي غير متاح على هذا الجهاز؛ اكتب إجابتك.");return}
  const r=new SR();r.lang="ar-EG";
- r.onresult=e=>{const box=document.getElementById("essayText");
-  box.value=(box.value+" "+e.results[0][0].transcript).trim()};
+ r.onresult=e=>put(e.results[0][0].transcript);
  r.onerror=()=>alert("الميكروفون غير متاح أو الإذن مرفوض.");
  try{r.start()}catch(e){alert("تعذر تشغيل الميكروفون.")}}
 function gradeEssay(){const mine=document.getElementById("essayText").value;
@@ -237393,7 +237411,7 @@ function applyPrefs(){
  document.body.classList.toggle("bigkids",bk==="on"||(bk==="auto"&&young));
 }
 function guide(txt){if(!pref("agVoiceGuide",false))return;
- if(!("speechSynthesis" in window))return;try{speak(txt,"ar-EG")}catch(e){}}
+ try{speak(txt,"ar-EG")}catch(e){}}
 function addPath(parts){const v=$("#view");if(!v)return;
  parts=parts.filter((p,i)=>i===0||p[0]!==parts[i-1][0]);
  v.querySelector(".pathbar")?.remove();
@@ -237848,7 +237866,7 @@ renderQuiz=function(){_renderQuiz27();const z=state.quiz;if(!z)return;
  if(lastBtn&&z.i===z.qs.length-1&&state.mode!=="free")
   lastBtn.onclick=()=>openReview();
  startQTimer();saveDraft();
- if(pref("agAutoRead",false)&&"speechSynthesis" in window)
+ if(pref("agAutoRead",false))
   try{speak(q.q+". "+q.o.map((o,i)=>(ltr?"ABCD":"أبجد")[i]+". "+o).join(". "),
    ltr?"en-US":"ar-EG")}catch(e){}};
 function openReview(){const z=state.quiz,ltr=!!state.subject.ltr;stopQTimer();
@@ -238712,9 +238730,11 @@ function lessonExplainParts35(l,ltr){
  return{parts,objs,sum,pts}}
 
 /* قراءة مجزأة: النص الطويل دفعة واحدة ينقطع على أندرويد، فنقرأ جملة جملة */
-let voiceQueue35=[],voiceIdx35=0,voiceRate35=1,voiceLang35="ar-EG";
-function stopVoice35(){voiceQueue35=[];voiceIdx35=0;
- if("speechSynthesis" in window)speechSynthesis.cancel();updateVoiceBtn35()}
+let voiceQueue35=[],voiceIdx35=0,voiceRate35=1,voiceLang35="ar-EG",voicePaused35=false;
+function stopVoice35(){voiceQueue35=[];voiceIdx35=0;voicePaused35=false;
+ stopSpeakAll();updateVoiceBtn35()}
+window.onTtsState=function(speaking){
+ if(!speaking&&!voicePaused35){voiceQueue35=[];voiceIdx35=0;updateVoiceBtn35()}};
 function updateVoiceBtn35(){document.querySelectorAll("[data-voice-state]").forEach(b=>{
  b.textContent=voiceQueue35.length?"⏸ مؤقت":"🔊 الشرح"})}
 function playVoiceChunk35(){
@@ -238725,6 +238745,10 @@ function playVoiceChunk35(){
  u.onerror=()=>{voiceIdx35++;playVoiceChunk35()};
  speechSynthesis.speak(u)}
 function speakChunks35(text,lang){
+ const b=nativeVoice();
+ if(b){stopVoice35();voiceLang35=lang||"ar-EG";voiceQueue35=[String(text)];voiceIdx35=0;
+  updateVoiceBtn35();
+  b.speak(String(text),voiceLang35,voiceRate35*(typeof ttsRate!=="undefined"?ttsRate:1));return}
  if(!("speechSynthesis" in window)){toast("القراءة الصوتية غير متاحة على هذا الجهاز");return}
  stopVoice35();voiceLang35=lang||"ar-EG";
  const sentences=String(text).split(/(?<=[.!؟?؛\n])\s+/).map(s=>s.trim()).filter(Boolean);
@@ -238734,6 +238758,11 @@ function speakChunks35(text,lang){
   if(s)voiceQueue35.push(s)});
  voiceIdx35=0;updateVoiceBtn35();playVoiceChunk35()}
 function toggleVoicePause35(btn){
+ const b=nativeVoice();
+ if(b&&b.pauseSpeak){
+  if(voicePaused35){voicePaused35=false;b.resumeSpeak();if(btn)btn.textContent="⏸ مؤقت"}
+  else if(voiceQueue35.length){voicePaused35=true;b.pauseSpeak();if(btn)btn.textContent="▶ أكمل"}
+  return}
  if(!("speechSynthesis" in window))return;
  if(speechSynthesis.paused){speechSynthesis.resume();if(btn)btn.textContent="⏸ مؤقت"}
  else if(speechSynthesis.speaking){speechSynthesis.pause();if(btn)btn.textContent="▶ أكمل"}}
@@ -239268,7 +239297,7 @@ addGear();applyPrefs();
 home();
 
 /* ===== تحديث OTA داخل التطبيق بلا تثبيت ولا صلاحيات ===== */
-var OTA_VERSION=69;var APP_VERSION="3.39";
+var OTA_VERSION=70;var APP_VERSION="3.40";
 var OTA_MANIFEST="https://dataa7.github.io/prep3-models-update/all-grades/manifest.json";
 var _otaPending=null;
 function otaMsg(t){var e=document.getElementById("otaText");if(e)e.textContent=t;}
@@ -239325,7 +239354,7 @@ function showWhatsNew(){
  var k="allGrades_seen_new_"+OTA_VERSION;
  try{if(localStorage.getItem(k))return;localStorage.setItem(k,"1");}catch(e){return;}
  document.getElementById("otaTitle").textContent="ما الجديد في "+APP_VERSION;
- otaMsg("حُذف البحث وشرائح التصفية من شاشة الصف، وبطاقات النتائج صارت نظيفة ومضبوطة.");
+ otaMsg("الصوتيات والقراءة الصوتية تعمل الآن بصوت الجهاز الأصلي.");
  document.getElementById("otaGo").disabled=true;
  document.getElementById("otaBar").style.display="block";}
 document.getElementById("verBadge").textContent=APP_VERSION;
