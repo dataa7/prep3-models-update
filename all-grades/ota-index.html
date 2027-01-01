@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- OTA_VERSION=49 -->
+<!-- OTA_VERSION=50 -->
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>اختبارات المراحل التعليمية</title>
@@ -237404,9 +237404,6 @@ home=function(){_home27();applyPrefs();
  else if(place&&place.screen&&place.screen!=="home")q+=`<button class="card" data-cat="دخول سريع" onclick="resumePlace()"><span class="ic">▶️</span><b>أكمل من حيث وقفت</b><span>${esc(placeDesc(place))}</span></button>`;
  if(last)q+=`<button class="card" data-cat="دخول سريع" onclick="goLesson('${attrId(last.gradeId)}','${attrId(last.subjectId)}',${last.term},'${attrId(last.lessonId)}')"><span class="ic">📘</span><b>آخر درس</b><span>${esc(last.title)} — ${esc(last.subjectName)}</span></button>`;
  q+=`<button class="card" data-cat="دخول سريع" onclick="openTab('progress')"><span class="ic">⭐</span><b>المفضلة</b><span>${favs().length} درسًا محفوظًا</span></button></div>`;
- const recent=lsGet("agRecent",[]).slice(0,6);
- if(recent.length)q+=`<div class="recentwrap"><h3 class="sec">آخر ما فتحته</h3><div class="recentrow">
-  ${recent.map((r,i)=>`<button class="card" data-cat="آخر ما فتحته" onclick="openRecent(${i})"><span class="ic">${r.type==="lesson"?"📘":r.type==="subject"?"📚":r.type==="grade"?"🎒":"🧭"}</span><b>${esc(r.title)}</b><span>${esc(r.sub||"")}</span></button>`).join("")}</div></div>`;
  if(hero)hero.insertAdjacentHTML("afterend",q);
  enhanceCards("ابحث عن صف أو مرحلة…",t=>{
   const g=DATA.grades.find(x=>x.name===t);return g?g.stage:"دخول سريع"});
@@ -238217,8 +238214,6 @@ function organizeHome33(){
  /* إزالة التكرار: الدخول السريع والمفضلة صارا في لوحة المهمة، وآخر ما فتحته ينتقل لنهاية الرئيسية */
  v.querySelector(".quickgrid")?.remove();
  v.querySelectorAll('.filterbar .chip[data-cat="دخول سريع"]').forEach(ch=>ch.remove());
- const recent=v.querySelector(".recentwrap"),footer=v.querySelector("footer");
- if(recent&&footer)footer.before(recent);
  /* بطاقة الصف تصف المحتوى الحقيقي لا شارة عامة */
  v.querySelectorAll(".grid .card").forEach(card=>{
   const name=(card.querySelector("b")?.textContent||"").trim();
@@ -238882,7 +238877,7 @@ addGear();applyPrefs();
 home();
 
 /* ===== تحديث OTA داخل التطبيق بلا تثبيت ولا صلاحيات ===== */
-var OTA_VERSION=49;var APP_VERSION="3.19";
+var OTA_VERSION=50;var APP_VERSION="3.20";
 var OTA_MANIFEST="https://dataa7.github.io/prep3-models-update/all-grades/manifest.json";
 var _otaPending=null;
 function otaMsg(t){var e=document.getElementById("otaText");if(e)e.textContent=t;}
@@ -238939,7 +238934,7 @@ function showWhatsNew(){
  var k="allGrades_seen_new_"+OTA_VERSION;
  try{if(localStorage.getItem(k))return;localStorage.setItem(k,"1");}catch(e){return;}
  document.getElementById("otaTitle").textContent="ما الجديد في "+APP_VERSION;
- otaMsg("اتشالت بطاقة صفي الحالي والكومبوكس ودخول، وبقت المراحل في البطاقة العلوية، وآخر بطاقات بالعرض اتفصلت عن اللي فوقها.");
+ otaMsg("اتشالت بطاقة صفي الحالي والكومبوكس ودخول وآخر بطاقات بالعرض تحت، وبقت المراحل في البطاقة العلوية تختار منها على طول.");
  document.getElementById("otaGo").disabled=true;
  document.getElementById("otaBar").style.display="block";}
 document.getElementById("verBadge").textContent=APP_VERSION;
