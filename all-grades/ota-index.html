@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- OTA_VERSION=51 -->
+<!-- OTA_VERSION=52 -->
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>اختبارات المراحل التعليمية</title>
@@ -237198,6 +237198,7 @@ function applyPrefs(){
 function guide(txt){if(!pref("agVoiceGuide",false))return;
  if(!("speechSynthesis" in window))return;try{speak(txt,"ar-EG")}catch(e){}}
 function addPath(parts){const v=$("#view");if(!v)return;
+ parts=parts.filter((p,i)=>i===0||p[0]!==parts[i-1][0]);
  v.querySelector(".pathbar")?.remove();
  const d=document.createElement("div");d.className="pathbar";
  d.innerHTML=parts.map((p,i)=>`${i?'<span class="sep">‹</span>':""}<button class="${i===parts.length-1?"cur":""}" ${p[1]?`onclick="${p[1]}"`:""}>${esc(p[0])}</button>`).join("");
@@ -238877,7 +238878,7 @@ addGear();applyPrefs();
 home();
 
 /* ===== تحديث OTA داخل التطبيق بلا تثبيت ولا صلاحيات ===== */
-var OTA_VERSION=51;var APP_VERSION="3.21";
+var OTA_VERSION=52;var APP_VERSION="3.22";
 var OTA_MANIFEST="https://dataa7.github.io/prep3-models-update/all-grades/manifest.json";
 var _otaPending=null;
 function otaMsg(t){var e=document.getElementById("otaText");if(e)e.textContent=t;}
@@ -238934,7 +238935,7 @@ function showWhatsNew(){
  var k="allGrades_seen_new_"+OTA_VERSION;
  try{if(localStorage.getItem(k))return;localStorage.setItem(k,"1");}catch(e){return;}
  document.getElementById("otaTitle").textContent="ما الجديد في "+APP_VERSION;
- otaMsg("خلفية مبدل المراحل بقت بيضاء، والحافة الذهبية بقت في الجنبين.");
+ otaMsg("خلفية مبدل المراحل بقت بيضاء والحافة الذهبية في الجنبين، واتشال تكرار الرئيسية من شريط التنقل.");
  document.getElementById("otaGo").disabled=true;
  document.getElementById("otaBar").style.display="block";}
 document.getElementById("verBadge").textContent=APP_VERSION;
