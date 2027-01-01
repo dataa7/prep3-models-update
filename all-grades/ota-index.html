@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- OTA_VERSION=53 -->
+<!-- OTA_VERSION=54 -->
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>اختبارات المراحل التعليمية</title>
@@ -713,11 +713,11 @@ header .gearbtn.v315gear svg{width:20px;height:20px}
 #view.v315-home .orgcta{padding:11px 12px 0;margin-top:0}
 #view.v315-home .orgmetrics{padding:0 12px 12px}
 #view.v315-home .orgmetric{background:#faf3e6;border:1px solid #f0e2cb;border-radius:12px}
-#view.v315-home .stageswitch{background:#fff;border:0;border-radius:999px;padding:4px}
+#view.v315-home .stageswitch{background:#fff;border:0;border-radius:999px;padding:2px}
 #view.v315-home .stageswitch button{border-radius:999px;background:transparent}
 #view.v315-home .stageswitch button.on{background:#6e0e25;color:#fff;box-shadow:none}
 /* v3.18: المراحل في البطاقة البيضاء الجميلة مكان صفي الحالي، بلا أيقونة */
-#view.v315-home .stagecard{position:sticky;top:calc(var(--safe-top) + 66px);z-index:15;background:#fff;border:1px solid #eee0cb;border-inline-start:4px solid #d9a441;border-inline-end:4px solid #d9a441;border-radius:16px;box-shadow:0 3px 12px rgba(74,8,23,.06);padding:8px;margin:10px 0 2px}
+#view.v315-home .stagecard{position:sticky;top:calc(var(--safe-top) + 66px);z-index:15;background:#fff;border:1px solid #eee0cb;border-inline-start:4px solid #d9a441;border-inline-end:4px solid #d9a441;border-radius:14px;box-shadow:0 3px 12px rgba(74,8,23,.06);padding:5px;margin:8px 0 2px}
 #view.v315-home .stagecard .stageswitch{position:static;margin:0;box-shadow:none}
 #view.v315-home .recentwrap{margin-top:20px}
 #view.v315-home .card .ic,#view.v315-grade .card .ic{background:#f9e9ec;color:#6e0e25;border-radius:11px;width:34px;height:34px}
@@ -934,7 +934,7 @@ body:not(.lowvision):not(.font130):not(.font115):not(.simple) .sheet h3{font-siz
 body:not(.lowvision):not(.font130):not(.font115):not(.simple) .sheet p{font-size:12.5px;line-height:1.7}
 body:not(.lowvision):not(.font130):not(.font115):not(.simple) .stat b{font-size:15px}
 body:not(.lowvision):not(.font130):not(.font115):not(.simple) .seg button{height:28px;font-size:12px}
-body:not(.lowvision):not(.font130):not(.font115):not(.simple) .stageswitch button{height:29px;font-size:12px}
+body:not(.lowvision):not(.font130):not(.font115):not(.simple) .stageswitch button{height:26px;font-size:12px}
 /* الصغار (أولى–ثالثة ابتدائي) أكبر سنة من العادي بس مش بالحجم القديم */
 body.bigkids:not(.lowvision):not(.font130):not(.font115):not(.simple) .card b{font-size:14px}
 body.bigkids:not(.lowvision):not(.font130):not(.font115):not(.simple) .card span{font-size:11.5px}
@@ -238865,7 +238865,7 @@ addGear();applyPrefs();
 home();
 
 /* ===== تحديث OTA داخل التطبيق بلا تثبيت ولا صلاحيات ===== */
-var OTA_VERSION=53;var APP_VERSION="3.23";
+var OTA_VERSION=54;var APP_VERSION="3.24";
 var OTA_MANIFEST="https://dataa7.github.io/prep3-models-update/all-grades/manifest.json";
 var _otaPending=null;
 function otaMsg(t){var e=document.getElementById("otaText");if(e)e.textContent=t;}
@@ -238922,7 +238922,7 @@ function showWhatsNew(){
  var k="allGrades_seen_new_"+OTA_VERSION;
  try{if(localStorage.getItem(k))return;localStorage.setItem(k,"1");}catch(e){return;}
  document.getElementById("otaTitle").textContent="ما الجديد في "+APP_VERSION;
- otaMsg("رقم النسخة اتدمج مع زرار التحديث في عنصر واحد، واتشالت الحاجات الميتة من التطبيق.");
+ otaMsg("جزء كل المراحل بقى أرفع شوية، والاختيار لسه واضح.");
  document.getElementById("otaGo").disabled=true;
  document.getElementById("otaBar").style.display="block";}
 document.getElementById("verBadge").textContent=APP_VERSION;
