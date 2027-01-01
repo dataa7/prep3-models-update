@@ -139,6 +139,13 @@ body.dark .prog-box{background:#232c44}
 .feedback.good{background:var(--ok-bg);border-color:#a7e8c8;color:#065f46}
 .feedback.wrong{background:var(--bad-bg);border-color:#f5c2c0;color:#991b1b}
 .feedback.info{background:#e8f2fe;border-color:#bfdbfe;color:#1e3a5f}
+.sol-steps{margin-top:8px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.08);border-radius:12px;padding:10px 12px}
+body.dark .sol-steps{background:rgba(255,255,255,.06)}
+.sol-title{font-weight:900;margin-bottom:6px}
+.sol-step{display:flex;gap:8px;align-items:flex-start;padding:3px 0;line-height:1.7}
+.sol-num{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:#0D7A62;color:#fff;font-size:.78em;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.sol-step:last-child{font-weight:900}
+.sol-txt{flex:1;min-width:0}
 .feedback.warnbox{background:#fef3c7;border-color:#fde68a;color:#92400e}
 .match-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .match-pct{font-size:1.5em;font-weight:900;line-height:1.2}
@@ -2176,6 +2183,50 @@ function _optVariants(ans){
   if(/BB/.test(ans)&&/bb/.test(ans))add(ans.replace(/BB/g,"@@").replace(/bb/g,"BB").replace(/@@/g,"bb"));
   return out;
 }
+
+/* أحمد: الحل بالمعادلات خطوة خطوة، مش النتيجة على طول.
+   أسئلة الاختياري الأصلية في الرياضيات والعلوم الحسابية لها خطوات معادلات مكتوبة،
+   والمقالي يُقسم حلّه النموذجي نفسه إلى خطوات معادلات مرقمة. */
+var EQ_STEPS={math:{"1-1": ["(x³)⁵ = x¹⁵", "(x⁸)² = x¹⁶", "x¹⁵ ÷ x¹⁶ = x⁻¹ = 1/x"], "1-2": ["رأس المنحنى عند h = −b/(2a)", "h = −(−8)/(2 × 2) = 8/4 = 2"], "1-3": ["معامل التمدد k = 3/6", "k = 1/2"], "1-4": ["نسبة التشابه = AC/DF = 6/3 = 2", "محيط DEF = 3 + 4 + 5 = 12 سم", "محيط ABC = 2 × 12 = 24 سم"], "1-5": ["9^y = (3²)^y = (3^y)²", "9^y = 2² = 4"], "1-6": ["أصفار الدالة عند f(x) = 0", "x² + 2x = x(x + 2) = 0", "x = 0 أو x = −2، فمجموعة الأصفار {−2, 0}"], "1-7": ["tan θ = sin θ ÷ cos θ", "tan θ = (1/2) ÷ (√3/2) = 1/√3"], "1-8": ["ميل المستقيم الأول = tan 45° = 1", "ميل kx + 2y = 5 هو −k/2", "التوازي: −k/2 = 1 ← k = −2"], "1-9": ["أصغر قيمة = 13 وأكبر قيمة = 32", "المدى = 32 − 13 = 19"], "2-1": ["(3⁴)² = 3⁸", "3⁸ × 3⁵ = 3¹³"], "2-2": ["4ˣ = 8 ← 2²ˣ = 2³", "2x = 3 ← x = 3/2"], "2-3": ["صورة الرأس: f(x) = a(x − h)² + k", "الرأس (2, 4) ← h = 2 وk = 4", "f(x) = (x − 2)² + 4"], "2-4": ["المقام x² + 4 لا يساوي صفرًا أبدًا", "x² + 4 > 0 لكل x، فالمجال = R"], "2-5": ["CD² = BC² − DB² = 13² − 5² = 144", "CD = 12", "sin B = CD/BC = 12/13"], "2-6": ["AB = AE + EB = 4 + 8 = 12", "k = EB/AB = 8/12 = 2/3", "x = k × CD = (2/3) × 9 = 6"], "2-7": ["قطرا المعين متعامدان: ميل AC × ميل BD = −1", "ميل AC × 3/4 = −1 ← ميل AC = −4/3"], "2-8": ["أصغر قيمة = 4 وأكبر قيمة = 27", "المدى = 27 − 4 = 23"], "2-9": ["الضلع المقابل = √(13² − 12²) = √25 = 5", "الميل = المقابل/المجاور = 5/12"], "3-1": ["(a⁴)⁷ = a⁴ˣ⁷ = a²⁸"], "3-2": ["9ˣ = 27 ← 3²ˣ = 3³", "2x = 3 ← x = 3/2"], "3-3": ["f(x) = 3 لا تساوي صفرًا أبدًا", "مجموعة الأصفار = ∅"], "3-4": ["f(x) = x/[x(x − 3)] = 1/(x − 3) = g(x)", "المقام لا يصفر: x ≠ 0 وx ≠ 3", "مجموعة القيم = R − {0, 3}"], "3-5": ["k = (−2)/(−3) = 2/3"], "3-6": ["زاويتا المعين المتجاورتان متكاملتان: m(∠B) = 180° − 60° = 120°", "2x = 120° ← x = 60°"], "3-7": ["(sin 30°)² + (cos 30°)² = 1", "tan 45° = 1، فالمقدار = tan 45°"], "3-8": ["المستقيم العمودي على محور x يوازي محور y", "ميله غير معروف"], "3-9": ["القيم مرتبة: 57، 58، 64، 66، 67، 71، 73", "الربيع الأدنى = 58 والربيع الأعلى = 71", "المدى الربيعي = 71 − 58 = 13"], "4-1": ["h = −b/(2a) = −12/(2a) = −6/a", "−6/a = −2 ← a = 3"], "4-2": ["التصغير معامل تمدده أصغر من 1", "50% = 1/2 < 1، فهو معامل تصغير"], "4-3": ["ضلعا المربع المتجاوران متعامدان: ميل BC × √5 = −1", "ميل BC = −1/√5 = −√5/5"], "4-4": ["9^(x+1) = 9ˣ × 9 = (3ˣ)² × 9", "b = 3ˣ ← 9^(x+1) = 9b²"], "4-5": ["sin²X + cos²X = 1", "cos²X = 1 − 16/25 = 9/25 ← cos X = 3/5"], "4-6": ["المدى الربيعي = الربيع الأعلى − الربيع الأدنى", "8.5 = الربيع الأعلى − 29", "الربيع الأعلى = 29 + 8.5 = 37.5"], "4-7": ["2^(2x+1) = 8 = 2³", "2x + 1 = 3 ← 2x = 2 ← x = 1"], "4-8": ["f(x) = 3 لا تساوي صفرًا أبدًا", "مجموعة الأصفار = ∅"], "4-9": ["نسبة المحيطين = نسبة الضلعين المتناظرين = 4 : 3", "الضلع الأكبر/9 = 4/3", "الضلع الأكبر = 9 × 4/3 = 12 سم"], "5-1": ["(b²)³ = b²ˣ³ = b⁶"], "5-2": ["4ʸ = (2²)ʸ = (2ʸ)²", "4ʸ = 3² = 9"], "5-3": ["x − 4 = 0 ← x = 4", "مجموعة الأصفار = {4}"], "5-4": ["مجال f: x + 2 ≠ 0 ← x ≠ −2", "مجال g: x − 2 ≠ 0 ← x ≠ 2", "المجال المشترك = R − {2, −2}"], "5-5": ["المضلعات المنتظمة لها زوايا متساوية وأضلاع متناسبة", "فهي متشابهة"], "5-6": ["k = 3/6 = 1/2"], "5-7": ["AC = √(4² + 3²) = √25 = 5", "AD // CB ← θ = ∠ACB بالتبادل", "cos θ = BC/AC = 3/5"], "5-8": ["ميل المستقيم = 3، والعمودي عليه حاصل ضرب ميليه = −1", "3 × m = −1 ← m = −1/3"], "5-9": ["الربيع الأعلى = الربيع الأدنى + المدى الربيعي", "الربيع الأعلى = 29 + 8.5 = 37.5"], "6-1": ["7^(x−1) = 5^(x−1) ← x − 1 = 0", "x = 1 ← 3ˣ = 3¹ = 3"], "6-2": ["k = 3/6 = 1/2"], "6-3": ["x − 3 = 0 ← x = 3، لكن المقام عندها x² − 9 = 0", "الدالة غير معرفة عند x = 3، فمجموعة الأصفار = ∅"], "6-4": ["tan θ = √3/3 = 1/√3", "θ = 30°"], "6-5": ["(−b³)⁴ = (−1)⁴ × (b³)⁴ = b¹²"], "6-6": ["sin 40° = cos(90° − 40°) = cos 50°", "y = 50°"], "6-7": ["f(x) = x/[x(x − 3)] = 1/(x − 3) = g(x)", "x ≠ 0 وx ≠ 3، فالمجموعة = R − {0, 3}"], "6-8": ["3x − 4y = 7 ← y = (3/4)x − 7/4، فميله 3/4", "ميل العمودي: (3/4) × m = −1 ← m = −4/3"], "6-9": ["أكبر قيمة = 20 وأصغر قيمة = 4", "المدى = 20 − 4 = 16"], "7-1": ["x² + 4 = 0 ← x² = −4", "لا حل حقيقي، فمجموعة الأصفار = ∅"], "7-2": ["المقابل = √(41² − 40²) = √81 = 9", "tan x = المقابل/المجاور = 9/40"], "7-3": ["صورة النقطة = (4 × −1, 4 × 3) = (−4, 12)"], "7-4": ["مجال f يستبعد x = −5، والمشترك يستبعد −5 و3", "x − k = 0 عند x = 3 ← k = 3"], "7-5": ["2^(x−3) = 1 = 2⁰", "x − 3 = 0 ← x = 3"], "7-6": ["tan x × 1/2 = √3/2", "tan x = √3 ← x = 60°"], "7-7": ["نسبة المحيطين = نسبة الضلعين = 2 : 3", "محيط الأكبر = 34 × 3/2 = 51 سم"], "7-8": ["(a⁵)² = a¹⁰ و(a³)³ = a⁹", "a¹⁰ × a⁹ = a¹⁹"], "7-9": ["المدى = أكبر قيمة − أصغر قيمة = 0", "كل القيم متساوية ← x = 8"], "8-1": ["x² + 25 = 0 ← x² = −25", "لا حل حقيقي، فمجموعة الأصفار = ∅"], "8-2": ["9^(x+1) = 9ˣ × 9 = (3ˣ)² × 9 = 9b²"], "8-3": ["cos B = sin B ← B = 45°", "m(∠C) = 180° − 70° − 45° = 65°"], "8-4": ["التوازي: K/6 = −5/3", "K = 6 × (−5/3) = −10"], "8-5": ["(1/5)⁻⁷ = 5⁷", "5^(2x−1) = 5⁷ ← 2x − 1 = 7", "2x = 8 ← x = 4"], "8-6": ["مقلوب f هو (x + 3)/(x − 2)", "المقامان لا يصفران: x ≠ −3 وx ≠ 2", "المجال = R − {2, −3}"], "8-7": ["k = 3/6 = 1/2"], "8-8": ["المستقيم الموازي لمحور Y معادلته x = ثابت", "يمر بـ(−2, 1) ← x = −2"], "8-9": ["الربيع الأعلى = 29 + 8.5 = 37.5"], "9-1": ["(a⁴)⁷ = a⁴ˣ⁷ = a²⁸"], "9-2": ["5^(x−3) = 1 = 5⁰ ← x − 3 = 0 ← x = 3", "2ˣ = 2³ = 8"], "9-3": ["g(x) = 3 لا تساوي صفرًا أبدًا", "مجموعة الأصفار = ∅"], "9-4": ["أكبر قيمة = 22 وأصغر قيمة = 4", "المدى = 22 − 4 = 18"], "9-5": ["CE = √(CD² + DE²) = √(8² + 6²) = √100 = 10", "sin A = CD/CE = 8/10 = 4/5"], "9-6": ["الميل = tan 60° = √3"], "9-7": ["2x − y − 5 = 0 ← y = 2x − 5", "المقطع y هو −5"], "9-8": ["h = −b/(2a) = 4/2 = 2", "k = f(2) = 4 − 8 + 3 = −1", "الرأس = (2, −1)"], "9-9": ["k = (−3)/(−1) = 3"], "10-1": ["(b²)³ = b⁶"], "10-2": ["عند محور y يكون x = 0", "f(0) = 0 − 0 − 5 = −5، فالنقطة (0, −5)"], "10-3": ["نسبة الضلعين = نسبة المحيطين = 3/2", "ضلع XYZM = 6 × 2/3 = 4 سم", "المساحة = 4² = 16 سم²"], "10-4": ["XY = √(12² + 16²) = √400 = 20", "sin Y = ZX/XY = 16/20 = 4/5"], "10-5": ["3ˣ + 3ˣ = 2 × 3ˣ = 6", "3ˣ = 3 ← x = 1"], "10-6": ["x − 4 = 0 ← x = 4", "مجموعة الأصفار = {4}"], "10-7": ["من التشابه: BC/DC = AC/BC", "AC = 9 + 3 = 12 ← BC² = 3 × 12 = 36", "BC = 6 سم"], "10-8": ["الميل = (−2 − 6)/(−4 − 3) = (−8)/(−7) = 8/7"], "10-9": ["أكبر قيمة = 15 وأصغر قيمة = 8", "المدى = 15 − 8 = 7"], "11-1": ["2 × 3ˣ = 6 ← 3ˣ = 3 ← x = 1"], "11-2": ["(x⁵)² = x¹⁰", "x¹⁰ × x² = x¹²"], "11-3": ["−3x = 0 ← x = 0", "مجموعة الأصفار = {0}"], "11-4": ["المعكوس الجمعي يغير إشارة الكسر كله: −(x + 2)/(x − 3)", "(x − 3)/(x + 2) مقلوب الكسر لا معكوسه الجمعي"], "11-5": ["من التشابه: x/24 = 27/36 = 3/4", "x = 24 × 3/4 = 18"], "11-6": ["نسبة التشابه = KL/XY = 16/8 = 2", "KM = 2 × XZ = 2 × 7 = 14 سم"], "11-7": ["التمدد العكسي معامله مقلوب المعامل", "1 ÷ (3/4) = 4/3"], "11-8": ["قطرا المعين متعامدان: ميل AC × 3/4 = −1", "ميل AC = −4/3"], "11-9": ["الربيع الأعلى = 29 + 8.5 = 37.5"], "12-1": ["(3⁴)² = 3⁴ˣ² = 3⁸"], "12-2": ["3⁻ˣ = 3¹ ← −x = 1 ← x = −1"], "12-3": ["h = −b/(2a) = 8/4 = 2"], "12-4": ["الأصفار هي قيم x عند تقاطع المنحنى مع محور x", "من الشكل: x = −2 وx = −1 وx = 1"], "12-5": ["نسبة المحيطين = معامل التشابه نفسه = 3 : 5"], "12-6": ["k = 6/3 = 2"], "12-7": ["tan C = المقابل/المجاور = AB/BC = 5/12"], "12-8": ["الميل = tan 60° = √3"], "12-9": ["الربيع الأعلى = 29 + 8.5 = 37.5"], "13-1": ["11^(x−5) = 1 = 11⁰", "x − 5 = 0 ← x = 5"], "13-2": ["(a⁴)⁷ = a²⁸"], "13-3": ["ضلعا المربع المتجاوران متعامدان: ميل BC × √2 = −1", "ميل BC = −1/√2 = −√2/2"], "13-4": ["المقام يصفر عند x − a = 0 ← x = a", "المجال يستبعد 2 ← a = 2"], "13-5": ["الربيع الأعلى = 29 + 8.5 = 37.5"], "13-6": ["tan θ = sin θ ÷ cos θ = (1/2) ÷ (√3/2) = 1/√3"], "13-7": ["P′ = (4 × −1, 4 × 3) = (−4, 12)"], "13-8": ["نسبة التشابه 5 : 3 تعني محيط الأصغر إلى الأكبر = 3 : 5"], "13-9": ["8x = 0 ← x = 0", "مجموعة الأصفار = {0}"], "14-1": ["8ˣ = (2³)ˣ = (2ˣ)³", "8ˣ = 5³ = 125"], "14-2": ["3^(x−1) = 5^(x−1) ← x − 1 = 0 ← x = 1"], "14-3": ["عند محور Y يكون x = 0", "f(0) = −5، فالنقطة (0, −5)"], "14-4": ["n₁ تستبعد x = −2، وn₂ تستبعد x = 3", "المجال المشترك = R − {−2, 3}"], "14-5": ["نسبة المحيطين = معامل التشابه = 3 : 5"], "14-6": ["ميل الأول = −k، وميل الثاني = −(k − 4)/3", "التوازي: −k = −(k − 4)/3 ← 3k = k − 4", "2k = −4 ← k = −2"], "14-7": ["المثلث القائم المتساوي الساقين زاويتاه الحادتان 45°", "tan B = tan 45° = 1"], "14-8": ["k = 3/6 = 1/2"], "14-9": ["أكبر قيمة = 7 + 6k وأصغر قيمة = 7 − 3k", "المدى = (7 + 6k) − (7 − 3k) = 9k", "9k = 18 ← k = 2"], "15-1": ["8ˣ = (2ˣ)³ = 5³ = 125"], "15-2": ["n = −b/(2a) = 2/2 = 1"], "15-3": ["tan θ = (1/2) ÷ (√3/2) = 1/√3"], "15-4": ["أي عدد غير صفري أس صفر يساوي 1", "(3⁸)⁰ = 1"], "15-5": ["f(x) = 4/(3x) + 5/(3x) = 9/(3x) = 3/x", "{f(x)}⁻¹ = x/3"], "15-6": ["ED // BC ← AD/AB = ED/BC", "x/(x + y) = 3/5 ← 5x = 3x + 3y", "2x = 3y ← x/y = 3/2"], "15-7": ["المستقيمان المتوازيان لهما الميل نفسه", "ميل CD = −2/3"], "15-8": ["أكبر قيمة = 20 وأصغر قيمة = 4", "المدى = 20 − 4 = 16"], "15-9": ["ميل المستقيم = 1/3، فميل العمودي عليه −3", "يمر بنقطة الأصل ← y = −3x"],"5-16":["tan 45° = 1 وsin 60° = √3/2 وcos 30° = √3/2", "tan 45° − sin 60° + cos 30° = 1 − √3/2 + √3/2 = 1"],"10-14":["A′ = (1/2) × (−4, 4) = (−2, 2)", "B′ = (1/2) × (4, 0) = (2, 0)", "C′ = (1/2) × (−2, −6) = (−1, −3)"]},science:{"1-2": ["R = V/I", "R = 10/2 = 5 أوم"], "3-6": ["V = I × R", "V = 2 × 6 = 12 فولت"], "4-9": ["R = V/I = 10/2 = 5 أوم"], "5-7": ["طاقة X = القدرة × الزمن = 1000 × 3 = 3000 وات·ساعة", "زمن Y = 3000/2000 = 1.5 ساعة"], "6-10": ["الزمن = دقيقتان = 120 ثانية", "I = Q/t = 600/120 = 5 أمبير"], "7-4": ["CH₄ + 2O₂ → CO₂ + 2H₂O", "كل جزيء ميثان يحتاج جزيئين أكسجين", "4 × 2 = 8 جزيئات أكسجين"], "9-9": ["R = V/I = 10/2 = 5 أوم"], "10-9": ["قدرة X هي 2000 وات وقدرة Y هي 1000 وات", "طاقة X = 2000 × 3 = 6000 وات·ساعة", "زمن Y = 6000/1000 = 6 ساعات"], "12-4": ["CH₄ + 2O₂ → CO₂ + 2H₂O", "2 × 2 = 4 جزيئات أكسجين"], "13-7": ["R = V/I = 10/2 = 5 أوم"], "14-7": ["على التوالي: القوة الكلية = 4 × قوة العمود = 6 فولت", "قوة العمود = 6/4 = 1.5 فولت", "على التوازي تساوي قوة عمود واحد = 1.5 فولت"], "14-10": ["من الشكل (1): V = W/Q = 200/20 = 10 فولت", "من الشكل (2): I = Q/t = 20/4 = 5 أمبير", "R = V/I = 10/5 = 2 أوم"], "15-2": ["CH₄ + 2O₂ → CO₂ + 2H₂O", "3 × 2 = 6 جزيئات أكسجين"], "15-8": ["الشغل W = V × I × t", "W = 6 × 2 × 5 = 60 جول"]}};
+function assignEqSteps(id,models){
+  var map=EQ_STEPS[id];if(!map||!Array.isArray(models))return models;
+  for(var i=0;i<models.length;i++){var qs=models[i].questions||[];
+    for(var j=0;j<qs.length;j++){var key=(models[i].num||(i+1))+"-"+(j+1);
+      if(map[key])qs[j]._steps=map[key];}}
+  return models;
+}
+function solutionSteps(q){
+  if(!q)return null;
+  if(q._steps&&q._steps.length)return q._steps;
+  var model=String(q.model||"").replace(/\[(?:ملحوظة|جدول|رسم)[^\]]*\]/g,"").trim();
+  if(!model||model.length<25)return null;
+  if(!/[=<>≤≥√^]/.test(model))return null;
+  var t=model.replace(/^الحل\s*[:：]\s*/,"");
+  var parts=t.split(/\s*(?:←|⇒|∴|؛|\n)\s*/).filter(function(p){return p.trim();});
+  var out=[];
+  parts.forEach(function(p){
+    var seg=p.split(/،\s*(?=[^،]*(?:=|مجال|مجموعة الحل))/).filter(function(x){return x.trim();});
+    seg.forEach(function(x){
+      x=x.replace(/[\s.،]+$/,"").trim();
+      var eq=x.split(/\s+=\s+/);
+      if(eq.length>=3&&!/[\u0600-\u06FF]/.test(x)){
+        out.push(eq[0]+" = "+eq[1]);
+        for(var ei=2;ei<eq.length;ei++)out.push("= "+eq[ei]);
+      }else out.push(x);
+    });
+  });
+  out=out.filter(function(x){return x;});
+  return out.length>=2?out:null;
+}
+function solutionHtml(q){
+  var steps=solutionSteps(q);
+  if(!steps)return null;
+  var h="<div class='sol-steps'><div class='sol-title'>"+T("الحل بالمعادلات:","Solution with equations:")+"</div>";
+  for(var i=0;i<steps.length;i++)
+    h+="<div class='sol-step'><span class='sol-num'>"+num(i+1)+"</span><span class='sol-txt'>"+mathFmt(steps[i])+"</span></div>";
+  return h+"</div>";
+}
+
 function makeOptionalAnswers(id,models){
   if(!Array.isArray(models))return models;
   /* أحمد: في جميع النماذج. كل المواد، عدا ما طبيعته إنتاج/حفظ لا يصح اختياريًا:
@@ -2221,12 +2272,12 @@ function makeOptionalAnswers(id,models){
 function ensureSubject(id,cb){
   if(MODELS[id]){cb&&cb();return;}
   if(window.AndroidBridge&&AndroidBridge.loadData){
-    try{var raw=AndroidBridge.loadData(id);if(raw){MODELS[id]=makeOptionalAnswers(id,assignMathImages(id,mergeOverlayModels(id,stripExpression(JSON.parse(raw)))));cb&&cb();return;}}catch(e){}
+    try{var raw=AndroidBridge.loadData(id);if(raw){MODELS[id]=assignEqSteps(id,makeOptionalAnswers(id,assignMathImages(id,mergeOverlayModels(id,stripExpression(JSON.parse(raw))))));cb&&cb();return;}}catch(e){}
   }
   if(_loading[id]){_loading[id].push(cb);return;}
   _loading[id]=[cb];
   fetch('data/'+id+'.json').then(function(r){return r.json();}).then(function(d){
-    MODELS[id]=makeOptionalAnswers(id,assignMathImages(id,mergeOverlayModels(id,stripExpression(d))));var cbs=_loading[id];delete _loading[id];
+    MODELS[id]=assignEqSteps(id,makeOptionalAnswers(id,assignMathImages(id,mergeOverlayModels(id,stripExpression(d)))));var cbs=_loading[id];delete _loading[id];
     for(var i=0;i<cbs.length;i++)cbs[i]&&cbs[i]();
   }).catch(function(){_loadFailed[id]=1;var cbs=_loading[id];delete _loading[id];for(var i=0;i<cbs.length;i++)cbs[i]&&cbs[i]();});
 }
@@ -2745,7 +2796,7 @@ function home(){
   app.innerHTML=h;if(!state._keepScroll)window.scrollTo(0,0);updateVoiceInfo();
 }
 
-var APP_VERSION="1.0.0.205";
+var APP_VERSION="1.0.0.206";
 function showAbout(){
   stopTimer();stopAudio();
   state.screen="about";state.subject=null;state.showExitConfirm=false;
@@ -2912,7 +2963,7 @@ function questionBank(subjectId){
   var bank=[],models=completeModels(subjectId);
   for(var i=0;i<models.length;i++)for(var j=0;j<models[i].questions.length;j++){
     var q=models[i].questions[j];
-    bank.push({id:subjectId+"-m"+models[i].num+"-q"+j,lesson:q.lesson,section:q.section,type:q.type,q:q.q,opts:q.opts,ans:q.ans,why:q.why,model:q.model,alt:q.alt,img:q.img,_optGen:q._optGen});
+    bank.push({id:subjectId+"-m"+models[i].num+"-q"+j,lesson:q.lesson,section:q.section,type:q.type,q:q.q,opts:q.opts,ans:q.ans,why:q.why,model:q.model,alt:q.alt,img:q.img,_optGen:q._optGen,_steps:q._steps});
   }
   return bank;
 }
@@ -2979,7 +3030,7 @@ function generateExam(subjectId){
   var out=[];
   for(var n=0;n<picked.length;n++){
     seen[picked[n].id]=(seen[picked[n].id]||0)+1;
-    var q=picked[n],copy={id:q.id,lesson:q.lesson,section:q.section,type:q.type,q:q.q,opts:null,ans:-1,why:q.why,model:q.model,alt:q.alt,img:q.img,_optGen:q._optGen};
+    var q=picked[n],copy={id:q.id,lesson:q.lesson,section:q.section,type:q.type,q:q.q,opts:null,ans:-1,why:q.why,model:q.model,alt:q.alt,img:q.img,_optGen:q._optGen,_steps:q._steps};
     if(q.opts){
       var ord=shuffle(q.opts.map(function(_,i){return i;}));
       copy.opts=ord.map(function(i){return q.opts[i];});
@@ -3452,7 +3503,8 @@ function showQ(keepScroll){
     h+="<div id='ttsAlert' aria-live='polite'></div>";
     if(state.mode!=="exam"&&isAnswered){
       var ok=(chosen===q.ans);
-      h+="<div class='feedback "+(ok?"good":"wrong")+"' role='status'>"+(ok?"<b>"+T("إجابة صحيحة.","Correct answer.")+"</b> ":"<b>"+T("إجابة غير صحيحة.","Wrong answer.")+"</b> "+T("الإجابة الصحيحة:","The correct answer is:")+" <b>"+mathFmt(q.opts[q.ans])+"</b>. ")+mathFmt(q.why);
+      var _sol=solutionHtml(q);
+      h+="<div class='feedback "+(ok?"good":"wrong")+"' role='status'>"+(ok?"<b>"+T("إجابة صحيحة.","Correct answer.")+"</b> ":"<b>"+T("إجابة غير صحيحة.","Wrong answer.")+"</b> "+T("الإجابة الصحيحة:","The correct answer is:")+" <b>"+mathFmt(q.opts[q.ans])+"</b>. ")+(_sol||mathFmt(q.why));
       h+="<div class='mt-8'>"+listenBtn("btnSpeakExp","toggleSpeakAnswer()",T("استمع للإجابة","Listen to the answer"))+"</div></div>";
     }
   }else{
@@ -3473,7 +3525,8 @@ function showQ(keepScroll){
     if(state.mode!=="exam")h+="<button class='alt mt-8' onclick='revealModel()'>"+T("صحّح إجابتي","Mark my answer")+"</button>";
     h+="<div id='speechmsg' aria-live='polite'></div><div id='ttsAlert' aria-live='polite'></div>";
     if(state.mode!=="exam"&&state.revealed[state.idx]){
-      h+="<div class='feedback info'><div class='"+(ltr?"ltr":"")+"' style='white-space:pre-wrap'><b>"+(ltr?"Model answer:":"الإجابة النموذجية:")+"</b> "+mathFmt(q.model)+"</div>";
+      var _sol2=solutionHtml(q);
+      h+="<div class='feedback info'><div class='"+(ltr?"ltr":"")+"' style='white-space:pre-wrap'><b>"+(ltr?"Model answer:":"الإجابة النموذجية:")+"</b>"+(_sol2?"":" "+mathFmt(q.model))+"</div>"+(_sol2||"");
       h+="<div class='mt-8'>"+listenBtn("btnSpeakExp","toggleSpeakAnswer()",T("استمع للإجابة","Listen to the answer"))+"</div>";
       h+="</div>"+matchHtml(state.freeText[state.idx]||"",q.model,total,q.alt);
     }
@@ -5183,11 +5236,13 @@ function renderResult(pct,correct,total,weak,wrongRealIndices){
     if(rq.opts&&!isWriteMode(j)){
       h+="<div class='meta"+(ltr?" ltr":"")+"'>"+T("إجابتك:","Your answer:")+" <b>"+(ans!==undefined?mathFmt(rq.opts[ans]):T("بدون إجابة","No answer"))+"</b></div>";
       if(!isOk)h+="<div class='meta"+(ltr?" ltr":"")+"'>"+T("الإجابة الصحيحة:","The correct answer:")+" <b>"+mathFmt(rq.opts[rq.ans])+"</b></div>";
-      h+="<div class='meta"+(ltr?" ltr":"")+"'>"+T("الشرح:","Explanation:")+" "+mathFmt(rq.why)+"</div>";
+      var _sol3=solutionHtml(rq);
+      h+=_sol3?("<div class='meta"+(ltr?" ltr":"")+"'>"+_sol3+"</div>"):("<div class='meta"+(ltr?" ltr":"")+"'>"+T("الشرح:","Explanation:")+" "+mathFmt(rq.why)+"</div>");
     }else{
       var ftxt=state.freeText[j]||"";
       h+="<div class='meta"+(ltr?" ltr":"")+"' style='white-space:pre-wrap'>"+T("إجابتك:","Your answer:")+" <b>"+(ftxt?mathFmt(ftxt.replace(/÷/g,"/")):T("بدون إجابة","No answer"))+"</b></div>";
-      h+="<div class='meta"+(ltr?" ltr":"")+"' style='white-space:pre-wrap'>"+T("الإجابة النموذجية:","Model answer:")+" <b>"+mathFmt(rq.model)+"</b></div>";
+      var _sol4=solutionHtml(rq);
+      h+=_sol4?("<div class='meta"+(ltr?" ltr":"")+"'>"+_sol4+"</div>"):("<div class='meta"+(ltr?" ltr":"")+"' style='white-space:pre-wrap'>"+T("الإجابة النموذجية:","Model answer:")+" <b>"+mathFmt(rq.model)+"</b></div>");
       h+=matchHtml(ftxt,rq.model,total,rq.alt);
     }
     h+="<div class='mt-8'><button class='listen-btn' onclick='speakReviewItem("+rIdx+")' aria-label='"+T("استمع للإجابة","Listen to the answer")+"'>"+ICO.speak+"<span>"+T("استمع","Listen")+"</span></button></div></div>";
@@ -5300,8 +5355,8 @@ r.onresult=function(e){var t=e.results[0][0].transcript;if(math)t=mathFromSpeech
 var el=document.querySelector('textarea');if(el){el.value=(el.value?el.value+' ':'')+t;el.dispatchEvent(new Event('input',{bubbles:true}))}};
 r.onerror=function(){toast('معرفتش أسمع، جرب تاني')};r.start();toast(math?'قول المعادلة':'اتكلم دلوقتي')}
 
-var OTA_VERSION=205;
-var WHATS_NEW={205:["إصلاح اتجاه علامة السالب في الرياضيات: تظهر يسار الرقم في الاختيارات والكسور والمجموعات والمعادلات","الإجابات أصبحت اختياريًا في جميع النماذج والمواد، بما فيها أسئلة الرسم والتمثيل البياني، والحل المكتوب والرسم متاحان بزر تبديل"],204:["خط القاهرة في التطبيق كله فعليًا","ضبط العرض على مقاس الهاتف"],203:["الأس المملا صوتيًا يظهر فوق مثل الأسئلة، و«على» تظهر بسطًا ومقامًا في معاينة حية تحت الإجابة"],202:["خط القاهرة في التطبيق كله","إصلاح نطق «أس» في الإملاء الصوتي للمعادلات بكل صوره"],201:["تحسينات عامة على الأداء والاستقرار"],200:["إصلاح نطق «أس» في الإملاء الصوتي للمعادلات بكل صوره"],199:["تحسينات عامة على الأداء والاستقرار"],198:["أشكال هندسية جديدة في الرسم: متوازي أضلاع وشبه منحرف ومعين وخماسي وسداسي بالحروف والزوايا وأطوال الأضلاع","تحسين عرض الكسور في المعادلات","استكمال الإجابة من نفس الشاشة","تحسين الإملاء الصوتي للمعادلات","تحديث OTA بمهلة وإلغاء ورسالة أحدث نسخة"],197:["إصلاح تحديث OTA بعد مراجعة جيمي"],196:["إصلاح حلقة شريط التحديث نهائيًا"],195:["إصلاح تكرار شريط التحديث"],194:["تحديث OTA داخل التطبيق دون تثبيت","رقم الإصدار ظاهر في رسالة ما الجديد"],175:["إصلاح عرض المعادلات والكسور في الرياضيات","حفظ إجابتك عند الخروج من النموذج والعودة إليه","أيقونة تحديث أعلى الشاشة مع شريط تنزيل","تحسين صياغة رسائل التحديث"]};
+var OTA_VERSION=206;
+var WHATS_NEW={206:["الحل بالمعادلات خطوة خطوة في الرياضيات والعلوم بدل النتيجة على طول"],205:["إصلاح اتجاه علامة السالب في الرياضيات: تظهر يسار الرقم في الاختيارات والكسور والمجموعات والمعادلات","الإجابات أصبحت اختياريًا في جميع النماذج والمواد، بما فيها أسئلة الرسم والتمثيل البياني، والحل المكتوب والرسم متاحان بزر تبديل"],204:["خط القاهرة في التطبيق كله فعليًا","ضبط العرض على مقاس الهاتف"],203:["الأس المملا صوتيًا يظهر فوق مثل الأسئلة، و«على» تظهر بسطًا ومقامًا في معاينة حية تحت الإجابة"],202:["خط القاهرة في التطبيق كله","إصلاح نطق «أس» في الإملاء الصوتي للمعادلات بكل صوره"],201:["تحسينات عامة على الأداء والاستقرار"],200:["إصلاح نطق «أس» في الإملاء الصوتي للمعادلات بكل صوره"],199:["تحسينات عامة على الأداء والاستقرار"],198:["أشكال هندسية جديدة في الرسم: متوازي أضلاع وشبه منحرف ومعين وخماسي وسداسي بالحروف والزوايا وأطوال الأضلاع","تحسين عرض الكسور في المعادلات","استكمال الإجابة من نفس الشاشة","تحسين الإملاء الصوتي للمعادلات","تحديث OTA بمهلة وإلغاء ورسالة أحدث نسخة"],197:["إصلاح تحديث OTA بعد مراجعة جيمي"],196:["إصلاح حلقة شريط التحديث نهائيًا"],195:["إصلاح تكرار شريط التحديث"],194:["تحديث OTA داخل التطبيق دون تثبيت","رقم الإصدار ظاهر في رسالة ما الجديد"],175:["إصلاح عرض المعادلات والكسور في الرياضيات","حفظ إجابتك عند الخروج من النموذج والعودة إليه","أيقونة تحديث أعلى الشاشة مع شريط تنزيل","تحسين صياغة رسائل التحديث"]};
 
 /* ===== تفعيل تحديث 1.0.0.199 بكود خاص (أحمد): من يدخل الكود يعمل عنده التحديث ===== */
 var GATE199_HASH="009a54c7b52cfcb3";
