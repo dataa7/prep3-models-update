@@ -1,1 +1,1 @@
-{"version": 43, "name": "3.13", "ota": "https://dataa7.github.io/prep3-models-update/all-grades/ota-index.html", "notes": ["إصلاح ظهور فيكتور الهيدر وعدم تكرار طلب نفس التحديث وإزالة شريط الخطوات"]}
+{"version": 44, "name": "3.14", "ota": "https://dataa7.github.io/prep3-models-update/all-grades/ota-index.html", "notes": ["تخفيف فيكتور الهيدر أكثر مع بقائه باينًا محفورًا"]}
