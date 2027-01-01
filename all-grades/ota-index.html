@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- OTA_VERSION=63 -->
+<!-- OTA_VERSION=64 -->
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>اختبارات المراحل التعليمية</title>
@@ -235936,7 +235936,7 @@ function openGrade(id){const g=gradeById(id);state.grade=g;state.screen="grade";
  let h=`<div class="crumb"><b>${esc(g.name)}</b> ← ${esc(g.stage)}</div>`;
  if(g.status!=="ready"){h+=`<div class="qcard empty"><div style="font-size:40px">🧭</div><b>${esc(g.name)}</b><br>${esc(g.note||"هذا الصف يأتي في مرحلته التالية من خطة المشروع، بنفس نظام اختبار الدرس والوحدة والدروس المختارة.")}<br><br><span class="pill soon">المواد المخططة: ${g.subjects.map(s=>esc(s.name)).join(" • ")}</span></div>`;
   $("#view").innerHTML=h;nav(`<button class="btn ghost" onclick="home()">رجوع</button>`);return}
- h+=`<section class="hero"><h2>${esc(g.name)}</h2><p>اختر المادة لتبدأ اختبار درس أو وحدة أو مجموعة دروس.</p></section><h3 class="sec">المواد</h3><div class="grid">`;
+ h+=`<h3 class="sec">المواد</h3><div class="grid">`;
  g.subjects.forEach((s,i)=>{const c=subjCounts(s);
   h+=`<button class="card" onclick="openSubject(${i})"><span class="ic">${s.icon}</span><b>${esc(s.name)}</b><span>${c.l} درسًا • ${c.q} سؤالًا</span><span class="pill ready">الفصل الأول والثاني</span></button>`});
  h+="</div>";$("#view").innerHTML=h;
@@ -237660,7 +237660,7 @@ function annotateLessons(scope,term){
    const b=document.createElement("span");
    b.className="weakbadge"+(ratio===undefined?" new":ratio>=0.8?" good":"");
    b.textContent=ratio===undefined?"لم تبدأ":Math.round(ratio*100)+"%";
-   lab.appendChild(b)}
+   const sm=lab.querySelector("small");if(sm)sm.before(b);else lab.appendChild(b)}
   if(!row.querySelector(".favbtn")){
    const f={gradeId:g.id,subjectId:s.id,term,lessonId};
    const star=document.createElement("button");star.className="favbtn";
@@ -239259,7 +239259,7 @@ addGear();applyPrefs();
 home();
 
 /* ===== تحديث OTA داخل التطبيق بلا تثبيت ولا صلاحيات ===== */
-var OTA_VERSION=63;var APP_VERSION="3.33";
+var OTA_VERSION=64;var APP_VERSION="3.34";
 var OTA_MANIFEST="https://dataa7.github.io/prep3-models-update/all-grades/manifest.json";
 var _otaPending=null;
 function otaMsg(t){var e=document.getElementById("otaText");if(e)e.textContent=t;}
@@ -239316,7 +239316,7 @@ function showWhatsNew(){
  var k="allGrades_seen_new_"+OTA_VERSION;
  try{if(localStorage.getItem(k))return;localStorage.setItem(k,"1");}catch(e){return;}
  document.getElementById("otaTitle").textContent="ما الجديد في "+APP_VERSION;
- otaMsg("شاشة المادة أصبحت أخف وبلا ازدحام، وبلا زر رجوع للمواد.");
+ otaMsg("شاشة الصف بلا بطاقة مكررة، وبقيت بطاقة خريطة الصف وحدها، وحالة الدرس في سطره نفسه.");
  document.getElementById("otaGo").disabled=true;
  document.getElementById("otaBar").style.display="block";}
 document.getElementById("verBadge").textContent=APP_VERSION;
