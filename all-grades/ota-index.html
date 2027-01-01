@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- OTA_VERSION=48 -->
+<!-- OTA_VERSION=49 -->
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>اختبارات المراحل التعليمية</title>
@@ -732,6 +732,7 @@ header .gearbtn.v315gear svg{width:20px;height:20px}
 /* v3.18: المراحل في البطاقة البيضاء الجميلة مكان صفي الحالي، بلا أيقونة */
 #view.v315-home .stagecard{position:sticky;top:calc(var(--safe-top) + 66px);z-index:15;background:#fff;border:1px solid #eee0cb;border-inline-start:4px solid #d9a441;border-radius:16px;box-shadow:0 3px 12px rgba(74,8,23,.06);padding:8px;margin:10px 0 2px}
 #view.v315-home .stagecard .stageswitch{position:static;margin:0;box-shadow:none}
+#view.v315-home .recentwrap{margin-top:20px}
 #view.v315-home .card .ic,#view.v315-grade .card .ic{background:#f9e9ec;color:#6e0e25;border-radius:11px;width:34px;height:34px}
 #view.v315-home .card .ic svg,#view.v315-grade .card .ic svg{width:19px;height:19px}
 #view.v315-home .mastery,#view.v315-grade .mastery{border-radius:999px;padding:2px 10px}
@@ -238056,7 +238057,7 @@ function applyStage31(st){
   const on=b.dataset.stage===st;b.classList.toggle("on",on);b.setAttribute("aria-selected",on?"true":"false")});
  v.querySelectorAll("h3.sec").forEach(h=>{
   const grid=h.nextElementSibling;
-  const show=st==="all"||h.textContent.includes(st);
+  const show=st==="all"||!h.textContent.includes("المرحلة")||h.textContent.includes(st);
   h.style.display=show?"":"none";
   if(grid&&grid.classList.contains("grid"))grid.style.display=show?"":"none"});
 }
@@ -238881,7 +238882,7 @@ addGear();applyPrefs();
 home();
 
 /* ===== تحديث OTA داخل التطبيق بلا تثبيت ولا صلاحيات ===== */
-var OTA_VERSION=48;var APP_VERSION="3.18";
+var OTA_VERSION=49;var APP_VERSION="3.19";
 var OTA_MANIFEST="https://dataa7.github.io/prep3-models-update/all-grades/manifest.json";
 var _otaPending=null;
 function otaMsg(t){var e=document.getElementById("otaText");if(e)e.textContent=t;}
@@ -238938,7 +238939,7 @@ function showWhatsNew(){
  var k="allGrades_seen_new_"+OTA_VERSION;
  try{if(localStorage.getItem(k))return;localStorage.setItem(k,"1");}catch(e){return;}
  document.getElementById("otaTitle").textContent="ما الجديد في "+APP_VERSION;
- otaMsg("اتشالت بطاقة صفي الحالي والكومبوكس ودخول، وبقت المراحل كلها في البطاقة العلوية الجميلة تختار منها على طول.");
+ otaMsg("اتشالت بطاقة صفي الحالي والكومبوكس ودخول، وبقت المراحل في البطاقة العلوية، وآخر بطاقات بالعرض اتفصلت عن اللي فوقها.");
  document.getElementById("otaGo").disabled=true;
  document.getElementById("otaBar").style.display="block";}
 document.getElementById("verBadge").textContent=APP_VERSION;
