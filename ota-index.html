@@ -1822,6 +1822,9 @@ body,.q-text,textarea,.feedback{-webkit-user-select:text;user-select:text;-webki
 .math .rad,.math-line .rad{border-top:1.8px solid currentColor;padding:0 3px}
 .math-preview{margin-top:8px;padding:8px 12px;border:1px dashed var(--line,#e5ddcb);border-radius:12px;background:var(--card,#fff);font-size:1.05em;line-height:1.7;white-space:pre-wrap;overflow-x:auto}
 .math-preview .mp-label{display:block;font-size:.78em;font-weight:800;opacity:.65;margin-bottom:2px}
+.ans-mode{display:flex;gap:6px;margin:8px 0}
+.ans-mode button{flex:1;height:30px;min-height:30px;margin:0;padding:0 10px;border-radius:999px;white-space:nowrap;font-size:13px;font-weight:700;background:var(--card,#fff);color:inherit;border:1px solid var(--line,#e5ddcb);box-shadow:none}
+.ans-mode button.on{background:#6E0E25;color:#fff;border-color:#6E0E25}
 
 </style>
 </head>
@@ -2105,15 +2108,125 @@ function assignMathImages(id,models){if(id!=="math"||!Array.isArray(models))retu
   for(var j=0;j<qs.length;j++){var key=(models[i].num||(i+1))+"-"+(j+1);
    if(MATH_IMG_KEYS[key]&&!qs[j].img)qs[j].img="img/math-m"+String(models[i].num||(i+1)).padStart(2,"0")+"-q"+String(j+1).padStart(2,"0")+".jpg";}}
  return models;}
+/* أحمد: الإجابات تبقى اختياري بدل كتابة المعادلات بالصوت وتطلع غلط.
+   أسئلة الرياضيات المقالية ومسائل العلوم تتحول لاختيار من متعدد: الاختيار الصحيح هو
+   النتيجة النهائية من الإجابة النموذجية نفسها، والبدائل تغييرات عددية/رمزية واضحة الخطأ،
+   والحل النموذجي الكامل يظهر شرحًا بعد الإجابة. الحل المكتوب يبقى متاحًا بزر تبديل. */
+function _finalAnswer(model){
+  var s=String(model||"").replace(/\[(?:ملحوظة|جدول|رسم)[^\]]*\]/g,"").replace(/‏/g,"").trim();
+  s=s.replace(/^الحل\s*[:：]\s*/,"");
+  if(s.indexOf("∴")>-1)s=s.split("∴").pop().trim();
+  else if(s.indexOf("←")>-1)s=s.split("←").pop().trim();
+  if(s.length>140){
+    var parts=s.split(/(?<=[.؛])\s+/).filter(function(p){return p.trim();});
+    if(parts.length)s=parts[parts.length-1].trim();
+  }
+  if(s.length>100&&s.indexOf("؛")>-1){
+    var seg2=s.split("؛").filter(function(p){return p.trim();});
+    if(seg2.length)s=seg2[seg2.length-1].trim();
+  }
+  if(s.length>140&&s.indexOf(" - ")>-1){
+    var seg=s.split(" - ").filter(function(p){return p.trim();});
+    if(seg.length)s=seg[seg.length-1].trim();
+  }
+  s=s.replace(/^(?:إذن|وبالتالي|ومنه|أي أن|أي|فإن)\s+/,"").replace(/[\s.؛]+$/,"").trim();
+  /* سلسلة مساواة طويلة: نختصرها لأول طرف وآخر نتيجة (σ = … = 2√2 ← σ = 2√2) */
+  var eq=s.split("=");
+  if(eq.length>=3&&eq[0].trim().length<=14&&eq[eq.length-1].trim().length<=40)
+    s=eq[0].trim()+" = "+eq[eq.length-1].trim();
+  return s;
+}
+function _optVariants(ans){
+  var out=[];
+  function add(v){
+    v=String(v||"").replace(/\s+/g," ").replace(/[\s.؛]+$/,"").trim();
+    if(!v||v===ans||out.indexOf(v)>-1)return;
+    var set=v.match(/\{([^}]*)\}/);
+    if(set){var el=set[1].split(",").map(function(x){return x.trim();});
+      if(el.length!==el.filter(function(x,i){return el.indexOf(x)===i;}).length)return;}
+    out.push(v);
+  }
+  var nums=[],m,re=/−?\d+(?:\.\d+)?/g;
+  while((m=re.exec(ans))!==null)nums.push(m);
+  for(var i=nums.length-1;i>=0&&out.length<6;i--){
+    var tok=nums[i][0],val=parseFloat(tok.replace("−","-")),before=ans.slice(0,nums[i].index),after=ans.slice(nums[i].index+tok.length);
+    var cands=[];
+    if(val!==0&&before.slice(-1)!=="√"&&after.charAt(0)!=="%")cands.push(-val);
+    cands.push(val+1,val-1,val+2,val!==0?val*2:2);
+    for(var j=0;j<cands.length;j++){
+      var c=cands[j];if(c===val||!isFinite(c))continue;
+      var txt=(c<0?"−":"")+String(Math.round(Math.abs(c)*1000)/1000);
+      if(tok.indexOf(".")>-1&&txt.indexOf(".")===-1)txt+=".0";
+      var pre=before,suf=after;
+      if(c<0&&/\+\s*$/.test(pre)){pre=pre.replace(/\+\s*$/,"− ");txt=txt.slice(1);}
+      else if(c<0&&/−\s*$/.test(pre)&&tok.charAt(0)!=="−"){pre=pre.replace(/−\s*$/,"+ ");txt=txt.slice(1);}
+      add(pre+txt+suf);
+    }
+  }
+  var fr=ans.match(/(\d+)\s*\/\s*(\d+)/);
+  if(fr&&fr[1]!==fr[2])add(ans.replace(fr[0],fr[2]+"/"+fr[1]));
+  [["~","≅"],["≅","~"],["//","⊥"],["⊥","//"],["∈","∉"],["∉","∈"],["≤","≥"],["≥","≤"],
+   ["يزداد","يقل"],["يقل","يزداد"],["أكبر","أصغر"],["أصغر","أكبر"],["متشابهان","متطابقان"],
+   ["بنية","زرقاء"],["زرقاء","بنية"],["طويل","قصير"],["قصير","طويل"],["أرجواني","أبيض"],["أبيض","أرجواني"],["جانبية","طرفية"],["هجين","نقي"],["نقي","هجين"],["سائد","متنحي"]
+  ].forEach(function(p){if(ans.indexOf(p[0])>-1)add(ans.replace(p[0],p[1]));});
+  if(/[fg](?:\(x\))?\s*=\s*[fg]/.test(ans)){add(ans.replace("=","≠"));add("المجالان مختلفان فلا تتساوى الدالتان");add("قاعدتا الاقتران مختلفتان");}
+  if(ans.indexOf("∅")>-1){add(ans.replace("∅","{0}"));add(ans.replace("∅","{1}"));add(ans.replace("∅","R"));}
+  if(ans.indexOf("~")>-1){add("المثلثان متطابقان");add("المثلثان غير متشابهين");}
+  if(ans.indexOf("متعامدان")>-1){add("المستقيمان متوازيان");add("المستقيمان منطبقان");add("المستقيمان لا يتقاطعان");}
+  if(/BB/.test(ans)&&/bb/.test(ans))add(ans.replace(/BB/g,"@@").replace(/bb/g,"BB").replace(/@@/g,"bb"));
+  return out;
+}
+function makeOptionalAnswers(id,models){
+  if(!Array.isArray(models))return models;
+  /* أحمد: في جميع النماذج. كل المواد، عدا ما طبيعته إنتاج/حفظ لا يصح اختياريًا:
+     رسم التربية الفنية، حفظ النصوص، البراجراف والمحادثة. */
+  var pool=[];
+  for(var pi=0;pi<models.length;pi++){var pqs=models[pi].questions||[];
+    for(var pj=0;pj<pqs.length;pj++){var pq=pqs[pj];
+      if(pq.opts&&pq.opts.length)continue;
+      var pf=_finalAnswer(pq.model);
+      if(pf&&pf.length>=3&&pf.length<=240)pool.push({t:String(pq.type||""),v:pf});}}
+  for(var i=0;i<models.length;i++){
+    var qs=models[i].questions||[];
+    for(var j=0;j<qs.length;j++){
+      var q=qs[j];
+      if(q.opts&&q.opts.length)continue;
+      if(/^(رسم|حفظ|براجراف|محادثة|Paragraph|Dialogue)/.test(String(q.type||"")))continue;
+      var correct=_finalAnswer(q.model),vars=_optVariants(correct);
+      if(!correct||correct.length>240)continue;
+      if(vars.length<3){
+        var seed0=0,str0=id+"-"+(models[i].num||i+1)+"-"+(j+1)+correct;
+        for(var k0=0;k0<str0.length;k0++)seed0=(seed0*31+str0.charCodeAt(k0))>>>0;
+        var words=(correct+" "+(q.q||"")).split(/[^\u0600-\u06FFa-zA-Z0-9]+/).filter(function(w){return w.length>3;});
+        function score(x){var ov=0;for(var wi=0;wi<words.length;wi++)if(x.v.indexOf(words[wi])>-1)ov++;
+          return (x.t===String(q.type||"")?0:1000)-ov*60+Math.abs(x.v.length-correct.length);}
+        var cand=pool.filter(function(x){return x.v!==correct&&correct.indexOf(x.v)===-1&&x.v.indexOf(correct)===-1;})
+          .sort(function(a,b){return score(a)-score(b);});
+        for(var ci=0;ci<cand.length&&vars.length<3;ci++){
+          var pick=cand[(seed0+ci*7)%Math.min(cand.length,40)];
+          if(vars.indexOf(pick.v)===-1)vars.push(pick.v);
+        }
+      }
+      if(vars.length<3)continue;
+      var opts=[correct,vars[0],vars[1],vars[2]];
+      var seed=0,str=(models[i].num||i+1)+"-"+(j+1)+correct;
+      for(var k=0;k<str.length;k++)seed=(seed*31+str.charCodeAt(k))>>>0;
+      for(var a=opts.length-1;a>0;a--){seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;seed>>>=0;var b=(seed>>>8)%(a+1),tmp=opts[a];opts[a]=opts[b];opts[b]=tmp;}
+      q.opts=opts;q.ans=opts.indexOf(correct);q._optGen=1;
+      if(!q.why)q.why=q.model;
+    }
+  }
+  return models;
+}
 function ensureSubject(id,cb){
   if(MODELS[id]){cb&&cb();return;}
   if(window.AndroidBridge&&AndroidBridge.loadData){
-    try{var raw=AndroidBridge.loadData(id);if(raw){MODELS[id]=assignMathImages(id,mergeOverlayModels(id,stripExpression(JSON.parse(raw))));cb&&cb();return;}}catch(e){}
+    try{var raw=AndroidBridge.loadData(id);if(raw){MODELS[id]=makeOptionalAnswers(id,assignMathImages(id,mergeOverlayModels(id,stripExpression(JSON.parse(raw)))));cb&&cb();return;}}catch(e){}
   }
   if(_loading[id]){_loading[id].push(cb);return;}
   _loading[id]=[cb];
   fetch('data/'+id+'.json').then(function(r){return r.json();}).then(function(d){
-    MODELS[id]=assignMathImages(id,mergeOverlayModels(id,stripExpression(d)));var cbs=_loading[id];delete _loading[id];
+    MODELS[id]=makeOptionalAnswers(id,assignMathImages(id,mergeOverlayModels(id,stripExpression(d))));var cbs=_loading[id];delete _loading[id];
     for(var i=0;i<cbs.length;i++)cbs[i]&&cbs[i]();
   }).catch(function(){_loadFailed[id]=1;var cbs=_loading[id];delete _loading[id];for(var i=0;i<cbs.length;i++)cbs[i]&&cbs[i]();});
 }
@@ -2154,7 +2267,7 @@ var PREF_KEY="prep3_pref_v2";
 var state={
   screen:"home",subject:null,filter:"all",reviewFilter:"all",
   mode:"train",modelNum:1,qIndices:[],idx:0,answers:{},essay:"",essayChecked:false,
-  timer:null,left:0,generated:false,genQuestions:null,genEssay:null,speaking:false,speechRate:1.0,showExitConfirm:false,selfMarks:{},revealed:{},freeText:{},locked:{},drawings:{}
+  timer:null,left:0,generated:false,genQuestions:null,genEssay:null,speaking:false,speechRate:1.0,showExitConfirm:false,selfMarks:{},revealed:{},freeText:{},locked:{},drawings:{},answerMode:{}
 };
 
 var ICO={
@@ -2215,11 +2328,22 @@ function _fmtMathInner(expr){
 }
 function mathFmt(s){
   var t=esc(s);
-  /* التقاط كل تعبير أو معادلة رياضية متصلة (بما فيها الأقواس والكسور والأسس وعلامة =) كوحدة LTR واحدة */
-  var mathRe=/(?:[A-Za-z]\([^)]*\)\s*=\s*[^،؟\n\u0600-\u06FF]+|[\[\(√0-9A-Za-z\u0391-\u03C9][0-9A-Za-z\u0391-\u03C9⁰¹²³⁴⁵⁶⁷⁸⁹²³ˣʸⁿ⁻₁₂½θσΔΣ∠∴∵⇒←∈∉∩∥∅′·ℓ±̄√+\-−×÷*/=<>≤≥≠≈^(),.:\[\]{}°%| ]*[0-9A-Za-z\u0391-\u03C9⁰¹²³⁴⁵⁶⁷⁸⁹²³ˣʸⁿ⁻₁₂½θσΔΣ∠∴∵⇒←∈∉∩∥∅′·ℓ±̄°\)\]])/g;
-  return t.replace(mathRe,function(m){
-    var lead=m.match(/^\s*/)[0],trail=m.match(/\s*$/)[0],core=m.trim();
+  /* التقاط كل تعبير أو معادلة رياضية متصلة (بما فيها الأقواس والكسور والأسس وعلامة =) كوحدة LTR واحدة.
+     السالب في أول التعبير (اختيار −2 أو كسر −1/2 أو بعد = أو داخل مجموعة {−2, 0}) لازم يدخل
+     داخل العزل نفسه، وإلا وقع في النص العربي وانعكس فظهر يمين الرقم. */
+  var _body="[0-9A-Za-z\\u0391-\\u03C9⁰¹²³⁴⁵⁶⁷⁸⁹²³ˣʸⁿ⁻₁₂½θσΔΣ∠∴∵⇒←∈∉∩∥∅′·ℓ±̄√+\\-−×÷*/=<>≤≥≠≈^(),.:\\[\\]{}°%| ]";
+  var _end="[0-9A-Za-z\\u0391-\\u03C9⁰¹²³⁴⁵⁶⁷⁸⁹²³ˣʸⁿ⁻₁₂½θσΔΣ∠∴∵⇒←∈∉∩∥∅′·ℓ±̄°\\)\\]}]";
+  var mathRe=new RegExp("(?:[A-Za-z]\\([^)]*\\)\\s*=\\s*[^،؟\\n\\u0600-\\u06FF]+)"
+    +"|(^|[\\u0600-\\u06FF]+\\s+|[:،←]\\s*|[\\s({\\[=])((?:=\\s*)?[-−]\\s*[\\[\\(√0-9A-Za-z\\u0391-\\u03C9](?:"+_body+"*"+_end+")?)"
+    +"|([\\[\\({√0-9A-Za-z\\u0391-\\u03C9]"+_body+"*"+_end+")","g");
+  return t.replace(mathRe,function(m,prefix,negCore,plainCore){
+    var pre="",raw=m;
+    if(negCore!==undefined&&negCore!==null){pre=prefix||"";raw=negCore;if(/^[({\[]$/.test(pre)){raw=pre+raw;pre="";}}
+    else if(plainCore!==undefined&&plainCore!==null){raw=plainCore;}
+    var lead=raw.match(/^\s*/)[0],trail=raw.match(/\s*$/)[0],core=raw.trim();
     if(!core)return m;
+    /* «الكربون − 14» اسم نظير لا عدد سالب: الشرطة بين الاسم والرقم تبقى كما هي */
+    if(/^[-−]\s+\d+$/.test(core)&&/(كربون|بولونيوم|يورانيوم|راديوم)/.test(pre))return m;
     /* تجنب تنسيق الكلمات الإنجليزية العادية أو الأرقام المنفردة بلا رموز رياضية */
     if(!/[=^<>≤≥≠≈+\-−×÷*/√²³⁰¹⁴⁵⁶⁷⁸⁹()]/.test(core))return m;
     if(/^[A-Za-z\s.,:;!?-]+$/.test(core))return m;
@@ -2227,12 +2351,12 @@ function mathFmt(s){
     if(/^\d{4}\/\d{4}$/.test(core))return m;
     var inner=_fmtMathInner(core);
     var isDisplay=(core.length>=34&&/=/.test(core));
-    return lead+(isDisplay?"<span class='math-line'>"+inner+"</span>":"<bdi dir='ltr' class='math'>"+inner+"</bdi>")+trail;
+    return pre+lead+(isDisplay?"<span class='math-line'>"+inner+"</span>":"<bdi dir='ltr' class='math'>"+inner+"</bdi>")+trail;
   });
 }
 function mathPreviewHtml(txt){
   var t=String(txt||"");
-  if(!/[\^/÷√²³]/.test(t))return "";
+  if(!/[\^/÷√²³]|[-−]\s*[\dA-Za-z√(]/.test(t))return "";
   return "<span class='mp-label'>معاينة المعادلة</span>"+mathFmt(t.replace(/÷/g,"/"));
 }
 function updateMathPreview(){
@@ -2339,7 +2463,7 @@ function recordAttempt(subjectId,pct,correct,total,wrongIndices){
 function getDraft(){try{var raw=localStorage.getItem(DRAFT_KEY);if(raw)return JSON.parse(raw);}catch(e){}return null;}
 function saveDraft(){
   if(!state.subject)return;
-  try{localStorage.setItem(DRAFT_KEY,JSON.stringify({subjectId:state.subject.id,mode:state.mode,modelNum:state.modelNum,qIndices:state.qIndices,idx:state.idx,answers:state.answers,essay:state.essay,left:state.left,screen:state.screen,selfMarks:state.selfMarks,revealed:state.revealed,freeText:state.freeText,locked:state.locked,drawings:state.drawings,generated:state.generated,genQuestions:state.generated?state.genQuestions:null}));}catch(e){try{localStorage.setItem(DRAFT_KEY,JSON.stringify({subjectId:state.subject.id,mode:state.mode,modelNum:state.modelNum,qIndices:state.qIndices,idx:state.idx,answers:state.answers,essay:state.essay,left:state.left,screen:state.screen,selfMarks:state.selfMarks,revealed:state.revealed,freeText:state.freeText,locked:state.locked,drawings:{},generated:state.generated,genQuestions:state.generated?state.genQuestions:null}));}catch(e2){}}
+  try{localStorage.setItem(DRAFT_KEY,JSON.stringify({subjectId:state.subject.id,mode:state.mode,modelNum:state.modelNum,qIndices:state.qIndices,idx:state.idx,answers:state.answers,essay:state.essay,left:state.left,screen:state.screen,selfMarks:state.selfMarks,revealed:state.revealed,freeText:state.freeText,locked:state.locked,drawings:state.drawings,answerMode:state.answerMode,generated:state.generated,genQuestions:state.generated?state.genQuestions:null}));}catch(e){try{localStorage.setItem(DRAFT_KEY,JSON.stringify({subjectId:state.subject.id,mode:state.mode,modelNum:state.modelNum,qIndices:state.qIndices,idx:state.idx,answers:state.answers,essay:state.essay,left:state.left,screen:state.screen,selfMarks:state.selfMarks,revealed:state.revealed,freeText:state.freeText,locked:state.locked,drawings:{},answerMode:state.answerMode,generated:state.generated,genQuestions:state.generated?state.genQuestions:null}));}catch(e2){}}
 }
 function clearDraft(){try{localStorage.removeItem(DRAFT_KEY);}catch(e){}}
 function findSubject(id){for(var i=0;i<SUBJECTS.length;i++){if(SUBJECTS[i].id===id)return SUBJECTS[i];}return null;}
@@ -2621,7 +2745,7 @@ function home(){
   app.innerHTML=h;if(!state._keepScroll)window.scrollTo(0,0);updateVoiceInfo();
 }
 
-var APP_VERSION="1.0.0.202";
+var APP_VERSION="1.0.0.205";
 function showAbout(){
   stopTimer();stopAudio();
   state.screen="about";state.subject=null;state.showExitConfirm=false;
@@ -2671,7 +2795,7 @@ function resumeDraftLoaded(draft){
   if((draft.idx||0)>=state.qIndices.length)draft.idx=0;
   state.idx=draft.idx||0;state.answers=draft.answers||{};state.essay=draft.essay||"";
   if(state.mode==="exam"&&qAnswered(state.idx))state.locked[state.idx]=true;
-  state.essayChecked=false;state.left=draft.left||15*60;state.showExitConfirm=false;state.selfMarks=draft.selfMarks||{};state.revealed=draft.revealed||{};state.freeText=draft.freeText||{};state.locked=draft.locked||{};state.drawings=draft.drawings||{};state.generated=!!draft.generated;state.genQuestions=draft.genQuestions||null;
+  state.essayChecked=false;state.left=draft.left||15*60;state.showExitConfirm=false;state.selfMarks=draft.selfMarks||{};state.revealed=draft.revealed||{};state.freeText=draft.freeText||{};state.locked=draft.locked||{};state.drawings=draft.drawings||{};state.answerMode=draft.answerMode||{};state.generated=!!draft.generated;state.genQuestions=draft.genQuestions||null;
   if(state.mode==="exam"&&state.left>0&&draft.screen!=="essay")startExamTimer();
   if(draft.screen==="essay"&&typeof showEssay==="function")showEssay();else showQ();
 }
@@ -2788,7 +2912,7 @@ function questionBank(subjectId){
   var bank=[],models=completeModels(subjectId);
   for(var i=0;i<models.length;i++)for(var j=0;j<models[i].questions.length;j++){
     var q=models[i].questions[j];
-    bank.push({id:subjectId+"-m"+models[i].num+"-q"+j,lesson:q.lesson,section:q.section,type:q.type,q:q.q,opts:q.opts,ans:q.ans,why:q.why,model:q.model});
+    bank.push({id:subjectId+"-m"+models[i].num+"-q"+j,lesson:q.lesson,section:q.section,type:q.type,q:q.q,opts:q.opts,ans:q.ans,why:q.why,model:q.model,alt:q.alt,img:q.img,_optGen:q._optGen});
   }
   return bank;
 }
@@ -2855,7 +2979,7 @@ function generateExam(subjectId){
   var out=[];
   for(var n=0;n<picked.length;n++){
     seen[picked[n].id]=(seen[picked[n].id]||0)+1;
-    var q=picked[n],copy={id:q.id,lesson:q.lesson,section:q.section,type:q.type,q:q.q,opts:null,ans:-1,why:q.why,model:q.model};
+    var q=picked[n],copy={id:q.id,lesson:q.lesson,section:q.section,type:q.type,q:q.q,opts:null,ans:-1,why:q.why,model:q.model,alt:q.alt,img:q.img,_optGen:q._optGen};
     if(q.opts){
       var ord=shuffle(q.opts.map(function(_,i){return i;}));
       copy.opts=ord.map(function(i){return q.opts[i];});
@@ -2877,7 +3001,7 @@ function startGeneratedExam(){
   var ex=generateExam(state.subject.id);
   state.generated=true;state.genQuestions=ex.questions;state.genEssay=ex.essay;
   stopTimer();stopAudio();
-  state.mode="exam";state.qIndices=allIndices();state.idx=0;state.answers={};state.selfMarks={};state.revealed={};state.freeText={};state.locked={};
+  state.mode="exam";state.qIndices=allIndices();state.idx=0;state.answers={};state.selfMarks={};state.revealed={};state.freeText={};state.locked={};state.answerMode={};
   state.essay="";state.essayChecked=false;state.showExitConfirm=false;
   state.left=((EXAM_SPEC[state.subject.id]||{}).minutes||60)*60;
   startExamTimer();saveDraft();showQ();
@@ -2987,7 +3111,7 @@ function startQuiz(mode,customIndices,modelNum){if(modelNum)state.modelNum=model
   state.generated=false;state.genQuestions=null;state.genEssay=null;
   stopTimer();stopAudio();
   state.mode=mode;state.qIndices=(customIndices&&customIndices.length>0)?customIndices.slice():allIndices();
-  state.idx=0;state.answers={};state.selfMarks={};state.revealed={};state.freeText={};state.locked={};state.essay="";state.essayChecked=false;state.showExitConfirm=false;state.left=(mode==="exam"?((EXAM_SPEC[state.subject.id]||{}).minutes||60)*60:15*60);
+  state.idx=0;state.answers={};state.selfMarks={};state.revealed={};state.freeText={};state.locked={};state.answerMode={};state.essay="";state.essayChecked=false;state.showExitConfirm=false;state.left=(mode==="exam"?((EXAM_SPEC[state.subject.id]||{}).minutes||60)*60:15*60);
   if(mode==="exam")startExamTimer();
   saveDraft();showQ();
 }
@@ -3016,22 +3140,23 @@ function fmt(s){if(s<0)s=0;var m=Math.floor(s/60),x=s%60;return EN()?(m+":"+(x<1
 function modeLabel(m){return EN()?(m==="exam"?"Exam":(m==="drill"?"Review mistakes":"Practice")):(m==="exam"?"امتحان":(m==="drill"?"مراجعة الأخطاء":"تدريب"));}
 
 function isFree(q){return !q.opts;}
+function isWriteMode(pos){var q=curQuestions()[state.qIndices[pos]];return !!(q&&q._optGen&&state.answerMode&&state.answerMode[pos]==="write");}
 function qAnswered(pos){
   var q=curQuestions()[state.qIndices[pos]];
   if(!q)return false;
-  if(q.opts)return state.answers[pos]!==undefined;
+  if(q.opts&&!isWriteMode(pos))return state.answers[pos]!==undefined;
   return !!(state.freeText[pos]&&state.freeText[pos].trim());
 }
 function qCorrect(pos){
   var q=curQuestions()[state.qIndices[pos]];
   if(!q)return false;
-  if(q.opts)return state.answers[pos]===q.ans;
+  if(q.opts&&!isWriteMode(pos))return state.answers[pos]===q.ans;
   return gradeFree(state.freeText[pos]||"",q.model,q.alt).pct>=70;
 }
 function qEarned(pos){
   var q=curQuestions()[state.qIndices[pos]];
   if(!q)return 0;
-  if(q.opts)return state.answers[pos]===q.ans?1:0;
+  if(q.opts&&!isWriteMode(pos))return state.answers[pos]===q.ans?1:0;
   return gradeFree(state.freeText[pos]||"",q.model,q.alt).pct/100;
 }
 /* ===== تصحيح المقالي: مقارنة بالإجابة النموذجية ونسبة تطابق ===== */
@@ -3316,7 +3441,8 @@ function showQ(keepScroll){
   }
   h+="<div class='card q-card'><div class='q-head'><span class='section-pill'>"+esc(q.section||q.lesson)+"</span><button id='btnSpeakQ' class='listen-box' onclick='toggleSpeakQuestion()' aria-label='"+T("استمع للسؤال","Listen to the question")+"'><span class='listen-top'>"+ICO.play+"<span>"+T("استمع للسؤال","Listen")+"</span></span>"+ICO.wave+"</button></div><div class='q-sub'>"+esc(q.lesson||"")+(q.type?" • "+esc(q.type):"")+"</div>";
   h+="<div class='q-text"+(ltr?" ltr":"")+"' style='white-space:pre-wrap'>"+mathFmt(cleanQuestionText(q))+"</div>"+(ltr?"":"<div><span class='req-note'>"+reqNote(q)+"</span></div>")+visualHtml(q);
-  if(q.opts){
+  h+=ansModeHtml(q);
+  if(q.opts&&!isWriteMode(state.idx)){
     for(var i=0;i<q.opts.length;i++){
       var ocls="opt"+(ltr?" ltr":""),mark="";
       if(state.mode==="exam"){if(chosen===i){ocls+=" sel";mark=ICO.check;}}
@@ -4817,6 +4943,12 @@ function listenFree(){if(isLocked())return;listen();}
 function isExam(){return state.mode==="exam";}
 function isLocked(pos){return false;} /* Ahmed 2026-12-29: editing an answer is allowed until finishing */
 function lockCurrent(){ /* answers stay editable; Ahmed's explicit decision */ }
+function ansModeHtml(q){
+  if(!q._optGen)return "";
+  var w=isWriteMode(state.idx);
+  return "<div class='ans-mode' role='group' aria-label='طريقة الإجابة'><button type='button' class='"+(w?"":"on")+"' aria-pressed='"+(!w)+"' onclick=\"setAnswerMode('mcq')\">اختياري</button><button type='button' class='"+(w?"on":"")+"' aria-pressed='"+w+"' onclick=\"setAnswerMode('write')\">حل مكتوب</button></div>";
+}
+function setAnswerMode(m){if(!state.answerMode)state.answerMode={};state.answerMode[state.idx]=m;saveDraft();showQ(true);}
 function choose(i){state.answers[state.idx]=i;saveDraft();showQ(true);}
 function jumpQ(n){if(n<0||n>=state.qIndices.length||n===state.idx)return;lockCurrent();state.idx=n;saveDraft();showQ();}
 function prevQ(){if(state.idx>0){lockCurrent();state.idx--;saveDraft();showQ();}}
@@ -5048,10 +5180,10 @@ function renderResult(pct,correct,total,weak,wrongRealIndices){
     shownRev++;
     h+="<div class='rev-item'><div class='q-toolbar'><span class='pill "+(isOk?"green":"red")+"'>"+(isOk?T("صحيحة","Correct"):T("غير صحيحة","Wrong"))+"</span><span class='pill gray'>"+esc(rq.section||rq.lesson)+"</span></div>";
     h+="<div class='"+(ltr?"ltr ":"")+"mb-8' style='white-space:pre-wrap'><b>"+mathFmt(cleanQuestionText(rq))+"</b></div>"+visualHtml(rq);
-    if(rq.opts){
-      h+="<div class='meta"+(ltr?" ltr":"")+"'>"+T("إجابتك:","Your answer:")+" <b>"+(ans!==undefined?esc(rq.opts[ans]):T("بدون إجابة","No answer"))+"</b></div>";
-      if(!isOk)h+="<div class='meta"+(ltr?" ltr":"")+"'>"+T("الإجابة الصحيحة:","The correct answer:")+" <b>"+esc(rq.opts[rq.ans])+"</b></div>";
-      h+="<div class='meta"+(ltr?" ltr":"")+"'>"+T("الشرح:","Explanation:")+" "+esc(rq.why)+"</div>";
+    if(rq.opts&&!isWriteMode(j)){
+      h+="<div class='meta"+(ltr?" ltr":"")+"'>"+T("إجابتك:","Your answer:")+" <b>"+(ans!==undefined?mathFmt(rq.opts[ans]):T("بدون إجابة","No answer"))+"</b></div>";
+      if(!isOk)h+="<div class='meta"+(ltr?" ltr":"")+"'>"+T("الإجابة الصحيحة:","The correct answer:")+" <b>"+mathFmt(rq.opts[rq.ans])+"</b></div>";
+      h+="<div class='meta"+(ltr?" ltr":"")+"'>"+T("الشرح:","Explanation:")+" "+mathFmt(rq.why)+"</div>";
     }else{
       var ftxt=state.freeText[j]||"";
       h+="<div class='meta"+(ltr?" ltr":"")+"' style='white-space:pre-wrap'>"+T("إجابتك:","Your answer:")+" <b>"+(ftxt?mathFmt(ftxt.replace(/÷/g,"/")):T("بدون إجابة","No answer"))+"</b></div>";
@@ -5168,8 +5300,8 @@ r.onresult=function(e){var t=e.results[0][0].transcript;if(math)t=mathFromSpeech
 var el=document.querySelector('textarea');if(el){el.value=(el.value?el.value+' ':'')+t;el.dispatchEvent(new Event('input',{bubbles:true}))}};
 r.onerror=function(){toast('معرفتش أسمع، جرب تاني')};r.start();toast(math?'قول المعادلة':'اتكلم دلوقتي')}
 
-var OTA_VERSION=204;
-var WHATS_NEW={204:["خط القاهرة في التطبيق كله فعليًا","ضبط العرض على مقاس الهاتف"],203:["الأس المملا صوتيًا يظهر فوق مثل الأسئلة، و«على» تظهر بسطًا ومقامًا في معاينة حية تحت الإجابة"],202:["خط القاهرة في التطبيق كله","إصلاح نطق «أس» في الإملاء الصوتي للمعادلات بكل صوره"],201:["تحسينات عامة على الأداء والاستقرار"],200:["إصلاح نطق «أس» في الإملاء الصوتي للمعادلات بكل صوره"],199:["تحسينات عامة على الأداء والاستقرار"],198:["أشكال هندسية جديدة في الرسم: متوازي أضلاع وشبه منحرف ومعين وخماسي وسداسي بالحروف والزوايا وأطوال الأضلاع","تحسين عرض الكسور في المعادلات","استكمال الإجابة من نفس الشاشة","تحسين الإملاء الصوتي للمعادلات","تحديث OTA بمهلة وإلغاء ورسالة أحدث نسخة"],197:["إصلاح تحديث OTA بعد مراجعة جيمي"],196:["إصلاح حلقة شريط التحديث نهائيًا"],195:["إصلاح تكرار شريط التحديث"],194:["تحديث OTA داخل التطبيق دون تثبيت","رقم الإصدار ظاهر في رسالة ما الجديد"],175:["إصلاح عرض المعادلات والكسور في الرياضيات","حفظ إجابتك عند الخروج من النموذج والعودة إليه","أيقونة تحديث أعلى الشاشة مع شريط تنزيل","تحسين صياغة رسائل التحديث"]};
+var OTA_VERSION=205;
+var WHATS_NEW={205:["إصلاح اتجاه علامة السالب في الرياضيات: تظهر يسار الرقم في الاختيارات والكسور والمجموعات والمعادلات","الإجابات أصبحت اختياريًا في جميع النماذج والمواد، بما فيها أسئلة الرسم والتمثيل البياني، والحل المكتوب والرسم متاحان بزر تبديل"],204:["خط القاهرة في التطبيق كله فعليًا","ضبط العرض على مقاس الهاتف"],203:["الأس المملا صوتيًا يظهر فوق مثل الأسئلة، و«على» تظهر بسطًا ومقامًا في معاينة حية تحت الإجابة"],202:["خط القاهرة في التطبيق كله","إصلاح نطق «أس» في الإملاء الصوتي للمعادلات بكل صوره"],201:["تحسينات عامة على الأداء والاستقرار"],200:["إصلاح نطق «أس» في الإملاء الصوتي للمعادلات بكل صوره"],199:["تحسينات عامة على الأداء والاستقرار"],198:["أشكال هندسية جديدة في الرسم: متوازي أضلاع وشبه منحرف ومعين وخماسي وسداسي بالحروف والزوايا وأطوال الأضلاع","تحسين عرض الكسور في المعادلات","استكمال الإجابة من نفس الشاشة","تحسين الإملاء الصوتي للمعادلات","تحديث OTA بمهلة وإلغاء ورسالة أحدث نسخة"],197:["إصلاح تحديث OTA بعد مراجعة جيمي"],196:["إصلاح حلقة شريط التحديث نهائيًا"],195:["إصلاح تكرار شريط التحديث"],194:["تحديث OTA داخل التطبيق دون تثبيت","رقم الإصدار ظاهر في رسالة ما الجديد"],175:["إصلاح عرض المعادلات والكسور في الرياضيات","حفظ إجابتك عند الخروج من النموذج والعودة إليه","أيقونة تحديث أعلى الشاشة مع شريط تنزيل","تحسين صياغة رسائل التحديث"]};
 
 /* ===== تفعيل تحديث 1.0.0.199 بكود خاص (أحمد): من يدخل الكود يعمل عنده التحديث ===== */
 var GATE199_HASH="009a54c7b52cfcb3";
