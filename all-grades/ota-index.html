@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- OTA_VERSION=54 -->
+<!-- OTA_VERSION=55 -->
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>اختبارات المراحل التعليمية</title>
@@ -742,6 +742,15 @@ header .gearbtn.v315gear svg{width:20px;height:20px}
 #view.v315-home .orgmetric{display:flex;align-items:baseline;gap:4px;background:none;border:0;border-radius:0;padding:0}
 #view.v315-home .orgmetric b{display:inline;font-size:12.5px;line-height:1.4}
 #view.v315-home .orgmetric span{display:inline;font-size:10px;line-height:1.4;overflow:visible}
+/* هندلة بطاقة «أكمل من حيث وقفت»: تقدم واضح وروقان، والتفاعل كما هو */
+#view.v315-home .orgdash.resume .orgtop p{white-space:normal}
+#view.v315-home .orgresume{display:flex;align-items:center;gap:8px;padding:8px 12px 0;font-size:11px;color:#7d6d60}
+#view.v315-home .orgresume b{color:#6e0e25;font-size:11.5px;white-space:nowrap}
+#view.v315-home .orgresume .track{flex:1;height:6px;border-radius:99px;background:#f1e7d8;position:relative;overflow:hidden;min-width:40px}
+#view.v315-home .orgresume .track i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:99px;background:linear-gradient(90deg,#b07d2b,#d9a441);transition:width .5s ease}
+#view.v315-home .orgresume .pct{flex:none;background:#f7ecd2;color:#9a6a14;border-radius:999px;padding:1px 8px;font-weight:800;font-size:11px}
+#view.v315-home .orgdash.resume .orgcta .btn.primary{display:flex;align-items:center;justify-content:center;gap:6px;height:36px}
+#view.v315-home .orgdash.resume .orgcta .btn.primary svg{width:14px;height:14px}
 @media(max-width:359px){
  #view.v315-home .orgcta .btn{font-size:10.5px;padding:0 2px}
  #view.v315-home .orgmetrics{gap:2px 9px;padding:5px 7px}
@@ -237073,8 +237082,7 @@ function openTab(tab){
 /* الرئيسية نظيفة: بطاقة صغيرة + الصفوف فقط، بلا بطاقات أدوات */
 home=function(){curTab="home";state.screen="home";setDir(false);nav("");
  const stages=[...new Set(DATA.grades.map(g=>g.stage))];
- let h=`<section class="hero slim"><h2>اختبار على كل درس ووحدة</h2><p>اختر الصف والمادة، ثم اختبر نفسك في درس واحد، أو وحدة كاملة، أو مجموعة دروس تختارها بنفسك.</p>
- <div class="badges"><span class="badge">12 صفًا</span><span class="badge">درس • وحدة • دروس مختارة</span><span class="badge">يعمل دون إنترنت</span></div></section>`;
+ let h=``; /* بطاقة «اختبار على كل درس ووحدة» اتشالت بأمر أحمد: اختبار الدرس جوه المادة */
  stages.forEach(st=>{h+=`<h3 class="sec">${esc(st)}</h3><div class="grid">`;
   DATA.grades.filter(g=>g.stage===st).forEach(g=>{
    const done=progress[g.id]?.done||0;
@@ -238053,7 +238061,7 @@ function setStage31(st){
  }
 }
 function enhanceHome31(){
- const v=$("#view"),hero=v.querySelector(".hero");if(!hero||v.querySelector(".stagecard"))return;
+ const v=$("#view"),hero=v.querySelector(".hero");if(!v||v.querySelector(".stagecard"))return;
  const stages=[...new Set(DATA.grades.map(g=>g.stage))];
  const cur=lsGet("agStageFilter","all");
  const panel=document.createElement("section");panel.className="stagecard";
@@ -238061,7 +238069,7 @@ function enhanceHome31(){
   <button data-stage="all" aria-selected="${cur==="all"}" class="${cur==="all"?"on":""}" onclick="setStage31('all')">كل المراحل</button>
   ${stages.map(st=>`<button data-stage="${esc(st)}" aria-selected="${cur===st}" class="${cur===st?"on":""}" onclick="setStage31('${st}')">${esc(st.replace("المرحلة ",""))}</button>`).join("")}
  </div>`;
- hero.after(panel);
+ if(hero)hero.after(panel);else v.prepend(panel);
  v.querySelectorAll(".quickgrid .card").forEach(c=>{if(/صفّي:|اختر صفك/.test(c.textContent))c.style.display="none"});
  const chips=v.querySelector(".filterbar .chips");if(chips)chips.style.display="none";
  applyStage31(cur);
@@ -238155,16 +238163,19 @@ function moveFilterAfterTitle33(){
 }
 function organizeHome33(){
  const v=$("#view"),hero=v?.querySelector(".hero");
- if(!v||!hero||v.querySelector(".orgdash"))return;
+ if(!v||v.querySelector(".orgdash"))return;
  const all=eduCounts33(null),es=eduStats33();
  const draft=lsGet("agQuizDraft",null),last=lsGet("agLastLesson",null);
  const myG=gradeById(pref("agMyGrade",""));
  let title="مهمة اليوم",desc="ابدأ بخطوة صغيرة واضحة، ثم راجع أخطاءك في نفس الجلسة.";
  let cta=`<button class="btn primary" onclick="document.querySelector('.stagecard')?.scrollIntoView({behavior:'smooth',block:'center'})">اختر مرحلتك</button>`;
+ let resumeBar="";
  if(draft){
   title="أكمل من حيث وقفت";
-  desc=`${draft.title} — السؤال ${(draft.i||0)+1} من ${draft.qs.length}.`;
-  cta=`<button class="btn primary" onclick="resumeDraft()">أكمل الاختبار</button>`;
+  desc=draft.title;
+  const cur=(draft.i||0)+1,total=draft.qs.length,pct=Math.round(cur/total*100);
+  resumeBar=`<div class="orgresume"><b>السؤال ${cur} من ${total}</b><span class="track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="تقدم الاختبار"><i style="width:${pct}%"></i></span><span>متبقي ${total-cur}</span><span class="pct">${pct}%</span></div>`;
+  cta=`<button class="btn primary" onclick="resumeDraft()">${svgIcon("play")}<span>أكمل الاختبار</span></button>`;
  }else if(es.weakest&&es.weakest.pct<85){
   const e=es.weakest;
   title="راجع أضعف درس أولًا";
@@ -238186,15 +238197,15 @@ function organizeHome33(){
   ["12","صفًا"],[all.lessons,"درسًا"],[all.questions,"سؤالًا"],["دون إنترنت","للاستخدام اليومي"]
  ];
  const dash=document.createElement("section");
- dash.className="orgdash";
- dash.innerHTML=`<div class="orgtop"><span class="orgic">${svgIcon("target")}</span>
-  <span><h3>${esc(title)}</h3><p>${esc(desc)}</p></span></div>
+ dash.className="orgdash"+(draft?" resume":"");
+ dash.innerHTML=`<div class="orgtop"><span class="orgic">${svgIcon(draft?"play":"target")}</span>
+  <span><h3>${esc(title)}</h3><p>${esc(desc)}</p></span></div>${resumeBar}
   <div class="orgcta">${cta}
    <button class="btn ghost" onclick="openDailyPlan()">خطة اليوم</button>
    <button class="btn ghost" onclick="startMistakesOnly()">أخطائي</button>
    <button class="btn ghost" onclick="openTab('progress')">المفضلة</button></div>
   <div class="orgmetrics">${metrics.map(m=>`<div class="orgmetric"><b>${esc(String(m[0]))}</b><span>${esc(m[1])}</span></div>`).join("")}</div>`;
- hero.after(dash);
+ if(hero)hero.after(dash);else v.prepend(dash);
  /* إزالة التكرار: الدخول السريع والمفضلة صارا في لوحة المهمة، وآخر ما فتحته ينتقل لنهاية الرئيسية */
  v.querySelector(".quickgrid")?.remove();
  v.querySelectorAll('.filterbar .chip[data-cat="دخول سريع"]').forEach(ch=>ch.remove());
@@ -238865,7 +238876,7 @@ addGear();applyPrefs();
 home();
 
 /* ===== تحديث OTA داخل التطبيق بلا تثبيت ولا صلاحيات ===== */
-var OTA_VERSION=54;var APP_VERSION="3.24";
+var OTA_VERSION=55;var APP_VERSION="3.25";
 var OTA_MANIFEST="https://dataa7.github.io/prep3-models-update/all-grades/manifest.json";
 var _otaPending=null;
 function otaMsg(t){var e=document.getElementById("otaText");if(e)e.textContent=t;}
@@ -238922,7 +238933,7 @@ function showWhatsNew(){
  var k="allGrades_seen_new_"+OTA_VERSION;
  try{if(localStorage.getItem(k))return;localStorage.setItem(k,"1");}catch(e){return;}
  document.getElementById("otaTitle").textContent="ما الجديد في "+APP_VERSION;
- otaMsg("جزء كل المراحل بقى أرفع شوية، والاختيار لسه واضح.");
+ otaMsg("بطاقة «اختبار على كل درس ووحدة» اتشالت، وبطاقة «أكمل من حيث وقفت» اتهندلت بشريط تقدم واضح.");
  document.getElementById("otaGo").disabled=true;
  document.getElementById("otaBar").style.display="block";}
 document.getElementById("verBadge").textContent=APP_VERSION;
