@@ -2097,15 +2097,23 @@ function stripExpression(models){
   }
   return models;
 }
+/* أشكال الرياضيات الحقيقية من النماذج: الصور موجودة في الحزمة لكن بيانات الرياضيات بلا حقل img،
+   فنربط كل صورة بسؤالها (النموذج-السؤال) عند التحميل حتى تظهر في الاختياري والمقالي والمراجعة */
+var MATH_IMG_KEYS={"1-4":1,"1-9":1,"1-14":1,"1-16":1,"1-17":1,"2-3":1,"2-5":1,"2-6":1,"2-8":1,"2-9":1,"2-15":1,"2-17":1,"3-6":1,"3-14":1,"3-15":1,"3-17":1,"4-15":1,"4-16":1,"4-17":1,"5-7":1,"5-14":1,"5-15":1,"6-12":1,"6-15":1,"6-17":1,"7-2":1,"7-12":1,"7-17":1,"8-14":1,"8-16":1,"8-17":1,"9-5":1,"9-12":1,"9-15":1,"10-3":1,"10-4":1,"10-7":1,"10-14":1,"10-17":1,"11-5":1,"11-6":1,"11-14":1,"11-16":1,"11-17":1,"12-4":1,"12-7":1,"12-10":1,"12-14":1,"12-16":1,"12-17":1,"13-15":1,"13-16":1,"13-17":1,"14-12":1,"14-14":1,"14-17":1,"15-6":1,"15-13":1,"15-16":1,"15-17":1};
+function assignMathImages(id,models){if(id!=="math"||!Array.isArray(models))return models;
+ for(var i=0;i<models.length;i++){var qs=models[i].questions||[];
+  for(var j=0;j<qs.length;j++){var key=(models[i].num||(i+1))+"-"+(j+1);
+   if(MATH_IMG_KEYS[key]&&!qs[j].img)qs[j].img="img/math-m"+String(models[i].num||(i+1)).padStart(2,"0")+"-q"+String(j+1).padStart(2,"0")+".jpg";}}
+ return models;}
 function ensureSubject(id,cb){
   if(MODELS[id]){cb&&cb();return;}
   if(window.AndroidBridge&&AndroidBridge.loadData){
-    try{var raw=AndroidBridge.loadData(id);if(raw){MODELS[id]=mergeOverlayModels(id,stripExpression(JSON.parse(raw)));cb&&cb();return;}}catch(e){}
+    try{var raw=AndroidBridge.loadData(id);if(raw){MODELS[id]=assignMathImages(id,mergeOverlayModels(id,stripExpression(JSON.parse(raw))));cb&&cb();return;}}catch(e){}
   }
   if(_loading[id]){_loading[id].push(cb);return;}
   _loading[id]=[cb];
   fetch('data/'+id+'.json').then(function(r){return r.json();}).then(function(d){
-    MODELS[id]=mergeOverlayModels(id,stripExpression(d));var cbs=_loading[id];delete _loading[id];
+    MODELS[id]=assignMathImages(id,mergeOverlayModels(id,stripExpression(d)));var cbs=_loading[id];delete _loading[id];
     for(var i=0;i<cbs.length;i++)cbs[i]&&cbs[i]();
   }).catch(function(){_loadFailed[id]=1;var cbs=_loading[id];delete _loading[id];for(var i=0;i<cbs.length;i++)cbs[i]&&cbs[i]();});
 }
