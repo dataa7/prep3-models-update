@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- OTA_VERSION=67 -->
+<!-- OTA_VERSION=68 -->
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>اختبارات المراحل التعليمية</title>
@@ -237640,17 +237640,12 @@ function injectProgressExtras(){const v=$("#view");
   {title:r.title,subjectName:r.sub||"",gradeName:"",term:r.term||1},`openRecent(${i})`)).join("")
   :`<p class="fempty">لم تفتح شيئًا بعد.</p>`}</div>`;
  v.insertAdjacentHTML("beforeend",h)}
-/* الصف: بحث وتصفية مواد ومسار */
+/* الصف: مسار فقط — أحمد 2027-01-01: البحث وشرائح التصفية (الكل/لغات/علوم ورياضيات) تُحذف خالصًا من شاشة الصف */
 const _openGrade27=openGrade;
 openGrade=function(id){_openGrade27(id);applyPrefs();
  const g=gradeById(id);if(!g)return;
  pushRecent({type:"grade",gradeId:id,title:g.name,sub:g.stage});
  addPath([["الرئيسية","home()"],[g.name,null]]);
- enhanceCards("ابحث عن مادة…",t=>{
-  if(/عربي|إنجليزي|انجليزي|فرنسي|ألماني|لغة/.test(t))return"لغات";
-  if(/رياضيات|علوم|فيزياء|كيمياء|أحياء|حاسب|تكنولوجيا/.test(t))return"علوم ورياضيات";
-  if(/دراسات|تاريخ|جغرافيا|دين|فلسفة|علم نفس|اجتماع/.test(t))return"إنسانيات";
-  return"أخرى"});
  makeCollapsible();lazyImgs();savePlace();
  guide(g.name+". اختر المادة.")};
 /* المادة: مفضلة + أضعف أولًا + فرز بالفصل + تدريب حر + عدد مختار */
@@ -238428,12 +238423,12 @@ function organizeGrade33(){
  const rows=g.subjects.map((s,i)=>({s,i,st:subjectStats33(g.id,s.id),cat:subjectCategory33(s.name)}));
  const next=[...rows].filter(r=>r.st.attempts&&r.st.pct<85)
    .sort((a,b)=>a.st.pct-b.st.pct)[0]||rows.find(r=>!r.st.attempts)||rows[0];
- const hero=v.querySelector(".hero"),filter=v.querySelector(".filterbar");
+ const path=v.querySelector(".pathbar");
  const guide=document.createElement("div");
  guide.className="orgguide";
  guide.innerHTML=`${svgIcon("compass")}<span><b>خريطة ${esc(g.name)}</b>
   <span>${c.subjects} مواد • ${c.lessons} درسًا • ${c.questions} سؤالًا. ابدأ بالمادة المقترحة أو اختر أي مادة، ثم درسًا أو وحدة.</span></span>`;
- if(hero)hero.after(guide);else if(filter)filter.before(guide);
+ if(path)path.after(guide);else v.prepend(guide);
  if(next){
   const box=document.createElement("section");
   box.className="orgnext";
@@ -238441,9 +238436,8 @@ function organizeGrade33(){
    <small>${next.st.attempts?`مستواك الحالي ${next.st.pct}% — المراجعة هنا ترفع نتيجتك أسرع.`:"لم تبدأها بعد — بداية مناسبة لبناء أساس واضح."}</small></span>
    <button class="btn primary small" onclick="openSubject(${next.i})">ابدأ</button>`;
   guide.after(box);
-  if(filter)box.after(filter);
  }
- /* ترتيب المواد تعليميًا مع بقاء البحث والتصفية كما هما */
+ /* ترتيب المواد تعليميًا */
  const order={"لغات":1,"علوم ورياضيات":2,"إنسانيات":3,"تقنية ومهارات":4};
  const grid=v.querySelector(".grid");
  if(grid){
@@ -239201,8 +239195,6 @@ const _openGrade328=openGrade;
 openGrade=function(id){_openGrade328(id);
  nav("");
  const v=$("#view");if(!v||state.screen!=="grade")return;
- v.querySelectorAll(".filterbar .chip").forEach(ch=>{
-  if(["إنسانيات","أخرى"].includes(ch.textContent.trim()))ch.remove()});
  v.querySelectorAll(".grid .card").forEach(card=>{
   if(!(card.getAttribute("onclick")||"").includes("openSubject"))return;
   if(card.classList.contains("subjcard328"))return;
@@ -239265,7 +239257,7 @@ addGear();applyPrefs();
 home();
 
 /* ===== تحديث OTA داخل التطبيق بلا تثبيت ولا صلاحيات ===== */
-var OTA_VERSION=67;var APP_VERSION="3.37";
+var OTA_VERSION=68;var APP_VERSION="3.38";
 var OTA_MANIFEST="https://dataa7.github.io/prep3-models-update/all-grades/manifest.json";
 var _otaPending=null;
 function otaMsg(t){var e=document.getElementById("otaText");if(e)e.textContent=t;}
@@ -239322,7 +239314,7 @@ function showWhatsNew(){
  var k="allGrades_seen_new_"+OTA_VERSION;
  try{if(localStorage.getItem(k))return;localStorage.setItem(k,"1");}catch(e){return;}
  document.getElementById("otaTitle").textContent="ما الجديد في "+APP_VERSION;
- otaMsg("نجمة المفضلة تمتلئ عند الضغط عليها.");
+ otaMsg("حُذف البحث وشرائح التصفية من شاشة الصف.");
  document.getElementById("otaGo").disabled=true;
  document.getElementById("otaBar").style.display="block";}
 document.getElementById("verBadge").textContent=APP_VERSION;
