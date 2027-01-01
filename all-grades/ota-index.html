@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- OTA_VERSION=65 -->
+<!-- OTA_VERSION=66 -->
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>اختبارات المراحل التعليمية</title>
@@ -239251,12 +239251,10 @@ renderSubject=function(){_renderSubject333();
  if(modeRow){modeRow.classList.add("row333","moderow333");card.appendChild(modeRow)}
  if(timeRow){timeRow.classList.add("row333");card.appendChild(timeRow);
   if(timeNote&&timeNote.tagName==="P")card.appendChild(timeNote)}
- if(search){
-  const sr=document.createElement("div");sr.className="searchrow333";
-  sr.appendChild(search);if(custom)sr.appendChild(custom);
-  card.appendChild(sr);
- }
- if(chips)card.appendChild(chips);
+ /* أحمد 2027-01-01: صفا «الكل» (شرائح التصفية) والبحث يُحذفان خالصًا من شاشة المادة، ومعهما صندوق العدد الآخر الذي كان في صف البحث */
+ if(search)search.remove();
+ if(chips)chips.remove();
+ if(custom)custom.remove();
  if(actionRow){actionRow.classList.add("actionrow333");card.appendChild(actionRow)}
  iconify();
 };
@@ -239267,7 +239265,7 @@ addGear();applyPrefs();
 home();
 
 /* ===== تحديث OTA داخل التطبيق بلا تثبيت ولا صلاحيات ===== */
-var OTA_VERSION=65;var APP_VERSION="3.35";
+var OTA_VERSION=66;var APP_VERSION="3.36";
 var OTA_MANIFEST="https://dataa7.github.io/prep3-models-update/all-grades/manifest.json";
 var _otaPending=null;
 function otaMsg(t){var e=document.getElementById("otaText");if(e)e.textContent=t;}
@@ -239324,7 +239322,7 @@ function showWhatsNew(){
  var k="allGrades_seen_new_"+OTA_VERSION;
  try{if(localStorage.getItem(k))return;localStorage.setItem(k,"1");}catch(e){return;}
  document.getElementById("otaTitle").textContent="ما الجديد في "+APP_VERSION;
- otaMsg("شاشة المادة بلا بطاقة علوية مكررة، وبطاقة إعدادها أروق وأرفع، وحالة الدرس في سطره نفسه.");
+ otaMsg("شاشة المادة أروق: حُذف صف التصفية وصف البحث من بطاقة الإعداد.");
  document.getElementById("otaGo").disabled=true;
  document.getElementById("otaBar").style.display="block";}
 document.getElementById("verBadge").textContent=APP_VERSION;
