@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- OTA_VERSION=60 -->
+<!-- OTA_VERSION=61 -->
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>اختبارات المراحل التعليمية</title>
@@ -583,7 +583,7 @@ main:has(.pathbar) .crumb{display:none}
 }
 
 /* ===== v3.7: تنسيق ألوان أحمد (كريمي/عنابي/أبيض/باستيل) + النظام الرفيع ===== */
-:root{--ink:#211713;--mut:#6f6157;--mut2:#8a7a6e;--brand:#6e0e25;--brand2:#8a1834;--deep:#4a0817;--accent:#3b6ea5;--gold:#b07d2b;--line:#e8dcc9;--bg:#f6efe4;--card:#fff;--surface:#f1e7d8;--tint:#f9e9ec;--r:12px;--sh:0 2px 8px rgba(74,8,23,.06);--ok:#2e7d4f;--okbg:#dff0e2;--err:#b3261e;--errbg:#f9dedc;--warn:#9a6a14;--warnbg:#f7ecd2}
+:root{--ink:#211713;--mut:#6f6157;--mut2:#8a7a6e;--brand:#6e0e25;--brand2:#8a1834;--deep:#4a0817;--accent:#b07d2b;--gold:#b07d2b;--line:#e8dcc9;--bg:#f6efe4;--card:#fff;--surface:#f1e7d8;--tint:#f9e9ec;--r:12px;--sh:0 2px 8px rgba(74,8,23,.06);--ok:#2e7d4f;--okbg:#dff0e2;--err:#b3261e;--errbg:#f9dedc;--warn:#9a6a14;--warnbg:#f7ecd2}
 body{background:var(--bg);color:var(--ink)}
 header{background:rgba(246,239,228,.97);border-bottom:1px solid var(--line)}
 .logo{background:var(--brand);color:#f3d9de}
@@ -592,12 +592,12 @@ header{background:rgba(246,239,228,.97);border-bottom:1px solid var(--line)}
 h3.sec,.winhead h2,.setgroup{color:var(--ink)}
 h3.sec:before,.setgroup:before{background:var(--brand)}
 .card,.unit,.qcard,.lesson,.plan,.setrow,.revrow,.stat,.orgdash,.orgnext,.sheet,.cert{background:#fff;border:1px solid var(--line)}
-/* باستيل الحالات زي الصورة: أزرق جارٍ، أخضر مكتمل، وردي لم يبدأ */
+/* باستيل الحالات: رملي دافئ لم يبدأ، أخضر مكتمل، وردي مراجعة — بلا أزرق (أحمد 2027-01-01) */
 .ready,.mastery.done,.weakbadge.good,.passpill.ok{background:#dff0e2;color:#2e7d4f!important}
 .soon,.mastery.good{background:#f7ecd2;color:#9a6a14!important}
 .mastery.review,.weakbadge{background:#f6d9de;color:#a63a50!important}
-.mastery.new{background:#dce9f7;color:#3b6ea5!important}
-.plan .when,.revrow .st,.timer,.journey span,.pathbar button{background:#dce9f7;color:#3b6ea5}
+.mastery.new{background:#f1e7d8;color:#6f6157!important}
+.plan .when,.revrow .st,.timer,.journey span,.pathbar button{background:#f1e7d8;color:#6f6157}
 .timer.warn{background:#f7ecd2;color:#9a6a14}.timer.danger{background:#f6d9de;color:#a63a50}
 .chip.on,.pathbar .cur,.tgl.on,.qmap button.cur{background:var(--brand);border-color:var(--brand);color:#fff}
 .qmap button.answered{background:var(--tint);color:var(--brand);border-color:#eccdd4}
@@ -726,7 +726,7 @@ header .gearbtn.v315gear svg{width:20px;height:20px}
 #view.v315-home .bar{height:7px;background:#f1e7d8}
 #view.v315-home .bar i{background:linear-gradient(90deg,#b07d2b,#d9a441)}
 #view.v315-home .recentrow .card{flex-basis:150px}
-/* لمّ بطاقة «أكمل من حيث وقفت» (معاينة قبل النشر): نفس الوظائف والأرقام، ارتفاع أقل */
+/* لمّ بطاقة «أكمل من حيث توقفت» (معاينة قبل النشر): نفس الوظائف والأرقام، ارتفاع أقل */
 #view.v315-home .orgdash{margin:10px 0}
 #view.v315-home .orgtop{padding:8px 12px;gap:8px}
 #view.v315-home .orgic{width:30px;height:30px}
@@ -742,7 +742,7 @@ header .gearbtn.v315gear svg{width:20px;height:20px}
 #view.v315-home .orgmetric{display:flex;align-items:baseline;gap:4px;background:none;border:0;border-radius:0;padding:0}
 #view.v315-home .orgmetric b{display:inline;font-size:12.5px;line-height:1.4}
 #view.v315-home .orgmetric span{display:inline;font-size:10px;line-height:1.4;overflow:visible}
-/* هندلة بطاقة «أكمل من حيث وقفت»: تقدم واضح وروقان، والتفاعل كما هو */
+/* هندلة بطاقة «أكمل من حيث توقفت»: تقدم واضح وروقان، والتفاعل كما هو */
 #view.v315-home .orgdash.resume .orgtop p{white-space:normal}
 #view.v315-home .orgresume{display:flex;align-items:center;gap:8px;padding:8px 12px 0;font-size:11px;color:#7d6d60}
 #view.v315-home .orgresume b{color:#6e0e25;font-size:11.5px;white-space:nowrap}
@@ -1022,7 +1022,7 @@ body:not(.lowvision):not(.font130):not(.font115):not(.simple) #view.v315-home .g
 /* v3.28 أيقونة لكل صف ولون هادئ لكل مرحلة */
 #view.v315-home .gradecard326 .ghead .ic svg{width:15px;height:15px}
 #view.v315-home .gradecard326.stagepri .ghead .ic{background:#e1f0e3;color:#2e7d4f}
-#view.v315-home .gradecard326.stageprep .ghead .ic{background:#e2ecf7;color:#2f5f8f}
+#view.v315-home .gradecard326.stageprep .ghead .ic{background:#f9e9ec;color:#8a1834}
 #view.v315-home .gradecard326.stagesec .ghead .ic{background:#f7ecd2;color:#9a6a14}
 #view.v315-home .gradecard326.mine326 .ghead .ic{background:#6e0e25;color:#f0c75e}
 /* v3.28 بحث الرئيسية المتطور: صفوف ومواد ودروس بنتائج مباشرة */
@@ -1071,9 +1071,16 @@ header{background:rgba(251,247,239,.97)}
  #view.v315-grade .subjcard328 .ghead b{font-size:11px}
  #view.v315-grade .subjcard328 .gcounts{font-size:9px}
 }
+/* v3.31 بطاقات الإعدادات أرفع (أحمد 2027-01-01) */
+body:not(.lowvision):not(.font130):not(.font115):not(.simple) .setrow{padding:7px 10px;margin:6px 0;gap:8px;border-radius:11px}
+body:not(.lowvision):not(.font130):not(.font115):not(.simple) .setrow .what b{font-size:12.5px;line-height:1.4}
+body:not(.lowvision):not(.font130):not(.font115):not(.simple) .setrow .what small{font-size:10.5px;line-height:1.45}
+body:not(.lowvision):not(.font130):not(.font115):not(.simple) .setrow .tgl{height:26px;padding:0 11px;font-size:11.5px}
+body:not(.lowvision):not(.font130):not(.font115):not(.simple) .setrow select.search{height:28px;font-size:11.5px}
+body:not(.lowvision):not(.font130):not(.font115):not(.simple) .setgroup{margin:12px 2px 5px;font-size:12.5px}
 </style></head>
 <body>
-<header><svg class="headervec" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#8a4a52" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-10 92 Q110 72 210 88 T410 80" stroke="#b07d2b" stroke-dasharray="1 6" stroke-width="1.6"/><g><path d="M28 42c10-5 22-5 32 2v38c-10-7-22-7-32-2zM60 44c10-7 22-7 32-2v38c-10-5-22-5-32 2zM60 44v38"/><path d="M36 55c6-2 12-2 18 1M36 66c6-2 12-2 18 1M66 56c6-3 12-3 18-1M66 67c6-3 12-3 18-1"/></g><g transform="rotate(-14 42 20)"><rect x="22" y="14" width="42" height="11" rx="2"/><path d="M30 14v5M38 14v5M46 14v5M54 14v5"/></g><text x="102" y="58" font-size="15" fill="#8a4a52" stroke="none" font-style="italic">A+</text><g><path d="M150 26l34 13-34 13-34-13z"/><path d="M132 45v12c0 6 36 6 36 0V45M184 39v16"/><circle cx="184" cy="59" r="3" stroke="#b07d2b"/></g><text x="202" y="42" font-size="17" fill="#8a4a52" stroke="none" font-style="italic">π</text><path d="M196 22l2.2 5 5.3.6-4 3.6 1.1 5.2-4.6-2.7-4.6 2.7 1.1-5.2-4-3.6 5.3-.6z" fill="#b07d2b" stroke="none"/><g><path d="M238 52h10M241 52v14l-12 24c-2 4 1 8 6 8h16c5 0 8-4 6-8l-12-24V52"/><circle cx="240" cy="88" r="2.4"/><circle cx="248" cy="92" r="1.8"/><circle cx="244" cy="82" r="1.5"/></g><g><circle cx="286" cy="38" r="4"/><ellipse cx="286" cy="38" rx="24" ry="9"/><ellipse cx="286" cy="38" rx="24" ry="9" transform="rotate(60 286 38)"/><ellipse cx="286" cy="38" rx="24" ry="9" transform="rotate(120 286 38)"/></g><text x="322" y="40" font-size="15" fill="#8a4a52" stroke="none" font-style="italic">√x</text><g><circle cx="362" cy="44" r="21"/><ellipse cx="362" cy="44" rx="9" ry="21"/><path d="M341 44h42M345 32h34M345 56h34M362 65v8M350 73h24"/></g><path d="M386 66v22h22zM386 78h10v10" /><g transform="rotate(38 322 82)"><rect x="312" y="62" width="13" height="34"/><path d="M312 96l6.5 12L325 96M312 70h13"/></g><g><circle cx="176" cy="92" r="11"/><path d="M172 96l4-7 4 7M171 106h10M172 110h8M158 84l-4-3M194 84l4-3M176 76v-5"/></g><g><circle cx="96" cy="82" r="3.5"/><path d="M96 86L82 114M96 86l14 28"/></g><g><path d="M252 112a20 20 0 0 1 40 0zM272 92v20M258 98l6 8M286 98l-6 8"/></g><g><rect x="348" y="92" width="34" height="7" rx="3"/><rect x="352" y="102" width="34" height="7" rx="3"/><rect x="348" y="112" width="34" height="7" rx="3"/></g><path d="M70 104l1.8 4 4.2.5-3.1 2.9.8 4.1-3.7-2.1-3.7 2.1.8-4.1L64 108.5l4.2-.5z" fill="#b07d2b" stroke="none"/><circle cx="140" cy="108" r="2" fill="#8a4a52" stroke="none"/><circle cx="318" cy="104" r="2" fill="#8a4a52" stroke="none"/></svg><div class="logo">🎓</div><div><h1 id="appTitle">اختبارات المراحل التعليمية</h1><p id="appSub">من أولى ابتدائي إلى ثالثة ثانوي</p></div><button id="otaBtn" aria-label="فحص التحديثات" title="فحص التحديثات" onclick="checkOta(true)"><span class="ota-disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v5h-5"/><path d="M19.2 11a7.5 7.5 0 1 0 .7 4.2"/></svg><i></i></span><span id="verBadge"></span></button></header>
+<header><svg class="headervec" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#8a4a52" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-10 92 Q110 72 210 88 T410 80" stroke="#b07d2b" stroke-dasharray="1 6" stroke-width="1.6"/><g><path d="M28 42c10-5 22-5 32 2v38c-10-7-22-7-32-2zM60 44c10-7 22-7 32-2v38c-10-5-22-5-32 2zM60 44v38"/><path d="M36 55c6-2 12-2 18 1M36 66c6-2 12-2 18 1M66 56c6-3 12-3 18-1M66 67c6-3 12-3 18-1"/></g><g transform="rotate(-14 42 20)"><rect x="22" y="14" width="42" height="11" rx="2"/><path d="M30 14v5M38 14v5M46 14v5M54 14v5"/></g><text x="102" y="58" font-size="15" fill="#8a4a52" stroke="none" font-style="italic">A+</text><g><path d="M150 26l34 13-34 13-34-13z"/><path d="M132 45v12c0 6 36 6 36 0V45M184 39v16"/><circle cx="184" cy="59" r="3" stroke="#b07d2b"/></g><text x="202" y="42" font-size="17" fill="#8a4a52" stroke="none" font-style="italic">π</text><path d="M196 22l2.2 5 5.3.6-4 3.6 1.1 5.2-4.6-2.7-4.6 2.7 1.1-5.2-4-3.6 5.3-.6z" fill="#b07d2b" stroke="none"/><g><path d="M238 52h10M241 52v14l-12 24c-2 4 1 8 6 8h16c5 0 8-4 6-8l-12-24V52"/><circle cx="240" cy="88" r="2.4"/><circle cx="248" cy="92" r="1.8"/><circle cx="244" cy="82" r="1.5"/></g><g><circle cx="286" cy="38" r="4"/><ellipse cx="286" cy="38" rx="24" ry="9"/><ellipse cx="286" cy="38" rx="24" ry="9" transform="rotate(60 286 38)"/><ellipse cx="286" cy="38" rx="24" ry="9" transform="rotate(120 286 38)"/></g><text x="322" y="40" font-size="15" fill="#8a4a52" stroke="none" font-style="italic">√x</text><g><circle cx="362" cy="44" r="21"/><ellipse cx="362" cy="44" rx="9" ry="21"/><path d="M341 44h42M345 32h34M345 56h34M362 65v8M350 73h24"/></g><path d="M386 66v22h22zM386 78h10v10" /><g transform="rotate(38 322 82)"><rect x="312" y="62" width="13" height="34"/><path d="M312 96l6.5 12L325 96M312 70h13"/></g><g><circle cx="176" cy="92" r="11"/><path d="M172 96l4-7 4 7M171 106h10M172 110h8M158 84l-4-3M194 84l4-3M176 76v-5"/></g><g><circle cx="96" cy="82" r="3.5"/><path d="M96 86L82 114M96 86l14 28"/></g><g><path d="M252 112a20 20 0 0 1 40 0zM272 92v20M258 98l6 8M286 98l-6 8"/></g><g><rect x="348" y="92" width="34" height="7" rx="3"/><rect x="352" y="102" width="34" height="7" rx="3"/><rect x="348" y="112" width="34" height="7" rx="3"/></g><path d="M70 104l1.8 4 4.2.5-3.1 2.9.8 4.1-3.7-2.1-3.7 2.1.8-4.1L64 108.5l4.2-.5z" fill="#b07d2b" stroke="none"/><circle cx="140" cy="108" r="2" fill="#8a4a52" stroke="none"/><circle cx="318" cy="104" r="2" fill="#8a4a52" stroke="none"/></svg><div class="logo">🎓</div><div><h1 id="appTitle">اختبارات المراحل التعليمية</h1><p id="appSub">من الأول الابتدائي إلى الثالث الثانوي</p></div><button id="otaBtn" aria-label="فحص التحديثات" title="فحص التحديثات" onclick="checkOta(true)"><span class="ota-disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v5h-5"/><path d="M19.2 11a7.5 7.5 0 1 0 .7 4.2"/></svg><i></i></span><span id="verBadge"></span></button></header>
 <main id="view"></main>
 <div id="nav"></div><nav id="footerbar" aria-label="التنقل الرئيسي"></nav><div id="toast"></div><div id="modal"></div>
 <div id="otaBar" role="dialog" aria-label="تحديث التطبيق"><button id="otaClose" aria-label="إغلاق" onclick="hideOta()">✕</button><b id="otaTitle"></b><p id="otaText"></p><div id="otaProg"><i id="otaFill"></i></div><div class="row"><button class="btn primary small" id="otaGo" onclick="downloadOta()">حدّث</button><button class="btn ghost small" onclick="hideOta()">لاحقًا</button></div></div>
@@ -235847,7 +235854,7 @@ function subjLessons(s,term){const t=s.terms.find(x=>x.term===term);return t?t.u
 function subjCounts(s){let l=0,q=0;(s.terms||[]).forEach(t=>t.units.forEach(u=>u.lessons.forEach(x=>{l++;q+=x.questions.length})));return{l,q}}
 function setDir(ltr){document.documentElement.dir=ltr?"ltr":"rtl";document.documentElement.lang=ltr?"en":"ar";
  $("#appTitle").textContent=ltr?"School Tests":"اختبارات المراحل التعليمية";
- $("#appSub").textContent=ltr?"Grade 1 to Grade 12":"من أولى ابتدائي إلى ثالثة ثانوي";}
+ $("#appSub").textContent=ltr?"Grade 1 to Grade 12":"من الأول الابتدائي إلى الثالث الثانوي";}
 function nav(html){$("#nav").innerHTML=html?`<div class="nav"><div class="inner">${html}</div></div>`:""}
 function home(){state.screen="home";setDir(false);nav("");
  const stages=[...new Set(DATA.grades.map(g=>g.stage))];
@@ -235870,7 +235877,7 @@ function openGrade(id){const g=gradeById(id);state.grade=g;state.screen="grade";
   $("#view").innerHTML=h;nav(`<button class="btn ghost" onclick="home()">رجوع</button>`);return}
  h+=`<section class="hero"><h2>${esc(g.name)}</h2><p>اختر المادة لتبدأ اختبار درس أو وحدة أو مجموعة دروس.</p></section><h3 class="sec">المواد</h3><div class="grid">`;
  g.subjects.forEach((s,i)=>{const c=subjCounts(s);
-  h+=`<button class="card" onclick="openSubject(${i})"><span class="ic">${s.icon}</span><b>${esc(s.name)}</b><span>${c.l} درسًا • ${c.q} سؤالًا</span><span class="pill ready">الترم الأول والثاني</span></button>`});
+  h+=`<button class="card" onclick="openSubject(${i})"><span class="ic">${s.icon}</span><b>${esc(s.name)}</b><span>${c.l} درسًا • ${c.q} سؤالًا</span><span class="pill ready">الفصل الأول والثاني</span></button>`});
  h+="</div>";$("#view").innerHTML=h;
  nav(`<button class="btn ghost" onclick="home()">رجوع للصفوف</button>`);window.scrollTo(0,0)}
 function openSubject(i){const g=state.grade,s=g.subjects[i];state.subject=s;state.term=1;state.section="curriculum";state.selected=new Set();renderSubject()}
@@ -235884,8 +235891,8 @@ function renderSubject(){const g=state.grade,s=state.subject,ltr=!!s.ltr;setDir(
  <section class="hero" style="background:radial-gradient(120% 160% at 85% 0%,${s.color} 0%,#420614 100%)"><h2>${s.icon} ${esc(s.name)}</h2>
  <p>${ltr?"Test a lesson, a whole unit, or lessons you choose.":"اختبار درس، أو وحدة كاملة، أو دروس تختارها بنفسك."}</p></section>
  <div style="height:12px"></div><div class="seg">
- <button class="${state.term===1?"on":""}" onclick="setTerm(1)">${ltr?"First term":"الترم الأول"}</button>
- <button class="${state.term===2?"on":""}" onclick="setTerm(2)">${ltr?"Second term":"الترم الثاني"}</button></div>
+ <button class="${state.term===1?"on":""}" onclick="setTerm(1)">${ltr?"First term":"الفصل الأول"}</button>
+ <button class="${state.term===2?"on":""}" onclick="setTerm(2)">${ltr?"Second term":"الفصل الثاني"}</button></div>
  ${hasModels(s)?`<div style="height:10px"></div><div class="seg"><button class="${state.section==="curriculum"?"on":""}" onclick="setSection('curriculum')">${ltr?"Curriculum":"المنهج"}</button><button class="${state.section==="models"?"on":""}" onclick="setSection('models')">${ltr?"Guidance models":"النماذج الاسترشادية"}</button></div>`:""}
  <div style="height:10px"></div><div class="row">
  <div class="seg" style="flex:1"><button class="${state.mode==="train"?"on":""}" onclick="setMode('train')">${ltr?"Practice":"تدريب فوري"}</button>
@@ -235896,9 +235903,9 @@ function renderSubject(){const g=state.grade,s=state.subject,ltr=!!s.ltr;setDir(
  <p style="margin:7px 2px 0;font-size:12px;color:#7d6d60">${ltr?"The timer starts with the exam and submits automatically when it ends.":"يبدأ المؤقت مع الاختبار، ويُسلَّم تلقائيًا عند انتهائه."}</p>`:""}
  <div style="height:10px"></div><input class="search" id="q" placeholder="${ltr?"Search lessons…":"ابحث عن درس…"}" oninput="filterLessons(this.value)">
  <div class="row" style="margin-top:12px"><button class="btn gold" id="selBtn" onclick="startSelected()" ${state.selected.size?"":"disabled"}>${ltr?"Test selected":"اختبار المختار"} (${state.selected.size})</button>
- <button class="btn primary" onclick="startTerm()">${state.section==="models"?(ltr?"All models":"كل النماذج"):(ltr?"Whole term test":"اختبار الترم كله")}</button></div>`;
+ <button class="btn primary" onclick="startTerm()">${state.section==="models"?(ltr?"All models":"كل النماذج"):(ltr?"Whole term test":"اختبار الفصل كله")}</button></div>`;
  const secUnits=sectionUnits(t);
- if(!secUnits.length)h+=`<section class="unit"><h4>${state.section==="models"?(ltr?"Guidance models":"النماذج الاسترشادية"):(ltr?"Curriculum":"المنهج")}</h4><p>${ltr?"Coming soon for this term.":"قريبًا لهذا الترم."}</p></section>`;
+ if(!secUnits.length)h+=`<section class="unit"><h4>${state.section==="models"?(ltr?"Guidance models":"النماذج الاسترشادية"):(ltr?"Curriculum":"المنهج")}</h4><p>${ltr?"Coming soon for this term.":"قريبًا لهذا الفصل."}</p></section>`;
  secUnits.forEach(u=>{h+=`<section class="unit"><h4>${esc(u.title)}</h4><p>${u.lessons.length} ${ltr?"lessons":"دروس"} • ${u.lessons.reduce((a,l)=>a+l.questions.length,0)} ${ltr?"questions":"سؤالًا"}</p>
   <button class="btn ghost small" onclick="startUnit('${u.id}')">${ltr?"Unit test":"اختبار الوحدة"}</button>`;
   u.lessons.forEach(l=>{h+=`<div class="lesson" data-title="${esc(l.title.toLowerCase())}">
@@ -235938,7 +235945,7 @@ function startLesson(id){const l=subjLessons(state.subject,state.term).find(x=>x
 function startUnit(uid){const t=state.subject.terms.find(x=>x.term===state.term),u=t.units.find(x=>x.id===uid);
  startQuiz(u.title,collect(u.lessons.map(l=>l.id)))}
 function startSelected(){startQuiz(state.subject.ltr?"Selected lessons":"الدروس المختارة",collect([...state.selected]))}
-function startTerm(){const t=state.subject.terms.find(x=>x.term===state.term);const ids=sectionUnits(t).flatMap(u=>u.lessons.map(l=>l.id));startQuiz(state.section==="models"?(state.subject.ltr?"Guidance models":"النماذج الاسترشادية"):(state.subject.ltr?"Whole term":"الترم كله"),collect(ids))}
+function startTerm(){const t=state.subject.terms.find(x=>x.term===state.term);const ids=sectionUnits(t).flatMap(u=>u.lessons.map(l=>l.id));startQuiz(state.section==="models"?(state.subject.ltr?"Guidance models":"النماذج الاسترشادية"):(state.subject.ltr?"Whole term":"الفصل كله"),collect(ids))}
 function renderQuiz(){const z=state.quiz,q=z.qs[z.i],ltr=!!state.subject.ltr,sel=z.answers[z.i];
  const show=state.mode==="train"&&sel!==undefined;
  let h=`<div class="crumb"><b>${esc(z.title)}</b> • ${esc(state.subject.name)}</div>
@@ -236184,12 +236191,12 @@ function screenShell(title,body){state.screen="feature";setDir(false);
 /* 1) بنك امتحانات على نمط الامتحانات */
 function openExamBank(){screenShell("🏦 بنك الامتحانات",`
  <section class="qcard"><p style="margin:0 0 12px;color:#6f6157;font-size:13.5px;line-height:1.8">
- امتحان كامل على نمط امتحانات نهاية الترم: أسئلة مخلوطة من كل دروس المادة بمؤقت ودرجات.
+ امتحان كامل على نمط امتحانات نهاية الفصل: أسئلة مخلوطة من كل دروس المادة بمؤقت ودرجات.
  <b>بصراحة:</b> هذه امتحانات محاكاة من بنك أسئلة التطبيق على نمط الامتحانات، وليست أوراق امتحانات سابقة منقولة.</p>
  <label style="font-size:13px;font-weight:700">الصف</label><div style="height:6px"></div>${gradeSelect("ebGrade",state.grade?state.grade.id:"g9")}
  <div style="height:10px"></div><label style="font-size:13px;font-weight:700">المادة</label><div style="height:6px"></div>${subjSelect("ebSubj",state.grade?state.grade.id:"g9")}
  <div style="height:10px"></div><div class="row">
- <div class="seg" style="flex:1" id="ebTerm"><button class="on" data-v="1" onclick="segPick(this)">الترم الأول</button><button data-v="2" onclick="segPick(this)">الترم الثاني</button><button data-v="0" onclick="segPick(this)">العام كله</button></div></div>
+ <div class="seg" style="flex:1" id="ebTerm"><button class="on" data-v="1" onclick="segPick(this)">الفصل الأول</button><button data-v="2" onclick="segPick(this)">الفصل الثاني</button><button data-v="0" onclick="segPick(this)">العام كله</button></div></div>
  <div style="height:10px"></div><div class="row">
  <div class="seg" style="flex:1" id="ebCount"><button data-v="20" onclick="segPick(this)">20 سؤالًا</button><button class="on" data-v="30" onclick="segPick(this)">30 سؤالًا</button><button data-v="50" onclick="segPick(this)">50 سؤالًا</button></div></div>
  <div style="height:14px"></div><button class="btn primary" style="width:100%" onclick="startExamBank()">ابدأ الامتحان</button></section>`)}
@@ -236427,7 +236434,7 @@ function openTeacher(){const saved=lsGet("agTeacherQuizzes",[]);
  <input class="search" id="tcTitle" placeholder="عنوان الاختبار (مثال: مراجعة الوحدة الأولى)">
  <div style="height:10px"></div><label style="font-size:13px;font-weight:700">الصف</label><div style="height:6px"></div>${gradeSelect("tcGrade","g9")}
  <div style="height:10px"></div><label style="font-size:13px;font-weight:700">المادة</label><div style="height:6px"></div>${subjSelect("tcSubj","g9")}
- <div style="height:10px"></div><div class="seg" id="tcTerm"><button class="on" data-v="1" onclick="segPick(this)">الترم الأول</button><button data-v="2" onclick="segPick(this)">الترم الثاني</button></div>
+ <div style="height:10px"></div><div class="seg" id="tcTerm"><button class="on" data-v="1" onclick="segPick(this)">الفصل الأول</button><button data-v="2" onclick="segPick(this)">الفصل الثاني</button></div>
  <div style="height:10px"></div><div class="seg" id="tcCount"><button data-v="10" onclick="segPick(this)">10 أسئلة</button><button class="on" data-v="20" onclick="segPick(this)">20 سؤالًا</button><button data-v="30" onclick="segPick(this)">30 سؤالًا</button></div>
  <div style="height:14px"></div><button class="btn primary" style="width:100%" onclick="makeTeacherQuiz()">إنشاء رمز الاختبار</button>
  <div style="height:10px"></div><textarea class="search" id="teacherCode" placeholder="رمز الاختبار يظهر هنا"></textarea>
@@ -236859,7 +236866,7 @@ function openMindMap(){screenShell("🧭 خريطة ذهنية للوحدة",`
  <div id="mmArea"></div></section>`)}
 function showMindMap(){const{g,s}=fxPick("mmGrade","mmSubj");
  let h=`<div class="mm-root">🧭 ${esc(s.name)} — ${esc(g.name)}</div>`;
- s.terms.forEach(t=>{h+=`<div class="mm-term">${t.term===1?"الترم الأول":"الترم الثاني"}</div>`;
+ s.terms.forEach(t=>{h+=`<div class="mm-term">${t.term===1?"الفصل الأول":"الفصل الثاني"}</div>`;
   t.units.forEach(u=>{h+=`<div class="mm-unit"><b>📦 ${esc(u.title)}</b>
    <button class="btn ghost small" onclick="goUnit('${g.id}','${s.id}',${t.term},'${attrId(u.id)}')">اختبار الوحدة</button></div>`;
    u.lessons.forEach(l=>{const objs=Array.isArray(l.objectives)?l.objectives[0]:"";
@@ -236871,7 +236878,7 @@ function openReminder(){const r=lsGet("agReminder",{time:"18:00",on:false});
  screenShell("⏰ تذكير بالمذاكرة",`
  <section class="qcard"><p style="margin:0 0 12px;color:#6f6157;font-size:13.5px;line-height:1.8">
  حدد وقتًا يوميًا للمذاكرة. <b>بصراحة:</b> يظهر التذكير عند فتح التطبيق في وقته أو بعده،
- وإشعار الجهاز يعمل فقط إن سماح نظامك به والتطبيق مفتوح أو في الخلفية القريبة.</p>
+ وإشعار الجهاز يعمل فقط إن سمح نظامك بذلك والتطبيق مفتوح أو في الخلفية القريبة.</p>
  <input class="search" id="remTime" type="time" value="${esc(r.time||"18:00")}" style="text-align:center">
  <div style="height:12px"></div><div class="row">
  <button class="btn primary" style="flex:1" onclick="saveReminder(true)">تفعيل التذكير</button>
@@ -237165,7 +237172,7 @@ function openTab(tab){
   <p style="font-size:12.5px;color:#7d6d60;line-height:1.8;margin:0 4px 10px">اختر أسلوبًا ويُطبق على أي اختبار تبدأه بعد ذلك، من درس أو وحدة أو بنك الامتحانات. الأسئلة نفسها، وطريقة عرضها تتغير.</p>
   <div class="stylegrid" id="styleGrid">${QSTYLES.map(([id,t,d])=>`<button class="${qStyle()===id?"on":""}" onclick="setQStyle('${id}')"><b>${t}</b><span>${d}</span></button>`).join("")}</div>
   <h3 class="sec">طريقة الاختبار</h3><div class="grid compact">
-  ${featCard("🙈",hideOpts()?"إظهار الاختيارات":"إخفاء الاختيارات","فكّر قبل ما تشوف","toggleHideOpts()")}
+  ${featCard("🙈",hideOpts()?"إظهار الاختيارات":"إخفاء الاختيارات","فكّر قبل الإظهار","toggleHideOpts()")}
   ${featCard("🔀","خلط الاختيارات","مكان الإجابة يتغير كل مرة","alert('خلط الاختيارات يعمل دائمًا في كل اختبار.')")}
   </div>`);
  if(tab==="tools")return winShell(tab,"🧰 أدواتي","أدوات مذاكرة سريعة بجانب اختبارات الدروس.",`
@@ -237394,7 +237401,7 @@ function resumeDraft(){const d=lsGet("agQuizDraft",null);if(!d)return;
  state.mode=d.mode||"train";state.secPerQ=d.secPerQ||60;state.selected=new Set();
  state.quiz={title:d.title,qs:d.qs,i:d.i||0,answers:d.answers||{},locked:d.locked||{},
   hints:d.hints||0,startedAt:Date.now(),durationSec:d.remain||0,finished:false,recorded:false};
- state.screen="quiz";startTimer();renderQuiz();toast("أكمل من حيث وقفت ✔")}
+ state.screen="quiz";startTimer();renderQuiz();toast("أكمل من حيث توقفت ✔")}
 /* مفضلة وآخر ما فتحته */
 function favs(){return lsGet("agFavLessons",[])}
 function favKey(f){return [f.gradeId,f.subjectId,f.term,f.lessonId].join("|")}
@@ -237418,10 +237425,10 @@ function openRecent(i){const r=lsGet("agRecent",[])[i];if(!r)return;
  else if(r.type==="tab")openTab(r.tab)}
 function lessonRowHTML(f,action){
  return `<div class="plan" data-term="${f.term||1}" data-search="${esc(normAr(f.title+" "+(f.subjectName||"")))}">
- <div class="what"><b>${esc(f.title)}</b><small>${esc(f.subjectName||"")} — ${esc(f.gradeName||"")} • ${f.term===2?"الترم الثاني":"الترم الأول"}</small></div>
+ <div class="what"><b>${esc(f.title)}</b><small>${esc(f.subjectName||"")} — ${esc(f.gradeName||"")} • ${f.term===2?"الفصل الثاني":"الفصل الأول"}</small></div>
  <button class="btn primary small" onclick="${action}">ابدأ</button></div>`}
 function termFilterHTML(id){return `<div class="chips" style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0">
- ${[["0","الكل"],["1","الترم الأول"],["2","الترم الثاني"]].map(([v,t],i)=>
+ ${[["0","الكل"],["1","الفصل الأول"],["2","الفصل الثاني"]].map(([v,t],i)=>
  `<button class="chip ${i?"":"on"}" onclick="filterByTerm(this,'${id}',${v})">${t}</button>`).join("")}</div>`}
 function filterByTerm(btn,id,term){btn.parentElement.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));
  btn.classList.add("on");
@@ -237438,7 +237445,7 @@ function openSettings(){curTab="account";state.screen="window";setDir(false);nav
   ["👤","صفّي — دخول سريع","اختر صفك ليظهر زر دخول سريع في الرئيسية",
    `<select class="search" style="width:150px;flex:none" onchange="setPref('agMyGrade',this.value);openSettings()">
     <option value="">اختر الصف</option>${DATA.grades.map(g=>`<option value="${g.id}" ${g.id===myGrade?"selected":""}>${esc(g.name)}</option>`).join("")}</select>`,"حسابي"],
-  ["🧒","أزرار كبيرة للصغيرين","تلقائي لأولى وثانية وثالثة ابتدائي",
+  ["🧒","أزرار كبيرة للصغار","تلقائي للصفوف الابتدائية الثلاثة الأولى",
    `<button class="tgl ${bk!=="off"?"on":""}" onclick="cycleBigKids()">${bk==="auto"?"تلقائي":bk==="on"?"مفعّل":"موقوف"}</button>`,"تسهيلية"],
   ["🧩","وضع بسيط","نوافذ أقل وأزرار أكبر وبلا زحمة",tglBtn("agSimple"),"تسهيلية"],
   ["🔊","تعليمات صوتية","يقرأ إرشادًا قصيرًا عند فتح النوافذ",tglBtn("agVoiceGuide"),"تسهيلية"],
@@ -237510,7 +237517,7 @@ home=function(){_home27();applyPrefs();
  if(myG)q+=`<button class="card" data-cat="دخول سريع" onclick="openGrade('${myG.id}')"><span class="ic">🎒</span><b>صفّي: ${esc(myG.name)}</b><span>دخول سريع لصفك</span></button>`;
  else q+=`<button class="card" data-cat="دخول سريع" onclick="openSettings()"><span class="ic">🎒</span><b>اختر صفك</b><span>لدخول سريع كل مرة</span></button>`;
  if(draft)q+=`<button class="card" data-cat="دخول سريع" onclick="resumeDraft()"><span class="ic">▶️</span><b>أكمل الاختبار</b><span>${esc(draft.title)} — سؤال ${(draft.i||0)+1} من ${draft.qs.length}</span></button>`;
- else if(place&&place.screen&&place.screen!=="home")q+=`<button class="card" data-cat="دخول سريع" onclick="resumePlace()"><span class="ic">▶️</span><b>أكمل من حيث وقفت</b><span>${esc(placeDesc(place))}</span></button>`;
+ else if(place&&place.screen&&place.screen!=="home")q+=`<button class="card" data-cat="دخول سريع" onclick="resumePlace()"><span class="ic">▶️</span><b>أكمل من حيث توقفت</b><span>${esc(placeDesc(place))}</span></button>`;
  if(last)q+=`<button class="card" data-cat="دخول سريع" onclick="goLesson('${attrId(last.gradeId)}','${attrId(last.subjectId)}',${last.term},'${attrId(last.lessonId)}')"><span class="ic">📘</span><b>آخر درس</b><span>${esc(last.title)} — ${esc(last.subjectName)}</span></button>`;
  q+=`<button class="card" data-cat="دخول سريع" onclick="openTab('progress')"><span class="ic">⭐</span><b>المفضلة</b><span>${favs().length} درسًا محفوظًا</span></button></div>`;
  if(hero)hero.insertAdjacentHTML("afterend",q);
@@ -237575,7 +237582,7 @@ openGrade=function(id){_openGrade27(id);applyPrefs();
   return"أخرى"});
  makeCollapsible();lazyImgs();savePlace();
  guide(g.name+". اختر المادة.")};
-/* المادة: مفضلة + أضعف أولًا + فرز بالترم + تدريب حر + عدد مختار */
+/* المادة: مفضلة + أضعف أولًا + فرز بالفصل + تدريب حر + عدد مختار */
 let lessonChip="all",lessonQ="",bothTerms=false;
 function annotateLessons(scope,term){
  const g=state.grade,s=state.subject,w=weakLessonIds();
@@ -237632,15 +237639,15 @@ function toggleBothTerms(btn){bothTerms=!bothTerms;btn.classList.toggle("on",bot
  const t=s.terms.find(x=>x.term===other);
  if(!t||!t.units.some(u=>u.lessons.length)){
   $("#view").insertAdjacentHTML("beforeend",
-   `<section class="unit otherterm"><h4>${other===1?"الترم الأول":"الترم الثاني"}</h4>
-   <p>لا دروس في هذا الترم بعد — ستظهر هنا عند إضافتها.</p></section>`);
+   `<section class="unit otherterm"><h4>${other===1?"الفصل الأول":"الفصل الثاني"}</h4>
+   <p>لا دروس في هذا الفصل بعد — ستظهر هنا عند إضافتها.</p></section>`);
   return}
- let h=`<h3 class="sec otherterm">${ltr?(other===1?"First term":"Second term"):(other===1?"الترم الأول":"الترم الثاني")}</h3>`;
+ let h=`<h3 class="sec otherterm">${ltr?(other===1?"First term":"Second term"):(other===1?"الفصل الأول":"الفصل الثاني")}</h3>`;
  t.units.forEach(u=>{h+=`<section class="unit otherterm"><h4>${esc(u.title)}</h4>
   <p>${u.lessons.length} ${ltr?"lessons":"دروس"}</p>`;
   u.lessons.forEach(l=>{h+=`<div class="lesson" data-lesson-id="${attrId(l.id)}">
    <label onclick="startLessonTerm(${other},'${attrId(l.id)}')">${esc(l.title)}
-   <small>${l.questions.length} ${ltr?"questions":"أسئلة"} • ${other===1?(ltr?"First term":"الترم الأول"):(ltr?"Second term":"الترم الثاني")}</small></label>
+   <small>${l.questions.length} ${ltr?"questions":"أسئلة"} • ${other===1?(ltr?"First term":"الفصل الأول"):(ltr?"Second term":"الفصل الثاني")}</small></label>
    <button class="btn primary small" onclick="startLessonTerm(${other},'${attrId(l.id)}')">${ltr?"Start":"ابدأ"}</button></div>`});
   h+="</section>"});
  $("#view").insertAdjacentHTML("beforeend",h);
@@ -237679,7 +237686,7 @@ renderSubject=function(){_renderSubject27();applyPrefs();
    :[["all","الكل"],["weak","الأضعف أولًا"],["new","لم تبدأ بعد"],["fav","المفضلة"]];
   bar.innerHTML=chips.map(([id,t],i)=>
    `<button class="chip ${i?"":"on"}" onclick="setLessonChip('${id}',this)">${t}</button>`).join("")
-   +`<button class="chip" onclick="toggleBothTerms(this)">${ltr?"Both terms":"الترمان معًا"}</button>`;
+   +`<button class="chip" onclick="toggleBothTerms(this)">${ltr?"Both terms":"الفصلان معًا"}</button>`;
   q.after(bar)}
  lessonChip="all";lessonQ="";bothTerms=false;
  annotateLessons($("#view"),state.term);
@@ -237770,7 +237777,7 @@ renderQuiz=function(){_renderQuiz27();const z=state.quiz;if(!z)return;
 function openReview(){const z=state.quiz,ltr=!!state.subject.ltr;stopQTimer();
  const un=z.qs.filter((q,i)=>z.answers[i]===undefined).length;
  let h=`<div class="winhead"><h2>${ltr?"Review before submitting":"مراجعة قبل التسليم"}</h2>
- <p>${un?(ltr?un+" unanswered question(s). Tap any question to go back.":"عندك "+un+" سؤال بلا إجابة. اضغط أي سؤال للرجوع إليه.")
+ <p>${un?(ltr?un+" unanswered question(s). Tap any question to go back.":"لديك "+un+" سؤال بلا إجابة. اضغط أي سؤال للرجوع إليه.")
   :(ltr?"All questions answered.":"أجبت عن كل الأسئلة.")}</p></div>`;
  z.qs.forEach((q,i)=>{const done=z.answers[i]!==undefined;
   h+=`<button class="revrow ${done?"":"un"}" onclick="jumpToQ(${i})">
@@ -237838,16 +237845,16 @@ function explainMistake(i){const z=state.quiz,q=z.qs[i],ltr=!!state.subject.ltr;
  const sum=lesson&&lesson.summary?String(Array.isArray(lesson.summary)
   ?lesson.summary.join(" "):lesson.summary).slice(0,260):"";
  $("#modal").innerHTML=`<div class="modal"><div class="sheet doc">
- <h3 style="margin-top:0">🤖 ${ltr?"Let's see the mistake":"تعال نشوف الغلطة"}</h3>
+ <h3 style="margin-top:0">🤖 ${ltr?"Let's see the mistake":"لننظر إلى الخطأ"}</h3>
  <div class="sum"><b>${ltr?"Question:":"السؤال:"}</b> ${fmt(q.q)}
 
 <b>${ltr?"You chose:":"اخترت:"}</b> ${z.answers[i]===undefined?"—":fmt(q.o[z.answers[i]])}
 <b>${ltr?"Correct:":"الصحيحة:"}</b> ${fmt(q.o[q.a])}
-${q.w?"\n<b>"+(ltr?"Why:":"ليه؟")+"</b> "+fmt(q.w):""}
+${q.w?"\n<b>"+(ltr?"Why:":"لماذا؟")+"</b> "+fmt(q.w):""}
 ${sum?"\n<b>"+(ltr?"From the lesson summary:":"من ملخص الدرس:")+"</b> "+esc(sum):""}
 
 ${ltr?"Tip: reread the lesson summary, then retry the mistakes only."
- :"نصيحة: اقرأ ملخص الدرس، ثم أعد الأخطاء بس حتى تثبت."}</div>
+ :"نصيحة: اقرأ ملخص الدرس، ثم أعد الأخطاء فقط حتى تثبت."}</div>
  <div class="row" style="margin-top:14px">
  <button class="btn primary" style="flex:1" onclick="closeModal();startMistakesOnly()">${ltr?"Retry mistakes":"إعادة الأخطاء بس"}</button>
  <button class="btn ghost" style="flex:1" onclick="closeModal()">${ltr?"Close":"إغلاق"}</button>
@@ -237984,7 +237991,7 @@ function makeFriendChallenge(){const{g,s}=fxPick("fcGrade","fcSubj");
   seed:Math.floor(Math.random()*1e9)};
  const code=btoa(unescape(encodeURIComponent(JSON.stringify(spec))));
  document.getElementById("fcCode").value=code;
- copyText(code,"تم نسخ رمز التحدي — ابعته لصديقك، وابدأ اللعب الآن.");
+ copyText(code,"تم نسخ رمز التحدي — أرسله إلى صديقك، وابدأ اللعب الآن.");
  setTimeout(()=>playFriendSpec(spec),900)}
 function joinFriendChallenge(){const m=document.getElementById("fcMsg");
  try{const spec=JSON.parse(decodeURIComponent(escape(
@@ -238039,7 +238046,7 @@ window.__deviceBack=function(){
  if($("#modal").innerHTML)return _back27();
  if(state.screen==="home"){
   $("#modal").innerHTML=`<div class="modal"><div class="sheet"><div class="ring">👋</div>
-  <h3>الخروج من التطبيق؟</h3><p>تقدمك ومكانك محفوظان، وستكمل من حيث وقفت.</p>
+  <h3>الخروج من التطبيق؟</h3><p>تقدمك ومكانك محفوظان، وستكمل من حيث توقفت.</p>
   <div class="row"><button class="btn primary" style="flex:1" onclick="closeModal()">بقاء</button>
   <button class="btn ghost" style="flex:1" onclick="confirmExitApp()">خروج</button></div>
   </div></div>`;return "handled"}
@@ -238287,7 +238294,7 @@ function organizeHome33(){
  let cta=`<button class="btn primary" onclick="document.querySelector('.stagecard')?.scrollIntoView({behavior:'smooth',block:'center'})">اختر مرحلتك</button>`;
  let resumeBar="";
  if(draft){
-  title="أكمل من حيث وقفت";
+  title="أكمل من حيث توقفت";
   desc=draft.title;
   const cur=(draft.i||0)+1,total=draft.qs.length,pct=Math.round(cur/total*100);
   resumeBar=`<div class="orgresume"><b>السؤال ${cur} من ${total}</b><span class="track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="تقدم الاختبار"><i style="width:${pct}%"></i></span><span>متبقي ${total-cur}</span><span class="pct">${pct}%</span></div>`;
@@ -238400,11 +238407,11 @@ function organizeSubject33(){
  guide.className="orgguide";
  guide.innerHTML=`${svgIcon("compass")}<span><b>${ltr?"Learning route":"مسار التعلم"}: ${esc(s.name)}</b>
   <span>${ltr?`${lessons.length} lessons • ${questions} questions • ${label}. Choose the term, learning mode, then a lesson or unit.`:
-  `${lessons.length} درسًا • ${questions} سؤالًا • ${label}. اختر الترم وطريقة التعلم، ثم درسًا أو وحدة أو مجموعة دروس.`}</span></span>`;
+  `${lessons.length} درسًا • ${questions} سؤالًا • ${label}. اختر الفصل وطريقة التعلم، ثم درسًا أو وحدة أو مجموعة دروس.`}</span></span>`;
  if(hero)hero.after(guide);
  const segs=[...v.querySelectorAll(":scope > .seg, :scope > .row .seg")];
  const labels=ltr?[["1","Term","First or second"],["2","Learning mode","Practice or exam"],["3","Questions","Count and time"]]
-  :[["1","الترم","الأول أو الثاني"],["2","طريقة التعلم","تدريب أو اختبار وعدد الأسئلة"],["3","الأسئلة","العدد والزمن"]];
+  :[["1","الفصل","الأول أو الثاني"],["2","طريقة التعلم","تدريب أو اختبار وعدد الأسئلة"],["3","الأسئلة","العدد والزمن"]];
  segs.slice(0,3).forEach((seg,i)=>{
   const anchor=seg.closest(".row")||seg;
   if(anchor.previousElementSibling?.classList.contains("setuptitle"))return;
@@ -238758,22 +238765,22 @@ function renderExamNight(){
   "استمع لشرح أضعف 3 دروس وراجع أهم نقاطها",
   "اختبار سريع 20 سؤالًا بمؤقت دون مقاطعة",
   "راجع أخطاء الاختبار السريع وسبب كل خطأ",
-  "مرّ على ملخصات باقي دروس الترم سريعًا",
+  "مرّ على ملخصات باقي دروس الفصل سريعًا",
   "جهّز أدواتك ونم مبكرًا — لا دروس جديدة الليلة"];
  let h=`<section class="qcard"><p style="margin:0 0 12px;color:#6f6157;font-size:13.5px;line-height:1.8">
   مراجعة مركزة لليلة الامتحان في <b>${esc(s.name)}</b> — ${esc(g.name)}،
-  ${term===1?"الترم الأول":"الترم الثاني"}: ${lessons.length} درسًا من المنهج.
+  ${term===1?"الفصل الأول":"الفصل الثاني"}: ${lessons.length} درسًا من المنهج.
   الأولوية لأضعف دروسك من محاولاتك الفعلية، ثم اختبار سريع، ثم الملخصات.</p>
   <label style="font-size:13px;font-weight:700">الصف</label><div style="height:6px"></div>
   ${gradeSelect("enGrade",g.id)}
   <div style="height:10px"></div><label style="font-size:13px;font-weight:700">المادة</label><div style="height:6px"></div>
   <select class="search" id="enSubj">${g.subjects.map((x,i)=>`<option value="${i}" ${x.id===s.id?"selected":""}>${esc(x.name)}</option>`).join("")}</select>
   <div style="height:10px"></div><div class="seg" id="enTerm">
-  <button class="${term===1?"on":""}" data-v="1" onclick="segPick(this)">الترم الأول</button>
-  <button class="${term===2?"on":""}" data-v="2" onclick="segPick(this)">الترم الثاني</button></div>
+  <button class="${term===1?"on":""}" data-v="1" onclick="segPick(this)">الفصل الأول</button>
+  <button class="${term===2?"on":""}" data-v="2" onclick="segPick(this)">الفصل الثاني</button></div>
   <div style="height:12px"></div>
   <button class="btn primary" style="width:100%" onclick="enPick35()">اعرض خطة الليلة</button></section>`;
- if(!lessons.length)h+=`<p class="fempty">لا دروس منهج في هذا الترم بعد.</p>`;
+ if(!lessons.length)h+=`<p class="fempty">لا دروس منهج في هذا الفصل بعد.</p>`;
  else{
   h+=`<h3 class="sec">خطة الليلة</h3><section class="unit">`+
    planItems.map((t,i)=>`<label class="enrow enplan" style="cursor:pointer">
@@ -238789,10 +238796,10 @@ function renderExamNight(){
    </div>`).join("")+`</section>`;
   h+=`<h3 class="sec">اختبار سريع شامل</h3><section class="qcard">
    <p style="margin:0 0 12px;color:#6f6157;font-size:13.5px;line-height:1.8">
-   أسئلة مخلوطة من كل دروس الترم بمؤقت دقيقة للسؤال، كمحاكاة أخيرة قبل النوم.</p>
+   أسئلة مخلوطة من كل دروس الفصل بمؤقت دقيقة للسؤال، كمحاكاة أخيرة قبل النوم.</p>
    <div class="row"><button class="btn gold" style="flex:1" onclick="startExamNightTest35(20)">20 سؤالًا</button>
    <button class="btn primary" style="flex:1" onclick="startExamNightTest35(30)">30 سؤالًا</button></div></section>`;
-  h+=`<h3 class="sec">ملخصات الترم كلها</h3><section class="unit">`+
+  h+=`<h3 class="sec">ملخصات الفصل كلها</h3><section class="unit">`+
    lessons.map(l=>`<details class="ensum"><summary>${esc(l.title)}</summary>
     <div class="sum">${esc(Array.isArray(l.summary)?l.summary.join("\n\n"):String(l.summary||""))}</div>
     <div class="voicebar">
@@ -239048,7 +239055,7 @@ function homeSearchIndex(){
    idx.push({kind:"subject",title:sub.name,sub:g.name,icon:EMOJI_ICON[sub.icon]||"book",
     gid:g.id,sid:sub.id,hay:normAr(sub.name+" "+g.name+" "+g.stage)});
    (sub.terms||[]).forEach(t=>{(t.units||[]).forEach(u=>{(u.lessons||[]).forEach(l=>{
-    idx.push({kind:"lesson",title:l.title,sub:g.name+" • "+sub.name+" • الترم "+(t.term===2?"الثاني":"الأول"),
+    idx.push({kind:"lesson",title:l.title,sub:g.name+" • "+sub.name+" • الفصل "+(t.term===2?"الثاني":"الأول"),
      icon:"pen",gid:g.id,sid:sub.id,term:t.term||1,lid:l.id,
      hay:normAr(l.title+" "+(u.title||"")+" "+sub.name+" "+g.name)});
    })})});
@@ -239146,7 +239153,7 @@ addGear();applyPrefs();
 home();
 
 /* ===== تحديث OTA داخل التطبيق بلا تثبيت ولا صلاحيات ===== */
-var OTA_VERSION=60;var APP_VERSION="3.30";
+var OTA_VERSION=61;var APP_VERSION="3.31";
 var OTA_MANIFEST="https://dataa7.github.io/prep3-models-update/all-grades/manifest.json";
 var _otaPending=null;
 function otaMsg(t){var e=document.getElementById("otaText");if(e)e.textContent=t;}
@@ -239203,7 +239210,7 @@ function showWhatsNew(){
  var k="allGrades_seen_new_"+OTA_VERSION;
  try{if(localStorage.getItem(k))return;localStorage.setItem(k,"1");}catch(e){return;}
  document.getElementById("otaTitle").textContent="ما الجديد في "+APP_VERSION;
- otaMsg("أيقونات لكل صف، وبحث متطور، وأزرار أرفع، وخلفية أفتح شوية.");
+ otaMsg("ألوان البطاقات متناسقة مع الكريمي والعنابي والذهبي، وبطاقات الإعدادات أرفع، واللغة فصحى خفيفة.");
  document.getElementById("otaGo").disabled=true;
  document.getElementById("otaBar").style.display="block";}
 document.getElementById("verBadge").textContent=APP_VERSION;
