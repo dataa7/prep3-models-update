@@ -677,6 +677,23 @@ body.bigkids .btn{min-height:44px}
 #otaBar .row{gap:7px}
 #otaClose{position:absolute;top:6px;inset-inline-end:8px;border:0;background:none;font-size:15px;color:var(--mut2);cursor:pointer;padding:2px 6px}
 #verBadge{font-size:10.5px;color:var(--mut2);white-space:nowrap}
+
+/* v3.9: هيدر آمن تحت النوتش وفوتر كامل لآخر الشاشة بلا فراغ طاير */
+:root{--safe-top:max(env(safe-area-inset-top,0px),48px);--safe-bottom:max(env(safe-area-inset-bottom,0px),14px);--footer-h:54px}
+html,body{margin:0;padding:0}
+header{position:sticky;top:0;margin:0;padding-top:calc(var(--safe-top) + 6px);padding-bottom:6px}
+body.quizfocus main{padding-top:calc(var(--safe-top) + 10px)}
+main{padding-bottom:calc(var(--safe-bottom) + var(--footer-h) + 66px)}
+#footerbar{position:fixed;left:0;right:0;bottom:0;margin:0;width:100%;border-radius:0;padding:3px 6px calc(var(--safe-bottom) + 3px);background:#fff}
+#footerbar .fin{width:100%;max-width:760px;margin:0 auto}
+.nav{bottom:calc(var(--safe-bottom) + var(--footer-h))}
+body.nofooter .nav{bottom:0}
+#otaBar{inset-inline:0;bottom:calc(var(--safe-bottom) + var(--footer-h));margin:0;border-inline:0;border-bottom:0;border-radius:16px 16px 0 0}
+#toast{bottom:calc(var(--safe-bottom) + var(--footer-h) + 66px)}
+.imgov>.btn{top:calc(var(--safe-top) + 14px)}
+
+/* v3.10: مبدل المراحل ثابت في مكانه ولا يقفز لأعلى الشاشة */
+.stageswitch{position:sticky;top:calc(var(--safe-top) + 66px);z-index:15;background:rgba(246,239,228,.97);box-shadow:0 4px 14px rgba(74,8,23,.08)}
 </style></head>
 <body>
 <header><div class="logo">🎓</div><div><h1 id="appTitle">اختبارات المراحل التعليمية</h1><p id="appSub">من أولى ابتدائي إلى ثالثة ثانوي</p></div><span id="verBadge"></span><button id="otaBtn" aria-label="فحص التحديثات" title="فحص التحديثات" onclick="checkOta(true)">↻</button></header>
@@ -1788,7 +1805,7 @@ let DATA={
               "باب"
              ],
              "a": 1,
-             "w": "من درس «كلمات من حولي» نعرف أن الصواب هو «قلم»؛ فهي الإجابة المطابقة للسؤال دون بقية البدائل مثل «نور»."
+             "w": "«قلم» هي الصواب في درس «كلمات من حولي» بمادة اللغة العربية، بينما «نور» بديل خاطئ لا يحقق المطلوب."
             },
             {
              "q": "جمع كلمة «كتاب»:",
@@ -2701,7 +2718,7 @@ let DATA={
               "6"
              ],
              "a": 0,
-             "w": "إجابة سؤال «كم وجهًا للمكعب تقريبًا نراه في الرسم» هي «3» كما ورد في درس «الأشكال الهندسية»، أما «1» فليست الإجابة."
+             "w": "«3» هي الصواب في درس «الأشكال الهندسية» بمادة الرياضيات، بينما «1» بديل خاطئ لا يحقق المطلوب."
             },
             {
              "q": "الشكل الدائري يشبه:",
@@ -2753,7 +2770,7 @@ let DATA={
               "5"
              ],
              "a": 1,
-             "w": "إجابة سؤال «كم يومًا في الأسبوع» هي «7» كما ورد في درس «الأيام والساعة»، أما «10» فليست الإجابة."
+             "w": "«7» هي الصواب في درس «الأيام والساعة» بمادة الرياضيات، بينما «10» بديل خاطئ لا يحقق المطلوب."
             },
             {
              "q": "أول أيام الأسبوع الدراسي في مصر غالبًا:",
@@ -2783,7 +2800,7 @@ let DATA={
               "12"
              ],
              "a": 2,
-             "w": "«12» هي الصواب في درس «الأيام والساعة» بمادة الرياضيات، بينما «7» بديل خاطئ لا يحقق المطلوب."
+             "w": "من درس «الأيام والساعة» نعرف أن الصواب هو «12»؛ فهي الإجابة المطابقة للسؤال دون بقية البدائل مثل «7»."
             },
             {
              "q": "ننام في:",
@@ -2833,7 +2850,7 @@ let DATA={
               "12"
              ],
              "a": 1,
-             "w": "يُجاب عن هذا السؤال بـ«24» وفق ما تعلمناه في «الأيام والساعة»، ولا يصح اختيار «60»."
+             "w": "إجابة سؤال «كم ساعة في اليوم» هي «24» كما ورد في درس «الأيام والساعة»، أما «60» فليست الإجابة."
             },
             {
              "q": "نصف الساعة = كم دقيقة؟",
@@ -2843,7 +2860,7 @@ let DATA={
               "60"
              ],
              "a": 1,
-             "w": "إجابة سؤال «نصف الساعة = كم دقيقة» هي «30» كما ورد في درس «الأيام والساعة»، أما «15» فليست الإجابة."
+             "w": "من درس «الأيام والساعة» نعرف أن الصواب هو «30»؛ فهي الإجابة المطابقة للسؤال دون بقية البدائل مثل «15»."
             }
            ],
            "summary": "يتناول هذا الدرس «الأيام والساعة» ضمن الوحدة الثالثة: الأشكال والوقت في مادة الرياضيات. يقدّم أهم أفكار الدرس ومفاهيمه في صورة أسئلة اختيار من متعدد. يضم الدرس 10 سؤالًا، ولكل سؤال شرح يوضح سبب صحة الإجابة حتى يتعلم الطالب من خطئه ويثبّت المعلومة.",
@@ -3346,7 +3363,7 @@ let DATA={
               "10 جنيهات"
              ],
              "a": 2,
-             "w": "من درس «النقود» نعرف أن الصواب هو «10 جنيهات»؛ فهي الإجابة المطابقة للسؤال دون بقية البدائل مثل «متساويان»."
+             "w": "إجابة سؤال «أيهما أكبر: 10 جنيهات أم 5 جنيهات» هي «10 جنيهات» كما ورد في درس «النقود»، أما «متساويان» فليست الإجابة."
             },
             {
              "q": "5 + 5 جنيهات =",
@@ -3406,7 +3423,7 @@ let DATA={
               "8 جنيهات"
              ],
              "a": 0,
-             "w": "إجابة سؤال «أيهما أصغر: 3 أم 8 جنيهات» هي «3 جنيهات» كما ورد في درس «النقود»، أما «متساويان» فليست الإجابة."
+             "w": "يُجاب عن هذا السؤال بـ«3 جنيهات» وفق ما تعلمناه في «النقود»، ولا يصح اختيار «متساويان»."
             },
             {
              "q": "20 جنيهًا + 10 جنيهات =",
@@ -3468,7 +3485,7 @@ let DATA={
               "السنتيمتر"
              ],
              "a": 1,
-             "w": "«المتر» هي الصواب في درس «القياس» بمادة الرياضيات، بينما «متساويان» بديل خاطئ لا يحقق المطلوب."
+             "w": "إجابة سؤال «أيهما أطول: متر أم سنتيمتر» هي «المتر» كما ورد في درس «القياس»، أما «متساويان» فليست الإجابة."
             },
             {
              "q": "100 سنتيمتر =",
@@ -3478,7 +3495,7 @@ let DATA={
               "10 أمتار"
              ],
              "a": 1,
-             "w": "إجابة سؤال «100 سنتيمتر =» هي «متر واحد» كما ورد في درس «القياس»، أما «كيلومتر» فليست الإجابة."
+             "w": "يُجاب عن هذا السؤال بـ«متر واحد» وفق ما تعلمناه في «القياس»، ولا يصح اختيار «كيلومتر»."
             },
             {
              "q": "نقيس الوقت بـ:",
@@ -3508,7 +3525,7 @@ let DATA={
               "القطن"
              ],
              "a": 1,
-             "w": "يُجاب عن هذا السؤال بـ«متساويان» وفق ما تعلمناه في «القياس»، ولا يصح اختيار «الحديد»."
+             "w": "«متساويان» هي الصواب في درس «القياس» بمادة الرياضيات، بينما «الحديد» بديل خاطئ لا يحقق المطلوب."
             },
             {
              "q": "لتر يقيس:",
@@ -5350,7 +5367,7 @@ let DATA={
               "4"
              ],
              "a": 1,
-             "w": "من درس «الوضوء والصلاة» نعرف أن الصواب هو «2»؛ فهي الإجابة المطابقة للسؤال دون بقية البدائل مثل «3»."
+             "w": "إجابة سؤال «صلاة الفجر كم ركعة» هي «2» كما ورد في درس «الوضوء والصلاة»، أما «3» فليست الإجابة."
             },
             {
              "q": "صلاة الظهر كم ركعة؟",
@@ -5360,7 +5377,7 @@ let DATA={
               "3"
              ],
              "a": 1,
-             "w": "يُجاب عن هذا السؤال بـ«4» وفق ما تعلمناه في «الوضوء والصلاة»، ولا يصح اختيار «2»."
+             "w": "إجابة سؤال «صلاة الظهر كم ركعة» هي «4» كما ورد في درس «الوضوء والصلاة»، أما «2» فليست الإجابة."
             },
             {
              "q": "صلاة المغرب كم ركعة؟",
@@ -237768,14 +237785,33 @@ function iconify(root){
    el.insertAdjacentHTML("afterbegin",svgIcon(EMOJI_ICON[m[1]]||"book"))}});
 }
 /* صفي الحالي + مبدل المراحل في الرئيسية */
-function setMyGrade31(id){setPref("agMyGrade",id);home()}
-function setStage31(st){lsSet("agStageFilter",st);home()}
+function setMyGrade31(id){setPref("agMyGrade",id);const y=window.scrollY;home();requestAnimationFrame(()=>window.scrollTo(0,y))}
+function applyStage31(st){
+ const v=$("#view");if(!v)return;
+ v.querySelectorAll(".stageswitch button").forEach(b=>{
+  const on=b.dataset.stage===st;b.classList.toggle("on",on);b.setAttribute("aria-selected",on?"true":"false")});
+ v.querySelectorAll("h3.sec").forEach(h=>{
+  const grid=h.nextElementSibling;
+  const show=st==="all"||h.textContent.includes(st);
+  h.style.display=show?"":"none";
+  if(grid&&grid.classList.contains("grid"))grid.style.display=show?"":"none"});
+}
+function setStage31(st){
+ lsSet("agStageFilter",st);
+ const sw=document.querySelector(".stageswitch");
+ const topBefore=sw?sw.getBoundingClientRect().top:0;
+ applyStage31(st);
+ if(sw){
+  const topAfter=sw.getBoundingClientRect().top;
+  if(Math.abs(topAfter-topBefore)>1)window.scrollBy(0,topAfter-topBefore);
+ }
+}
 function enhanceHome31(){
  const v=$("#view"),hero=v.querySelector(".hero");if(!hero||v.querySelector(".mygrade"))return;
  const myG=gradeById(pref("agMyGrade",""));
  const stages=[...new Set(DATA.grades.map(g=>g.stage))];
  const cur=lsGet("agStageFilter","all");
- const panel=document.createElement("div");
+ const panel=document.createElement("div");panel.style.display="contents";
  panel.innerHTML=`<section class="mygrade"><span class="mgic">${svgIcon("backpack")}</span>
   <span class="mgt"><small>صفي الحالي</small><b>${myG?esc(myG.name):"اختر صفك للدخول السريع"}</b></span>
   <select aria-label="اختر صفي الحالي" onchange="setMyGrade31(this.value)">
@@ -237785,18 +237821,13 @@ function enhanceHome31(){
   ${myG?`<button class="btn primary small" onclick="openGrade('${myG.id}')">دخول</button>`:""}
  </section>
  <div class="stageswitch" role="tablist" aria-label="مبدل المراحل">
-  <button class="${cur==="all"?"on":""}" onclick="setStage31('all')">كل المراحل</button>
-  ${stages.map(st=>`<button class="${cur===st?"on":""}" onclick="setStage31('${st}')">${esc(st.replace("المرحلة ",""))}</button>`).join("")}
+  <button data-stage="all" aria-selected="${cur==="all"}" class="${cur==="all"?"on":""}" onclick="setStage31('all')">كل المراحل</button>
+  ${stages.map(st=>`<button data-stage="${esc(st)}" aria-selected="${cur===st}" class="${cur===st?"on":""}" onclick="setStage31('${st}')">${esc(st.replace("المرحلة ",""))}</button>`).join("")}
  </div>`;
  hero.after(panel);
  v.querySelectorAll(".quickgrid .card").forEach(c=>{if(/صفّي:|اختر صفك/.test(c.textContent))c.style.display="none"});
  const chips=v.querySelector(".filterbar .chips");if(chips)chips.style.display="none";
- if(cur!=="all"){
-  v.querySelectorAll("h3.sec").forEach(h=>{
-   const grid=h.nextElementSibling;
-   const show=h.textContent.includes(cur);
-   if(grid&&grid.classList.contains("grid")){h.style.display=show?"":"none";grid.style.display=show?"":"none"}});
- }
+ applyStage31(cur);
 }
 const _home31=home;
 home=function(){_home31();enhanceHome31();iconify()};
@@ -238434,7 +238465,7 @@ addGear();applyPrefs();
 home();
 
 /* ===== تحديث OTA داخل التطبيق بلا تثبيت ولا صلاحيات ===== */
-var OTA_VERSION=38;var APP_VERSION="3.8";
+var OTA_VERSION=40;var APP_VERSION="3.10";
 var OTA_MANIFEST="https://dataa7.github.io/prep3-models-update/all-grades/manifest.json";
 var _otaPending=null;
 function otaMsg(t){var e=document.getElementById("otaText");if(e)e.textContent=t;}
@@ -238488,7 +238519,7 @@ function showWhatsNew(){
  var k="allGrades_seen_new_"+OTA_VERSION;
  try{if(localStorage.getItem(k))return;localStorage.setItem(k,"1");}catch(e){return;}
  document.getElementById("otaTitle").textContent="ما الجديد في "+APP_VERSION;
- otaMsg("خط القاهرة في التطبيق كله • تنسيق كريمي وعنابي • نظام رفيع • تحديثات داخل التطبيق بلا تثبيت.");
+ otaMsg("مبدل المراحل ثابت في مكانه: اضغط كل المراحل أو أي مرحلة أو صف من غير ما الشاشة تقفز لفوق.");
  document.getElementById("otaGo").disabled=true;
  document.getElementById("otaBar").style.display="block";}
 document.getElementById("verBadge").textContent=APP_VERSION;
