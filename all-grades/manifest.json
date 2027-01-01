@@ -1,1 +1,1 @@
-{"version": 40, "name": "3.10", "ota": "https://dataa7.github.io/prep3-models-update/all-grades/ota-index.html", "notes": ["تحديث تجريبي لاختبار التحديثات", "مبدل المراحل ثابت في مكانه بلا قفز لأعلى الشاشة", "اضغط كل المراحل أو أي مرحلة أو صف في مكانك"]}
+{"version": 41, "name": "3.11", "ota": "https://dataa7.github.io/prep3-models-update/all-grades/ota-index.html", "notes": ["إصلاح فتح التحديثات داخل التطبيق", "مبدل المراحل ثابت في مكانه بلا قفز لأعلى الشاشة"]}
