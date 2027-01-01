@@ -1,1 +1,1 @@
-{"version": 42, "name": "3.12", "ota": "https://dataa7.github.io/prep3-models-update/all-grades/ota-index.html", "notes": ["فيكتور تعليمي خفيف محفور في الهيدر كله بما فيه جزء النوتش"]}
+{"version": 43, "name": "3.13", "ota": "https://dataa7.github.io/prep3-models-update/all-grades/ota-index.html", "notes": ["إصلاح ظهور فيكتور الهيدر وعدم تكرار طلب نفس التحديث وإزالة شريط الخطوات"]}
