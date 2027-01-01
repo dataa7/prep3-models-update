@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- OTA_VERSION=66 -->
+<!-- OTA_VERSION=67 -->
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>اختبارات المراحل التعليمية</title>
@@ -429,7 +429,7 @@ h3.sec:before{background:var(--brand);width:14px}
 .tgl{height:32px;border-radius:9999px;background:var(--surface);color:var(--mut)}
 .tgl.on{background:var(--brand);color:#fff}
 .colbtn,.favbtn{background:var(--surface);color:var(--brand);border-radius:8px}
-.favbtn.on{color:var(--warn)}
+.favbtn.on{color:var(--warn)}.favbtn.on svg{fill:currentColor}
 /* قوائم: دروس ووحدات وإعدادات وخطط ومراجعة */
 .unit,.qcard,.setrow,.lesson,.plan,.revrow,.stat,.ana,.printsheet,.mm-unit,.mm-node{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh)}
 .unit{padding:12px;margin:8px 0}.unit h4{font-size:14px;font-weight:600;color:var(--ink)}.unit p{font-size:12px;color:var(--mut2)}
@@ -237483,7 +237483,7 @@ function toggleFav(gradeId,subjectId,term,lessonId,title,subjectName,gradeName,b
  if(isFav(f)){list=list.filter(x=>favKey(x)!==favKey(f));toast("أُزيل من المفضلة")}
  else{list.unshift(f);toast("أُضيف للمفضلة ⭐")}
  lsSet("agFavLessons",list.slice(0,100));
- if(btn)btn.textContent=isFav(f)?"⭐":"☆";
+ if(btn){const on=isFav(f);btn.classList.toggle("on",on);btn.setAttribute("aria-pressed",on?"true":"false");btn.innerHTML=svgIcon("star")} 
  if(state.screen==="window"&&curTab==="progress")openTab("progress")}
 function pushRecent(r){let list=lsGet("agRecent",[]);
  const key=[r.type,r.gradeId||"",r.subjectId||"",r.term||"",r.lessonId||"",r.tab||""].join("|");
@@ -237674,7 +237674,7 @@ function annotateLessons(scope,term){
   if(!row.querySelector(".favbtn")){
    const f={gradeId:g.id,subjectId:s.id,term,lessonId};
    const star=document.createElement("button");star.className="favbtn";
-   star.textContent=isFav(f)?"⭐":"☆";star.setAttribute("aria-label","المفضلة");
+   star.textContent=isFav(f)?"⭐":"☆";star.classList.toggle("on",isFav(f));star.setAttribute("aria-label","المفضلة");star.setAttribute("aria-pressed",isFav(f)?"true":"false");
    star.onclick=()=>toggleFav(g.id,s.id,term,lessonId,title,s.name,g.name,star);
    row.appendChild(star)}})}
 function applyLessonFilter(){
@@ -239265,7 +239265,7 @@ addGear();applyPrefs();
 home();
 
 /* ===== تحديث OTA داخل التطبيق بلا تثبيت ولا صلاحيات ===== */
-var OTA_VERSION=66;var APP_VERSION="3.36";
+var OTA_VERSION=67;var APP_VERSION="3.37";
 var OTA_MANIFEST="https://dataa7.github.io/prep3-models-update/all-grades/manifest.json";
 var _otaPending=null;
 function otaMsg(t){var e=document.getElementById("otaText");if(e)e.textContent=t;}
@@ -239322,7 +239322,7 @@ function showWhatsNew(){
  var k="allGrades_seen_new_"+OTA_VERSION;
  try{if(localStorage.getItem(k))return;localStorage.setItem(k,"1");}catch(e){return;}
  document.getElementById("otaTitle").textContent="ما الجديد في "+APP_VERSION;
- otaMsg("شاشة المادة أروق: حُذف صف التصفية وصف البحث من بطاقة الإعداد.");
+ otaMsg("نجمة المفضلة تمتلئ عند الضغط عليها.");
  document.getElementById("otaGo").disabled=true;
  document.getElementById("otaBar").style.display="block";}
 document.getElementById("verBadge").textContent=APP_VERSION;
