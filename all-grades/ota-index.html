@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- OTA_VERSION=55 -->
+<!-- OTA_VERSION=56 -->
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>اختبارات المراحل التعليمية</title>
@@ -754,6 +754,39 @@ header .gearbtn.v315gear svg{width:20px;height:20px}
 @media(max-width:359px){
  #view.v315-home .orgcta .btn{font-size:10.5px;padding:0 2px}
  #view.v315-home .orgmetrics{gap:2px 9px;padding:5px 7px}
+}
+
+/* v3.26 تطوير بطاقات المراحل بتصميم جيمي (البديلان): صفّك الحالي مميز بالذهبي والنجمة، شرائح أرقام بأيقونات، مرحلتك الحالية أولًا — المحتوى الأوسط فقط */
+#view.v315-home .card.gradecard326{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:10px 11px;border-radius:15px;text-align:start}
+#view.v315-home .gradecard326 .ghead{display:flex;align-items:center;gap:8px;min-width:0}
+#view.v315-home .gradecard326 .ghead .ic{width:26px;height:26px;flex:none;border-radius:9px}
+#view.v315-home .gradecard326 .ghead .ic svg{width:16px;height:16px}
+#view.v315-home .gradecard326 .ghead b{font-size:12px;line-height:1.35;margin:0}
+#view.v315-home .gradecard326 .gchips{display:flex;flex-wrap:wrap;gap:4px}
+#view.v315-home .gradecard326 .gchip{display:inline-flex;align-items:center;gap:3px;background:#f9e9ec;color:#7a4453;border-radius:999px;padding:2px 7px;font-size:9.5px;font-weight:700;line-height:1.5;white-space:nowrap}
+#view.v315-home .gradecard326 .gchip svg{width:11px;height:11px;color:#6e0e25;flex:none}
+#view.v315-home .gradecard326 .mastery{align-self:flex-start;margin-top:0;padding:2px 9px;font-size:10px}
+#view.v315-home .grid .card.gradecard326:last-child:nth-child(odd){grid-column:auto}
+#view.v315-home .grid .card.gradecard326.mine326:last-child:nth-child(odd){grid-column:1/-1}
+#view.v315-home .gradecard326 .gcounts{font-size:10px;color:#8a7a6e;white-space:nowrap;line-height:1.5}
+#view.v315-home .card.gradecard326.mine326{grid-column:1/-1;background:linear-gradient(145deg,#fffaf0,#fdf3dc);border:1.5px solid #d9a441;padding:11px 13px;gap:7px;box-shadow:0 4px 14px rgba(176,125,43,.14)}
+#view.v315-home .mine326 .minebadge{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;background:#6e0e25;color:#fff;border-radius:999px;padding:2px 9px;font-size:10px;font-weight:800;line-height:1.5}
+#view.v315-home .mine326 .minebadge svg{width:12px;height:12px;color:#f0c75e;fill:#f0c75e}
+#view.v315-home .mine326 .ghead b{font-size:15px;color:#6e0e25}
+#view.v315-home .mine326 .gchip{background:#f7ecd2;color:#7c5a10;font-size:10.5px;padding:3px 9px}
+#view.v315-home .mine326 .gchip svg{color:#b07d2b;width:12px;height:12px}
+#view.v315-home .mine326 .gprog{display:flex;align-items:center;gap:8px}
+#view.v315-home .mine326 .gtrack{flex:1;height:6px;background:#f1e7d8;border-radius:99px;overflow:hidden}
+#view.v315-home .mine326 .gtrack i{display:block;height:100%;background:linear-gradient(90deg,#b07d2b,#d9a441);border-radius:99px}
+#view.v315-home .mine326 .gpct{font-size:10.5px;font-weight:800;color:#9a6a14;white-space:nowrap}
+#view.v315-home h3.sec .curstage{display:inline-flex;align-items:center;gap:3px;color:#b07d2b;font-size:11px;font-weight:800;white-space:nowrap}
+#view.v315-home h3.sec .curstage svg{width:13px;height:13px;color:#d9a441;fill:#d9a441}
+@media(max-width:359px){
+ #view.v315-home .gradecard326{padding:9px}
+ #view.v315-home .gradecard326 .ghead b{font-size:11.5px}
+ #view.v315-home .gradecard326 .gchip{font-size:9px;padding:2px 6px}
+ #view.v315-home .mine326 .ghead b{font-size:14px}
+ #view.v315-home .gradecard326 .gcounts{font-size:9px}
 }
 /* 07 صف */
 #view.v315-grade .orgguide{background:linear-gradient(90deg,#6e0e25,#b07d2b);border:0;color:#fff;border-radius:14px;padding:12px 14px}
@@ -238869,6 +238902,52 @@ openAnalysis=function(){_openAnalysis315();v315View("")};
 const _openContentUpdate315=openContentUpdate;
 openContentUpdate=function(){_openContentUpdate315();v315View("")};
 
+
+/* ===== v3.26 تطوير بطاقات المراحل بتصميم جيمي: صفّك الحالي أولًا ومميز، شرائح أرقام حقيقية ===== */
+SVG_PATHS.help='<circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5A2.6 2.6 0 1 1 12 12.6V14"/><circle cx="12" cy="17.2" r=".9" fill="currentColor" stroke="none"/>';
+function enhanceGradeCards326(){
+ const v=$("#view");if(!v||v.querySelector(".gradecard326"))return;
+ const myG=gradeById(pref("agMyGrade",""));
+ if(myG){
+  const heads=[...v.querySelectorAll("h3.sec")];
+  const mine=heads.find(h=>h.textContent.includes(myG.stage));
+  if(mine){
+   if(heads[0]&&mine!==heads[0]){const grid=mine.nextElementSibling;heads[0].before(mine);if(grid)mine.after(grid)}
+   if(!mine.querySelector(".curstage")){
+    const s=document.createElement("span");s.className="curstage";
+    s.innerHTML=svgIcon("star")+"(مرحلتك الحالية)";
+    const btn=mine.querySelector(".colbtn");if(btn)btn.before(s);else mine.appendChild(s);
+   }
+  }
+ }
+ v.querySelectorAll(".grid .card").forEach(card=>{
+  if(!(card.getAttribute("onclick")||"").includes("openGrade"))return;
+  const name=(card.querySelector("b")?.textContent||"").trim();
+  const g=DATA.grades.find(x=>x.name===name);if(!g)return;
+  const c=eduCounts33(g);
+  const attempts=history.filter(a=>a.gradeId===g.id);
+  const pct=attempts.length?Math.round(attempts.reduce((a,x)=>a+x.correct,0)/Math.max(1,attempts.reduce((a,x)=>a+x.total,0))*100):0;
+  const [cls,label]=mastery33(pct,attempts.length,false);
+  const ic=svgIcon(g.stage.includes("ابتد")?"sprout":g.stage.includes("إعد")?"cap":"trophy");
+  const mine=!!(myG&&g.id===myG.id);
+  card.classList.add("gradecard326");if(mine)card.classList.add("mine326");
+  card.setAttribute("aria-label",g.name+(mine?" — صفّك الحالي":""));
+  const chips=`<span class="gchips"><span class="gchip">${svgIcon("book")}${c.subjects} مواد</span><span class="gchip">${svgIcon("pen")}${c.lessons} درسًا</span><span class="gchip">${svgIcon("help")}${c.questions} سؤالًا</span></span>`;
+  const head=`<span class="ghead"><span class="ic">${ic}</span><b>${esc(g.name)}</b></span>`;
+  if(mine){
+   card.innerHTML=`<span class="minebadge">${svgIcon("star")}صفّك الحالي</span>${head}${chips}`+
+    (attempts.length
+     ?`<span class="gprog"><span class="gtrack" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="مستواك الحالي"><i style="width:${pct}%"></i></span><span class="gpct">مستواك ${pct}%</span></span><span class="mastery ${cls}">مستمر حاليًا</span>`
+     :`<span class="mastery ${cls}">${label}</span>`);
+   card.parentElement.prepend(card);
+  }else{
+   card.innerHTML=`${head}<span class="gcounts">${c.subjects} مواد • ${c.lessons} درسًا • ${c.questions} سؤالًا</span><span class="mastery ${cls}">${label}</span>`;
+  }
+ });
+}
+const _home326=home;
+home=function(){_home326();enhanceGradeCards326();iconify()};
+
 /* تهيئة */
 state.count=pref("agQCount",10);state.secPerQ=pref("agSecPerQ",60);
 addGear();applyPrefs();
@@ -238876,7 +238955,7 @@ addGear();applyPrefs();
 home();
 
 /* ===== تحديث OTA داخل التطبيق بلا تثبيت ولا صلاحيات ===== */
-var OTA_VERSION=55;var APP_VERSION="3.25";
+var OTA_VERSION=56;var APP_VERSION="3.26";
 var OTA_MANIFEST="https://dataa7.github.io/prep3-models-update/all-grades/manifest.json";
 var _otaPending=null;
 function otaMsg(t){var e=document.getElementById("otaText");if(e)e.textContent=t;}
