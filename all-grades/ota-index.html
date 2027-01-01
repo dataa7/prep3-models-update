@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- OTA_VERSION=57 -->
+<!-- OTA_VERSION=58 -->
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>اختبارات المراحل التعليمية</title>
@@ -1019,6 +1019,48 @@ body:not(.lowvision):not(.font130):not(.font115):not(.simple) #view.v315-home .g
 #view.v315-home .gradecard326:not(.mine326) .mastery{position:absolute;top:8px;inset-inline-end:9px}
 #view.v315-home .gradecard326:not(.mine326) .ghead{padding-inline-end:54px}
 #view.v315-home .gradecard326 .gcounts{overflow:visible;text-overflow:clip}
+/* v3.28 أيقونة لكل صف ولون هادئ لكل مرحلة */
+#view.v315-home .gradecard326 .ghead .ic svg{width:15px;height:15px}
+#view.v315-home .gradecard326.stagepri .ghead .ic{background:#e1f0e3;color:#2e7d4f}
+#view.v315-home .gradecard326.stageprep .ghead .ic{background:#e2ecf7;color:#2f5f8f}
+#view.v315-home .gradecard326.stagesec .ghead .ic{background:#f7ecd2;color:#9a6a14}
+#view.v315-home .gradecard326.mine326 .ghead .ic{background:#6e0e25;color:#f0c75e}
+/* v3.28 بحث الرئيسية المتطور: صفوف ومواد ودروس بنتائج مباشرة */
+.hsearchwrap{position:relative}
+.hsearchwrap .hsearchic{position:absolute;inset-inline-start:11px;top:50%;transform:translateY(-50%);color:#b07d2b;display:grid;place-items:center;pointer-events:none}
+.hsearchwrap .hsearchic svg{width:16px;height:16px}
+.hsearchwrap input.fsearch{padding-inline-start:34px;padding-inline-end:34px}
+.hsearchwrap .hclear{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:0;border-radius:50%;background:#f3e7d3;color:#6e0e25;font-size:13px;line-height:1;display:none;place-items:center;cursor:pointer}
+.hsearchwrap.hasq .hclear{display:grid}
+.hresults{background:#fff;border:1px solid #eee0cb;border-radius:14px;padding:6px;margin:8px 0 12px;box-shadow:0 6px 18px rgba(74,8,23,.07)}
+.hresults .hrhead{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 2px;font-size:11px;font-weight:800;color:#9a6a14}
+.hresults .hrgroup{font-size:10.5px;font-weight:800;color:#8a7a6e;padding:7px 8px 3px}
+.hresult{display:flex;align-items:center;gap:9px;width:100%;text-align:start;background:none;border:0;border-radius:10px;padding:7px 8px;cursor:pointer;font:inherit}
+.hresult:active,.hresult:hover{background:#faf3e6}
+.hresult .ic{width:30px;height:30px;flex:none;border-radius:9px;background:#f9e9ec;color:#6e0e25;display:grid;place-items:center}
+.hresult .ic svg{width:16px;height:16px}
+.hresult .hrt{flex:1;min-width:0}
+.hresult b{display:block;font-size:12.5px;line-height:1.4;color:#211713;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hresult small{display:block;font-size:10.5px;color:#8a7a6e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hresult .hrgo{flex:none;color:#b07d2b;font-size:15px}
+.hresults .hrempty{padding:12px 8px;text-align:center;font-size:12px;color:#7d6d60}
+/* v3.28 شاشة الصف: مقترح أصغر، بلا رجوع للصفوف، بطاقات مواد رفيعة */
+#view.v315-grade .orgnext{padding:8px 10px;gap:8px;margin-bottom:10px;border-radius:13px}
+#view.v315-grade .orgnext b{font-size:12px;line-height:1.35}
+#view.v315-grade .orgnext small{font-size:10.5px;line-height:1.5}
+#view.v315-grade .orgnext .btn{flex:none;width:auto;height:28px;min-height:28px;padding:0 14px;font-size:11.5px}
+#view.v315-grade .card.subjcard328{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:8px 9px;border-radius:13px;text-align:start;position:relative}
+#view.v315-grade .subjcard328 .ghead{display:flex;align-items:center;gap:6px;min-width:0;padding-inline-end:54px}
+#view.v315-grade .subjcard328 .ghead .ic{width:22px;height:22px;flex:none;border-radius:8px}
+#view.v315-grade .subjcard328 .ghead .ic svg{width:13px;height:13px}
+#view.v315-grade .subjcard328 .ghead b{font-size:11.5px;line-height:1.3;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view.v315-grade .subjcard328 .gcounts{font-size:9.5px;color:#8a7a6e;white-space:nowrap;line-height:1.5}
+#view.v315-grade .subjcard328 .mastery{position:absolute;top:8px;inset-inline-end:9px;margin:0;padding:1px 6px;font-size:9px;line-height:1.5}
+@media(max-width:359px){
+ #view.v315-grade .subjcard328{padding:7px 8px}
+ #view.v315-grade .subjcard328 .ghead b{font-size:11px}
+ #view.v315-grade .subjcard328 .gcounts{font-size:9px}
+}
 </style></head>
 <body>
 <header><svg class="headervec" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#8a4a52" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-10 92 Q110 72 210 88 T410 80" stroke="#b07d2b" stroke-dasharray="1 6" stroke-width="1.6"/><g><path d="M28 42c10-5 22-5 32 2v38c-10-7-22-7-32-2zM60 44c10-7 22-7 32-2v38c-10-5-22-5-32 2zM60 44v38"/><path d="M36 55c6-2 12-2 18 1M36 66c6-2 12-2 18 1M66 56c6-3 12-3 18-1M66 67c6-3 12-3 18-1"/></g><g transform="rotate(-14 42 20)"><rect x="22" y="14" width="42" height="11" rx="2"/><path d="M30 14v5M38 14v5M46 14v5M54 14v5"/></g><text x="102" y="58" font-size="15" fill="#8a4a52" stroke="none" font-style="italic">A+</text><g><path d="M150 26l34 13-34 13-34-13z"/><path d="M132 45v12c0 6 36 6 36 0V45M184 39v16"/><circle cx="184" cy="59" r="3" stroke="#b07d2b"/></g><text x="202" y="42" font-size="17" fill="#8a4a52" stroke="none" font-style="italic">π</text><path d="M196 22l2.2 5 5.3.6-4 3.6 1.1 5.2-4.6-2.7-4.6 2.7 1.1-5.2-4-3.6 5.3-.6z" fill="#b07d2b" stroke="none"/><g><path d="M238 52h10M241 52v14l-12 24c-2 4 1 8 6 8h16c5 0 8-4 6-8l-12-24V52"/><circle cx="240" cy="88" r="2.4"/><circle cx="248" cy="92" r="1.8"/><circle cx="244" cy="82" r="1.5"/></g><g><circle cx="286" cy="38" r="4"/><ellipse cx="286" cy="38" rx="24" ry="9"/><ellipse cx="286" cy="38" rx="24" ry="9" transform="rotate(60 286 38)"/><ellipse cx="286" cy="38" rx="24" ry="9" transform="rotate(120 286 38)"/></g><text x="322" y="40" font-size="15" fill="#8a4a52" stroke="none" font-style="italic">√x</text><g><circle cx="362" cy="44" r="21"/><ellipse cx="362" cy="44" rx="9" ry="21"/><path d="M341 44h42M345 32h34M345 56h34M362 65v8M350 73h24"/></g><path d="M386 66v22h22zM386 78h10v10" /><g transform="rotate(38 322 82)"><rect x="312" y="62" width="13" height="34"/><path d="M312 96l6.5 12L325 96M312 70h13"/></g><g><circle cx="176" cy="92" r="11"/><path d="M172 96l4-7 4 7M171 106h10M172 110h8M158 84l-4-3M194 84l4-3M176 76v-5"/></g><g><circle cx="96" cy="82" r="3.5"/><path d="M96 86L82 114M96 86l14 28"/></g><g><path d="M252 112a20 20 0 0 1 40 0zM272 92v20M258 98l6 8M286 98l-6 8"/></g><g><rect x="348" y="92" width="34" height="7" rx="3"/><rect x="352" y="102" width="34" height="7" rx="3"/><rect x="348" y="112" width="34" height="7" rx="3"/></g><path d="M70 104l1.8 4 4.2.5-3.1 2.9.8 4.1-3.7-2.1-3.7 2.1.8-4.1L64 108.5l4.2-.5z" fill="#b07d2b" stroke="none"/><circle cx="140" cy="108" r="2" fill="#8a4a52" stroke="none"/><circle cx="318" cy="104" r="2" fill="#8a4a52" stroke="none"/></svg><div class="logo">🎓</div><div><h1 id="appTitle">اختبارات المراحل التعليمية</h1><p id="appSub">من أولى ابتدائي إلى ثالثة ثانوي</p></div><button id="otaBtn" aria-label="فحص التحديثات" title="فحص التحديثات" onclick="checkOta(true)"><span class="ota-disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v5h-5"/><path d="M19.2 11a7.5 7.5 0 1 0 .7 4.2"/></svg><i></i></span><span id="verBadge"></span></button></header>
@@ -235806,7 +235848,7 @@ function home(){state.screen="home";setDir(false);nav("");
   DATA.grades.filter(g=>g.stage===st).forEach(g=>{
    const ready=g.status==="ready"||g.status==="ready-models";
    const done=progress[g.id]?.done||0;
-   h+=`<button class="card" onclick="openGrade('${g.id}')"><span class="ic">${g.stage.includes("ابتد")?"🌱":g.stage.includes("إعد")?"🚀":"🏆"}</span><b>${esc(g.name)}</b><span>${g.subjects.length} مواد</span>
+   h+=`<button class="card" onclick="openGrade('${g.id}')"><span class="ic">${svgIcon(gradeIconName(g))}</span><b>${esc(g.name)}</b><span>${g.subjects.length} مواد</span>
    <span class="pill ${ready?"ready":"soon"}">${g.status==="ready"?"جاهز للاختبار":g.status==="ready-models"?"جاهز: النماذج الاسترشادية":"قريبًا في مرحلته"}</span>
    ${done?`<div class="bar"><i style="width:${Math.min(100,done)}%"></i></div>`:""}</button>`});
   h+="</div>"});
@@ -237150,7 +237192,7 @@ home=function(){curTab="home";state.screen="home";setDir(false);nav("");
  stages.forEach(st=>{h+=`<h3 class="sec">${esc(st)}</h3><div class="grid">`;
   DATA.grades.filter(g=>g.stage===st).forEach(g=>{
    const done=progress[g.id]?.done||0;
-   h+=`<button class="card" onclick="openGrade('${g.id}')"><span class="ic">${g.stage.includes("ابتد")?"🌱":g.stage.includes("إعد")?"🚀":"🏆"}</span><b>${esc(g.name)}</b><span>${g.subjects.length} مواد</span>
+   h+=`<button class="card" onclick="openGrade('${g.id}')"><span class="ic">${svgIcon(gradeIconName(g))}</span><b>${esc(g.name)}</b><span>${g.subjects.length} مواد</span>
    <span class="pill ready">${g.status==="ready-models"?"جاهز: النماذج الاسترشادية":"جاهز للاختبار"}</span>
    ${done?`<div class="bar"><i style="width:${Math.min(100,done)}%"></i></div>`:""}</button>`});
   h+="</div>"});
@@ -238934,6 +238976,13 @@ const _openContentUpdate315=openContentUpdate;
 openContentUpdate=function(){_openContentUpdate315();v315View("")};
 
 
+/* ===== v3.28 أيقونات الصفوف: لكل صف أيقونة مناسبة لرحلته، ولكل مرحلة لونها ===== */
+const GRADE_ICONS={g1:"backpack",g2:"pen",g3:"book",g4:"calc",g5:"globe",g6:"compass",
+ g7:"flask",g8:"atom",g9:"target",g10:"library",g11:"rocket",g12:"cap"};
+SVG_PATHS.search='<circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/>';
+function gradeIconName(g){return GRADE_ICONS[g.id]||"book"}
+function gradeStageClass(g){return g.stage.includes("ابتد")?"stagepri":g.stage.includes("إعد")?"stageprep":"stagesec"}
+
 /* ===== v3.26 تطوير بطاقات المراحل بتصميم جيمي: صفّك الحالي أولًا ومميز، شرائح أرقام حقيقية ===== */
 SVG_PATHS.help='<circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5A2.6 2.6 0 1 1 12 12.6V14"/><circle cx="12" cy="17.2" r=".9" fill="currentColor" stroke="none"/>';
 function enhanceGradeCards326(){
@@ -238959,9 +239008,9 @@ function enhanceGradeCards326(){
   const attempts=history.filter(a=>a.gradeId===g.id);
   const pct=attempts.length?Math.round(attempts.reduce((a,x)=>a+x.correct,0)/Math.max(1,attempts.reduce((a,x)=>a+x.total,0))*100):0;
   const [cls,label]=mastery33(pct,attempts.length,false);
-  const ic=svgIcon(g.stage.includes("ابتد")?"sprout":g.stage.includes("إعد")?"cap":"trophy");
+  const ic=svgIcon(gradeIconName(g));
   const mine=!!(myG&&g.id===myG.id);
-  card.classList.add("gradecard326");if(mine)card.classList.add("mine326");
+  card.classList.add("gradecard326",gradeStageClass(g));if(mine)card.classList.add("mine326");
   card.setAttribute("aria-label",g.name+(mine?" — صفّك الحالي":""));
   const chips=`<span class="gchips"><span class="gchip">${svgIcon("book")}${c.subjects} مواد</span><span class="gchip">${svgIcon("pen")}${c.lessons} درسًا</span><span class="gchip">${svgIcon("help")}${c.questions} سؤالًا</span></span>`;
   const head=`<span class="ghead"><span class="ic">${ic}</span><b>${esc(g.name)}</b></span>`;
@@ -238977,8 +239026,108 @@ function enhanceGradeCards326(){
   }
  });
 }
+/* بحث الرئيسية المتطور: فهرس صفوف ومواد ودروس، والنتيجة توديك على طول */
+let _hIndex=null;
+function homeSearchIndex(){
+ if(_hIndex)return _hIndex;
+ const idx=[];
+ DATA.grades.forEach(g=>{
+  idx.push({kind:"grade",title:g.name,sub:g.stage,icon:gradeIconName(g),gid:g.id,
+   hay:normAr(g.name+" "+g.stage)});
+  g.subjects.forEach(sub=>{
+   idx.push({kind:"subject",title:sub.name,sub:g.name,icon:EMOJI_ICON[sub.icon]||"book",
+    gid:g.id,sid:sub.id,hay:normAr(sub.name+" "+g.name+" "+g.stage)});
+   (sub.terms||[]).forEach(t=>{(t.units||[]).forEach(u=>{(u.lessons||[]).forEach(l=>{
+    idx.push({kind:"lesson",title:l.title,sub:g.name+" • "+sub.name+" • الترم "+(t.term===2?"الثاني":"الأول"),
+     icon:"pen",gid:g.id,sid:sub.id,term:t.term||1,lid:l.id,
+     hay:normAr(l.title+" "+(u.title||"")+" "+sub.name+" "+g.name)});
+   })})});
+  });
+ });
+ _hIndex=idx;return idx;
+}
+function homeSearchGo(kind,gid,sid,term,lid){
+ if(kind==="grade")openGrade(gid);
+ else if(kind==="subject")goSubjectNav(gid,sid,1);
+ else goLesson(gid,sid,term,lid);
+}
+function enhanceHomeSearch328(){
+ const v=$("#view");if(!v)return;
+ const bar=v.querySelector(".filterbar");if(!bar||bar.dataset.hsearch)return;
+ const old=bar.querySelector(".fsearch");if(!old)return;
+ bar.dataset.hsearch="1";
+ const wrap=document.createElement("div");wrap.className="hsearchwrap";
+ const input=old.cloneNode(false);
+ input.value="";input.placeholder="ابحث عن صف أو مادة أو درس…";
+ input.setAttribute("aria-label","ابحث عن صف أو مادة أو درس");
+ input.setAttribute("autocomplete","off");input.setAttribute("enterkeyhint","search");
+ wrap.innerHTML=`<span class="hsearchic">${svgIcon("search")}</span>`;
+ wrap.appendChild(input);
+ const clear=document.createElement("button");clear.type="button";clear.className="hclear";
+ clear.textContent="✕";clear.setAttribute("aria-label","مسح البحث");
+ wrap.appendChild(clear);
+ old.replaceWith(wrap);
+ const box=document.createElement("div");box.className="hresults";box.hidden=true;
+ bar.after(box);
+ const myId=pref("agMyGrade","");
+ let raf=0;
+ const render=()=>{
+  const q=normAr(input.value);
+  wrap.classList.toggle("hasq",!!input.value);
+  if(q.length<2){box.hidden=true;box.innerHTML="";return}
+  const scored=[];
+  homeSearchIndex().forEach(it=>{
+   if(!matchSearch(it.hay,q))return;
+   const t=normAr(it.title);
+   let sc=t===q?5:t.startsWith(q)?4:t.includes(q)?3:1;
+   if(it.gid===myId)sc+=0.5;
+   if(it.kind==="grade")sc+=0.3;
+   scored.push([sc,it]);
+  });
+  scored.sort((a,b)=>b[0]-a[0]);
+  const groups=[["grade","الصفوف",4],["subject","المواد",6],["lesson","الدروس",8]];
+  let h=`<div class="hrhead"><span>نتائج البحث</span><span>${scored.length} نتيجة</span></div>`;
+  let shown=0;
+  groups.forEach(([kind,label,lim])=>{
+   const rows=scored.filter(x=>x[1].kind===kind).slice(0,lim);
+   if(!rows.length)return;
+   h+=`<div class="hrgroup">${label}</div>`;
+   rows.forEach(([,it])=>{shown++;
+    h+=`<button type="button" class="hresult" onclick="homeSearchGo('${it.kind}','${attrId(it.gid)}','${attrId(it.sid||"")}',${it.term||1},'${attrId(it.lid||"")}')"><span class="ic">${svgIcon(it.icon)}</span><span class="hrt"><b>${esc(it.title)}</b><small>${esc(it.sub)}</small></span><span class="hrgo">‹</span></button>`;
+   });
+  });
+  if(!shown)h+=`<div class="hrempty">لا نتائج مطابقة — جرّب كلمة أخرى.</div>`;
+  box.innerHTML=h;box.hidden=false;
+ };
+ input.addEventListener("input",()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(render)});
+ input.addEventListener("keydown",e=>{
+  if(e.key==="Enter"){const first=box.querySelector(".hresult");if(first)first.click()}
+  if(e.key==="Escape"){input.value="";render()}
+ });
+ clear.onclick=()=>{input.value="";render();input.focus()};
+}
 const _home326=home;
-home=function(){_home326();enhanceGradeCards326();iconify()};
+home=function(){_home326();enhanceGradeCards326();enhanceHomeSearch328();iconify()};
+/* شاشة الصف على الوضع الأخير الرفيع وبلا زرار رجوع للصفوف */
+const _openGrade328=openGrade;
+openGrade=function(id){_openGrade328(id);
+ nav("");
+ const v=$("#view");if(!v||state.screen!=="grade")return;
+ v.querySelectorAll(".filterbar .chip").forEach(ch=>{
+  if(["إنسانيات","أخرى"].includes(ch.textContent.trim()))ch.remove()});
+ v.querySelectorAll(".grid .card").forEach(card=>{
+  if(!(card.getAttribute("onclick")||"").includes("openSubject"))return;
+  if(card.classList.contains("subjcard328"))return;
+  const name=(card.querySelector("b")?.textContent||"").trim();
+  const counts=[...card.querySelectorAll("span")].map(e=>e.textContent.trim())
+   .find(t=>t.includes("درسًا")||t.includes("سؤالًا"))||"";
+  const ic=card.querySelector(".ic")?.innerHTML||svgIcon("book");
+  const pill=card.querySelector(".mastery");
+  card.classList.add("subjcard328");
+  card.innerHTML=`<span class="ghead"><span class="ic">${ic}</span><b>${esc(name)}</b></span><span class="gcounts">${esc(counts)}</span>`;
+  if(pill)card.appendChild(pill);
+ });
+};
 
 /* تهيئة */
 state.count=pref("agQCount",10);state.secPerQ=pref("agSecPerQ",60);
@@ -238987,7 +239136,7 @@ addGear();applyPrefs();
 home();
 
 /* ===== تحديث OTA داخل التطبيق بلا تثبيت ولا صلاحيات ===== */
-var OTA_VERSION=57;var APP_VERSION="3.27";
+var OTA_VERSION=58;var APP_VERSION="3.28";
 var OTA_MANIFEST="https://dataa7.github.io/prep3-models-update/all-grades/manifest.json";
 var _otaPending=null;
 function otaMsg(t){var e=document.getElementById("otaText");if(e)e.textContent=t;}
@@ -239044,7 +239193,7 @@ function showWhatsNew(){
  var k="allGrades_seen_new_"+OTA_VERSION;
  try{if(localStorage.getItem(k))return;localStorage.setItem(k,"1");}catch(e){return;}
  document.getElementById("otaTitle").textContent="ما الجديد في "+APP_VERSION;
- otaMsg("بطاقات المراحل بقت أرفع وأخف، والمعلومات والحالة لسه واضحة في كل بطاقة.");
+ otaMsg("أيقونات لكل صف، وبحث متطور في الرئيسية، وبطاقة المقترح وبطاقات المواد بقت أرفع.");
  document.getElementById("otaGo").disabled=true;
  document.getElementById("otaBar").style.display="block";}
 document.getElementById("verBadge").textContent=APP_VERSION;
