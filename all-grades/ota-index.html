@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- OTA_VERSION=58 -->
+<!-- OTA_VERSION=59 -->
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>اختبارات المراحل التعليمية</title>
@@ -1056,6 +1056,12 @@ body:not(.lowvision):not(.font130):not(.font115):not(.simple) #view.v315-home .g
 #view.v315-grade .subjcard328 .ghead b{font-size:11.5px;line-height:1.3;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #view.v315-grade .subjcard328 .gcounts{font-size:9.5px;color:#8a7a6e;white-space:nowrap;line-height:1.5}
 #view.v315-grade .subjcard328 .mastery{position:absolute;top:8px;inset-inline-end:9px;margin:0;padding:1px 6px;font-size:9px;line-height:1.5}
+/* v3.29 أزرار خطة اليوم وأمثالها أرفع على مقاس أحمد */
+#view.v315-home .orgcta{gap:5px;padding:6px 10px 0}
+#view.v315-home .orgcta .btn{height:26px;min-height:26px;font-size:11px;border-radius:8px}
+#view.v315-home .orgcta .btn.primary{height:30px;min-height:30px;font-size:12.5px}
+#view.v315-home .orgdash.resume .orgcta .btn.primary{height:28px;min-height:28px;font-size:12px}
+#view.v315-home .orgmetrics{margin:6px 10px 8px;padding:4px 10px}
 @media(max-width:359px){
  #view.v315-grade .subjcard328{padding:7px 8px}
  #view.v315-grade .subjcard328 .ghead b{font-size:11px}
@@ -239136,7 +239142,7 @@ addGear();applyPrefs();
 home();
 
 /* ===== تحديث OTA داخل التطبيق بلا تثبيت ولا صلاحيات ===== */
-var OTA_VERSION=58;var APP_VERSION="3.28";
+var OTA_VERSION=59;var APP_VERSION="3.29";
 var OTA_MANIFEST="https://dataa7.github.io/prep3-models-update/all-grades/manifest.json";
 var _otaPending=null;
 function otaMsg(t){var e=document.getElementById("otaText");if(e)e.textContent=t;}
@@ -239193,7 +239199,7 @@ function showWhatsNew(){
  var k="allGrades_seen_new_"+OTA_VERSION;
  try{if(localStorage.getItem(k))return;localStorage.setItem(k,"1");}catch(e){return;}
  document.getElementById("otaTitle").textContent="ما الجديد في "+APP_VERSION;
- otaMsg("أيقونات لكل صف، وبحث متطور في الرئيسية، وبطاقة المقترح وبطاقات المواد بقت أرفع.");
+ otaMsg("أيقونات لكل صف، وبحث متطور، وأزرار خطة اليوم والمقترح وبطاقات المواد بقت أرفع.");
  document.getElementById("otaGo").disabled=true;
  document.getElementById("otaBar").style.display="block";}
 document.getElementById("verBadge").textContent=APP_VERSION;
