@@ -1,6 +1,6 @@
 {
-  "version": 29,
+  "version": 30,
   "forced": false,
-  "note": "1.0.0.29 detailed market news with strict verification: confirmed/unverified/rumor, confidence, doubt, price check",
+  "note": "1.0.0.30 Gemini design: grouped slim wallet/market/quick-ticket/Layla centre",
   "ota": "ota-index.html"
 }
