@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- OTA_VERSION=62 -->
+<!-- OTA_VERSION=63 -->
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>اختبارات المراحل التعليمية</title>
@@ -1071,6 +1071,67 @@ header{background:rgba(251,247,239,.97)}
  #view.v315-grade .subjcard328 .ghead b{font-size:11px}
  #view.v315-grade .subjcard328 .gcounts{font-size:9px}
 }
+/* v3.33 شاشة المادة بلا ازدحام: بطاقة إعداد واحدة رفيعة وبلا تكرار */
+#view.v315-subject .hero{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:10px}
+#view.v315-subject .hero h2{font-size:15px;margin:0;white-space:nowrap}
+#view.v315-subject .hero h2 svg{width:30px;height:30px;padding:6px;border-radius:9px}
+#view.v315-subject .hero p{margin:0;margin-inline-start:auto;font-size:11px;line-height:1.5;text-align:end;white-space:nowrap}
+#view.v315-subject .setupcard333{background:#fff;border:1px solid #eee0cb;border-radius:14px;padding:10px;margin:0 0 12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 3px 12px rgba(74,8,23,.05)}
+#view.v315-subject .row333{display:flex;gap:8px;align-items:center}
+#view.v315-subject .row333 .seg{flex:1;min-width:0}
+#view.v315-subject .setupcard333 .seg button{height:28px;font-size:12px;padding:0 4px}
+#view.v315-subject .setupcard333 [data-exam-night]{flex:none!important;width:auto;height:34px;min-height:34px;padding:0 12px;font-size:12px;border-radius:10px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#view.v315-subject .setupcard333 [data-exam-night] svg{width:14px;height:14px}
+#view.v315-subject .setupcard333 .search{height:34px;font-size:12.5px}
+#view.v315-subject .searchrow333{display:flex;gap:8px;align-items:center}
+#view.v315-subject .searchrow333 #q{flex:1;min-width:0}
+#view.v315-subject .searchrow333 #customCount{width:64px!important;flex:none;text-align:center;padding:0 4px}
+#view.v315-subject .setupcard333 #lessonChips{margin-top:0!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+#view.v315-subject .setupcard333 #lessonChips::-webkit-scrollbar{display:none}
+#view.v315-subject .setupcard333 #lessonChips .chip{flex:none;height:26px}
+#view.v315-subject .setupcard333 .actionrow333{display:flex;gap:8px}
+#view.v315-subject .setupcard333 .actionrow333 .btn{flex:1;height:30px;min-height:30px;font-size:12px}
+#view.v315-subject .unit{padding:10px 11px;margin:10px 0}
+body.font130 #view.v315-subject .hero,body.lowvision #view.v315-subject .hero{flex-wrap:wrap}
+body.font130 #view.v315-subject .hero p,body.lowvision #view.v315-subject .hero p{white-space:normal}
+@media(max-width:380px){
+ #view.v315-subject .moderow333{flex-direction:column;align-items:stretch}
+}
+@media(max-width:359px){
+ #view.v315-subject .setupcard333 .seg button{font-size:11px}
+ #view.v315-subject .hero h2{font-size:13.5px}
+ #view.v315-subject .hero p{font-size:10px}
+ #view.v315-subject .setupcard333 .seg button{font-size:11px;padding:0 2px}
+ #view.v315-subject .setupcard333 [data-exam-night]{padding:0 9px;font-size:11.5px}
+}
+/* v3.33 أزرار رفيعة في التطبيق كله وبطاقات دروس مضبوطة على مقاس أحمد */
+body:not(.lowvision):not(.font130):not(.font115):not(.simple) .btn{height:30px;min-height:30px;font-size:12px;padding:0 12px;border-radius:9px}
+body:not(.lowvision):not(.font130):not(.font115):not(.simple) .btn.small{height:26px;min-height:26px;font-size:11px;padding:0 9px;border-radius:8px}
+body:not(.lowvision):not(.font130):not(.font115):not(.simple) .nav .btn{height:34px;min-height:34px}
+body:not(.lowvision):not(.font130):not(.font115):not(.simple) #footerbar button{min-height:42px}
+#view.v315-subject .moderow333 .seg:first-child{flex:1.35!important}
+#view.v315-subject .moderow333 .seg:last-child{flex:.65!important}
+#view.v315-subject .moderow333 .seg{min-width:0}
+#view.v315-subject .moderow333 .seg button{font-size:11.5px;flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#view.v315-subject .setupcard333 .seg button{min-width:0}
+#view.v315-subject .setupcard333 #lessonChips{gap:5px}
+#view.v315-subject .setupcard333 #lessonChips .chip{font-size:10.5px;padding:0 7px}
+#view.v315-subject .unit{padding:10px;margin:10px 0;border-radius:14px}
+#view.v315-subject .unit>h4{font-size:13px;margin:0 0 2px;line-height:1.45}
+#view.v315-subject .unit>p{font-size:11px;margin:0 0 6px;line-height:1.5}
+#view.v315-subject .unit>.btn.ghost{height:26px;min-height:26px;font-size:11px;padding:0 10px}
+#view.v315-subject .unitprogress{gap:5px;margin:6px 0 2px}
+#view.v315-subject .unitprogress span{font-size:10px;padding:1px 7px;line-height:1.6}
+#view.v315-subject .lesson{padding:7px 8px;margin:6px 0;gap:7px;border-radius:11px}
+#view.v315-subject .lesson label{font-size:12.5px;line-height:1.45}
+#view.v315-subject .lesson label small{font-size:10.5px;line-height:1.5}
+#view.v315-subject .lesson .btn.small{height:26px;min-height:26px;font-size:11px;padding:0 9px}
+#view.v315-subject .lesson .voicebtn{width:34px;flex:none;padding:0;overflow:hidden}
+#view.v315-subject .lesson .voicebtn svg{width:15px;height:15px}
+#view.v315-subject .lesson .favbtn{width:26px;height:26px}
+#view.v315-subject .lesson .favbtn svg{width:15px;height:15px}
+#view.v315-subject .lesson input[type=checkbox]{width:16px;height:16px;flex:none;margin:0}
+#view.v315-subject .lesson .mastery,#view.v315-subject .lesson .weakbadge{font-size:9.5px;padding:1px 7px;line-height:1.6}
 /* v3.31 بطاقات الإعدادات أرفع (أحمد 2027-01-01) */
 body:not(.lowvision):not(.font130):not(.font115):not(.simple) .setrow{padding:7px 10px;margin:6px 0;gap:8px;border-radius:11px}
 body:not(.lowvision):not(.font130):not(.font115):not(.simple) .setrow .what b{font-size:12.5px;line-height:1.4}
@@ -239146,6 +239207,51 @@ openGrade=function(id){_openGrade328(id);
  });
 };
 
+/* v3.33 شاشة المادة بلا ازدحام وبلا زر رجوع للمواد (أحمد 2027-01-01) */
+const _renderSubject333=renderSubject;
+renderSubject=function(){_renderSubject333();
+ const v=$("#view");if(!v||state.screen!=="subject")return;
+ nav("");
+ const hero=v.querySelector(".hero"),guide=v.querySelector(".orgguide");
+ if(hero&&guide){
+  const info=(guide.querySelector("span span")?.textContent||"").split(". ")[0].trim();
+  const p=hero.querySelector("p");if(p&&info)p.textContent=info;
+  guide.remove();
+ }
+ v.querySelectorAll(".setuptitle").forEach(e=>e.remove());
+ [...v.querySelectorAll(":scope > div")].forEach(d=>{
+  if(!d.className&&!d.id&&!d.textContent.trim())d.remove()});
+ const examBtn=v.querySelector("[data-exam-night]");
+ if(examBtn&&examBtn.parentElement!==v)examBtn.parentElement.remove();
+ const segs=[...v.querySelectorAll(":scope > .seg")];
+ const termSeg=segs[0];
+ const sectionSeg=segs.find(sg=>/المنهج|النماذج الاسترشادية|Curriculum|Guidance models/.test(sg.textContent));
+ const rows=[...v.querySelectorAll(":scope > .row")];
+ const modeRow=rows.find(r=>r.querySelector(".seg"));
+ const actionRow=rows.find(r=>r.querySelector("#selBtn"));
+ const timeRow=rows.find(r=>r!==modeRow&&r!==actionRow&&/زمن السؤال|Time per question/.test(r.textContent));
+ const timeNote=timeRow?timeRow.nextElementSibling:null;
+ const search=v.querySelector("#q"),chips=v.querySelector("#lessonChips");
+ const custom=v.querySelector("#customCount");
+ if(!hero||!termSeg)return;
+ const card=document.createElement("section");card.className="setupcard333";
+ hero.after(card);
+ const termRow=document.createElement("div");termRow.className="row333";
+ termRow.appendChild(termSeg);if(examBtn)termRow.appendChild(examBtn);
+ card.appendChild(termRow);
+ if(sectionSeg)card.appendChild(sectionSeg);
+ if(modeRow){modeRow.classList.add("row333","moderow333");card.appendChild(modeRow)}
+ if(timeRow){timeRow.classList.add("row333");card.appendChild(timeRow);
+  if(timeNote&&timeNote.tagName==="P")card.appendChild(timeNote)}
+ if(search){
+  const sr=document.createElement("div");sr.className="searchrow333";
+  sr.appendChild(search);if(custom)sr.appendChild(custom);
+  card.appendChild(sr);
+ }
+ if(chips)card.appendChild(chips);
+ if(actionRow){actionRow.classList.add("actionrow333");card.appendChild(actionRow)}
+ iconify();
+};
 /* تهيئة */
 state.count=pref("agQCount",10);state.secPerQ=pref("agSecPerQ",60);
 addGear();applyPrefs();
@@ -239153,7 +239259,7 @@ addGear();applyPrefs();
 home();
 
 /* ===== تحديث OTA داخل التطبيق بلا تثبيت ولا صلاحيات ===== */
-var OTA_VERSION=62;var APP_VERSION="3.32";
+var OTA_VERSION=63;var APP_VERSION="3.33";
 var OTA_MANIFEST="https://dataa7.github.io/prep3-models-update/all-grades/manifest.json";
 var _otaPending=null;
 function otaMsg(t){var e=document.getElementById("otaText");if(e)e.textContent=t;}
@@ -239210,7 +239316,7 @@ function showWhatsNew(){
  var k="allGrades_seen_new_"+OTA_VERSION;
  try{if(localStorage.getItem(k))return;localStorage.setItem(k,"1");}catch(e){return;}
  document.getElementById("otaTitle").textContent="ما الجديد في "+APP_VERSION;
- otaMsg("لغة التطبيق بالكامل فصحى، بلا أي عامية في الواجهات والنصوص.");
+ otaMsg("شاشة المادة أصبحت أخف وبلا ازدحام، وبلا زر رجوع للمواد.");
  document.getElementById("otaGo").disabled=true;
  document.getElementById("otaBar").style.display="block";}
 document.getElementById("verBadge").textContent=APP_VERSION;
