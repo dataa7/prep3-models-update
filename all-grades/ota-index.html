@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- OTA_VERSION=56 -->
+<!-- OTA_VERSION=57 -->
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>اختبارات المراحل التعليمية</title>
@@ -788,6 +788,26 @@ header .gearbtn.v315gear svg{width:20px;height:20px}
  #view.v315-home .mine326 .ghead b{font-size:14px}
  #view.v315-home .gradecard326 .gcounts{font-size:9px}
 }
+/* v3.27 بطاقات المراحل أرفع: صفّان للعادية، والشارة مع الاسم والحالة مع التقدم لصفّك الحالي */
+#view.v315-home .card.gradecard326{gap:4px;padding:8px 9px;border-radius:13px}
+#view.v315-home .gradecard326 .ghead{gap:6px}
+#view.v315-home .gradecard326 .ghead .ic{width:22px;height:22px;border-radius:8px}
+#view.v315-home .gradecard326 .ghead .ic svg{width:13px;height:13px}
+#view.v315-home .gradecard326 .ghead b{font-size:11.5px;line-height:1.3}
+#view.v315-home .gradecard326 .grow{display:flex;align-items:center;justify-content:space-between;gap:4px 6px;flex-wrap:wrap}
+#view.v315-home .gradecard326 .gcounts{font-size:9.5px}
+#view.v315-home .gradecard326 .mastery{padding:1px 7px;font-size:9.5px;line-height:1.5;flex:none}
+#view.v315-home .card.gradecard326.mine326{padding:9px 11px;gap:5px}
+#view.v315-home .mine326 .ghead b{font-size:14px}
+#view.v315-home .mine326 .minebadge{margin-inline-start:auto;padding:1px 8px;font-size:9.5px;flex:none}
+#view.v315-home .mine326 .gchip{font-size:10px;padding:2px 8px}
+#view.v315-home .mine326 .gprog{gap:7px}
+@media(max-width:359px){
+ #view.v315-home .gradecard326{padding:7px 8px}
+ #view.v315-home .gradecard326 .ghead b{font-size:11px}
+ #view.v315-home .gradecard326 .gcounts{font-size:9px}
+ #view.v315-home .mine326 .ghead b{font-size:13px}
+}
 /* 07 صف */
 #view.v315-grade .orgguide{background:linear-gradient(90deg,#6e0e25,#b07d2b);border:0;color:#fff;border-radius:14px;padding:12px 14px}
 #view.v315-grade .orgguide b{color:#fff}
@@ -988,6 +1008,17 @@ body.bigkids:not(.lowvision):not(.font130):not(.font115):not(.simple) .search{he
 body.bigkids:not(.lowvision):not(.font130):not(.font115):not(.simple) .lesson label{font-size:14px}
 body.bigkids:not(.lowvision):not(.font130):not(.font115):not(.simple) .qtext{font-size:19px}
 body.bigkids:not(.lowvision):not(.font130):not(.font115):not(.simple) .opt{font-size:15.5px;padding:11px 13px}
+/* v3.27 ترفيع فعلي: أيقونة أصغر والحالة في سطر الأرقام نفسه */
+body:not(.lowvision):not(.font130):not(.font115):not(.simple) #view.v315-home .gradecard326 .ghead .ic{width:22px;height:22px;border-radius:8px}
+body:not(.lowvision):not(.font130):not(.font115):not(.simple) #view.v315-home .gradecard326 .ghead .ic svg{width:13px;height:13px}
+#view.v315-home .gradecard326 .grow{flex-wrap:nowrap}
+#view.v315-home .gradecard326 .gcounts{font-size:9px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#view.v315-home .gradecard326 .mastery{font-size:9px;padding:1px 6px}
+@media(max-width:359px){#view.v315-home .gradecard326 .gcounts{font-size:8.5px}}
+#view.v315-home .card.gradecard326{position:relative}
+#view.v315-home .gradecard326:not(.mine326) .mastery{position:absolute;top:8px;inset-inline-end:9px}
+#view.v315-home .gradecard326:not(.mine326) .ghead{padding-inline-end:54px}
+#view.v315-home .gradecard326 .gcounts{overflow:visible;text-overflow:clip}
 </style></head>
 <body>
 <header><svg class="headervec" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#8a4a52" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-10 92 Q110 72 210 88 T410 80" stroke="#b07d2b" stroke-dasharray="1 6" stroke-width="1.6"/><g><path d="M28 42c10-5 22-5 32 2v38c-10-7-22-7-32-2zM60 44c10-7 22-7 32-2v38c-10-5-22-5-32 2zM60 44v38"/><path d="M36 55c6-2 12-2 18 1M36 66c6-2 12-2 18 1M66 56c6-3 12-3 18-1M66 67c6-3 12-3 18-1"/></g><g transform="rotate(-14 42 20)"><rect x="22" y="14" width="42" height="11" rx="2"/><path d="M30 14v5M38 14v5M46 14v5M54 14v5"/></g><text x="102" y="58" font-size="15" fill="#8a4a52" stroke="none" font-style="italic">A+</text><g><path d="M150 26l34 13-34 13-34-13z"/><path d="M132 45v12c0 6 36 6 36 0V45M184 39v16"/><circle cx="184" cy="59" r="3" stroke="#b07d2b"/></g><text x="202" y="42" font-size="17" fill="#8a4a52" stroke="none" font-style="italic">π</text><path d="M196 22l2.2 5 5.3.6-4 3.6 1.1 5.2-4.6-2.7-4.6 2.7 1.1-5.2-4-3.6 5.3-.6z" fill="#b07d2b" stroke="none"/><g><path d="M238 52h10M241 52v14l-12 24c-2 4 1 8 6 8h16c5 0 8-4 6-8l-12-24V52"/><circle cx="240" cy="88" r="2.4"/><circle cx="248" cy="92" r="1.8"/><circle cx="244" cy="82" r="1.5"/></g><g><circle cx="286" cy="38" r="4"/><ellipse cx="286" cy="38" rx="24" ry="9"/><ellipse cx="286" cy="38" rx="24" ry="9" transform="rotate(60 286 38)"/><ellipse cx="286" cy="38" rx="24" ry="9" transform="rotate(120 286 38)"/></g><text x="322" y="40" font-size="15" fill="#8a4a52" stroke="none" font-style="italic">√x</text><g><circle cx="362" cy="44" r="21"/><ellipse cx="362" cy="44" rx="9" ry="21"/><path d="M341 44h42M345 32h34M345 56h34M362 65v8M350 73h24"/></g><path d="M386 66v22h22zM386 78h10v10" /><g transform="rotate(38 322 82)"><rect x="312" y="62" width="13" height="34"/><path d="M312 96l6.5 12L325 96M312 70h13"/></g><g><circle cx="176" cy="92" r="11"/><path d="M172 96l4-7 4 7M171 106h10M172 110h8M158 84l-4-3M194 84l4-3M176 76v-5"/></g><g><circle cx="96" cy="82" r="3.5"/><path d="M96 86L82 114M96 86l14 28"/></g><g><path d="M252 112a20 20 0 0 1 40 0zM272 92v20M258 98l6 8M286 98l-6 8"/></g><g><rect x="348" y="92" width="34" height="7" rx="3"/><rect x="352" y="102" width="34" height="7" rx="3"/><rect x="348" y="112" width="34" height="7" rx="3"/></g><path d="M70 104l1.8 4 4.2.5-3.1 2.9.8 4.1-3.7-2.1-3.7 2.1.8-4.1L64 108.5l4.2-.5z" fill="#b07d2b" stroke="none"/><circle cx="140" cy="108" r="2" fill="#8a4a52" stroke="none"/><circle cx="318" cy="104" r="2" fill="#8a4a52" stroke="none"/></svg><div class="logo">🎓</div><div><h1 id="appTitle">اختبارات المراحل التعليمية</h1><p id="appSub">من أولى ابتدائي إلى ثالثة ثانوي</p></div><button id="otaBtn" aria-label="فحص التحديثات" title="فحص التحديثات" onclick="checkOta(true)"><span class="ota-disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v5h-5"/><path d="M19.2 11a7.5 7.5 0 1 0 .7 4.2"/></svg><i></i></span><span id="verBadge"></span></button></header>
@@ -238935,13 +238966,14 @@ function enhanceGradeCards326(){
   const chips=`<span class="gchips"><span class="gchip">${svgIcon("book")}${c.subjects} مواد</span><span class="gchip">${svgIcon("pen")}${c.lessons} درسًا</span><span class="gchip">${svgIcon("help")}${c.questions} سؤالًا</span></span>`;
   const head=`<span class="ghead"><span class="ic">${ic}</span><b>${esc(g.name)}</b></span>`;
   if(mine){
-   card.innerHTML=`<span class="minebadge">${svgIcon("star")}صفّك الحالي</span>${head}${chips}`+
+   const mhead=`<span class="ghead"><span class="ic">${ic}</span><b>${esc(g.name)}</b><span class="minebadge">${svgIcon("star")}صفّك الحالي</span></span>`;
+   card.innerHTML=mhead+
     (attempts.length
-     ?`<span class="gprog"><span class="gtrack" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="مستواك الحالي"><i style="width:${pct}%"></i></span><span class="gpct">مستواك ${pct}%</span></span><span class="mastery ${cls}">مستمر حاليًا</span>`
-     :`<span class="mastery ${cls}">${label}</span>`);
+     ?`${chips}<span class="gprog"><span class="gtrack" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="مستواك الحالي"><i style="width:${pct}%"></i></span><span class="gpct">مستواك ${pct}%</span><span class="mastery ${cls}">مستمر حاليًا</span></span>`
+     :`<span class="grow">${chips}<span class="mastery ${cls}">${label}</span></span>`);
    card.parentElement.prepend(card);
   }else{
-   card.innerHTML=`${head}<span class="gcounts">${c.subjects} مواد • ${c.lessons} درسًا • ${c.questions} سؤالًا</span><span class="mastery ${cls}">${label}</span>`;
+   card.innerHTML=`${head}<span class="grow"><span class="gcounts">${c.subjects} مواد • ${c.lessons} درسًا • ${c.questions} سؤالًا</span><span class="mastery ${cls}">${label}</span></span>`;
   }
  });
 }
@@ -238955,7 +238987,7 @@ addGear();applyPrefs();
 home();
 
 /* ===== تحديث OTA داخل التطبيق بلا تثبيت ولا صلاحيات ===== */
-var OTA_VERSION=56;var APP_VERSION="3.26";
+var OTA_VERSION=57;var APP_VERSION="3.27";
 var OTA_MANIFEST="https://dataa7.github.io/prep3-models-update/all-grades/manifest.json";
 var _otaPending=null;
 function otaMsg(t){var e=document.getElementById("otaText");if(e)e.textContent=t;}
@@ -239012,7 +239044,7 @@ function showWhatsNew(){
  var k="allGrades_seen_new_"+OTA_VERSION;
  try{if(localStorage.getItem(k))return;localStorage.setItem(k,"1");}catch(e){return;}
  document.getElementById("otaTitle").textContent="ما الجديد في "+APP_VERSION;
- otaMsg("بطاقة «اختبار على كل درس ووحدة» اتشالت، وبطاقة «أكمل من حيث وقفت» اتهندلت بشريط تقدم واضح.");
+ otaMsg("بطاقات المراحل بقت أرفع وأخف، والمعلومات والحالة لسه واضحة في كل بطاقة.");
  document.getElementById("otaGo").disabled=true;
  document.getElementById("otaBar").style.display="block";}
 document.getElementById("verBadge").textContent=APP_VERSION;
