@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- OTA_VERSION=70 -->
+<!-- OTA_VERSION=71 -->
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>اختبارات المراحل التعليمية</title>
@@ -1160,6 +1160,72 @@ body:not(.lowvision):not(.font130):not(.font115):not(.simple) .ana{padding:8px 1
 body:not(.lowvision):not(.font130):not(.font115):not(.simple) .ana .top{font-size:12.5px}
 body:not(.lowvision):not(.font130):not(.font115):not(.simple) .ana .top>span{font-size:12px}
 body:not(.lowvision):not(.font130):not(.font115):not(.simple) .ana small{font-size:10.5px}
+
+/* v3.41 صفحة ملخص الدرس منظمة وأصغر (أحمد 2027-01-01): نفس أقسام الصورة بلا طول زائد */
+.modal:has(.sum341){padding:10px}
+.sheet.v315-summary.sum341{padding:10px 11px;border-radius:16px;max-width:392px;max-height:calc(100dvh - 20px);gap:7px}
+.sum341 .sumhead{display:flex;align-items:flex-start;gap:8px}
+.sum341 .sumhead>div{flex:1;min-width:0}
+.sum341 h3{margin:0;font-size:16px;line-height:1.35;display:flex;align-items:center;gap:6px}
+.sum341 h3 svg{width:18px;height:18px;flex:none}
+.sum341 .summeta{margin-top:1px;font-size:10.5px;line-height:1.5;color:#8a7464;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sum341 .sumx{flex:none;width:28px;height:28px;border:1px solid #ead9c8;border-radius:9px;background:#fffdf8;color:#6e0e25;display:grid;place-items:center;cursor:pointer;padding:0}
+.sum341 .sumx svg{width:15px;height:15px}
+.sum341 .sumsec{border:1px solid #eee0cb;border-radius:13px;background:#fffdf8;padding:8px 10px}
+.sum341 .sumsec h4{margin:0 0 5px;font-size:13px;line-height:1.4;color:#211713;display:flex;align-items:center;gap:6px}
+.sum341 .sumsec h4 svg{width:16px;height:16px;color:#6e0e25;flex:none}
+.sum341 .sumbadge{margin-inline-start:auto;border-radius:999px;background:#f7ecd2;color:#9a6a14;padding:1px 8px;font-size:10px;font-weight:800;white-space:nowrap}
+.sum341 .obj341{background:#fff8ec;border-color:#f0dfbd}
+.sum341 .obj341 ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.sum341 .obj341 li{display:flex;gap:6px;align-items:flex-start;font-size:12px;line-height:1.55;color:#3a2a22}
+.sum341 .obj341 li i{flex:none;width:16px;height:16px;margin-top:2px;border-radius:50%;background:#d9a441;color:#fff;display:grid;place-items:center;font-style:normal}
+.sum341 .obj341 li i svg{width:10px;height:10px;stroke-width:2.6}
+.sum341 .sumtext{font-size:12.5px;line-height:1.65;color:#3a2a22;white-space:pre-line}
+.sum341 .concepts341{display:grid;gap:6px}
+.sum341 .concept341{border:1px solid #eee0cb;border-radius:11px;padding:7px 9px;background:#fff8ec}
+.sum341 .concept341:nth-child(2){background:#fdf1f3;border-color:#f0d7dd}
+.sum341 .concept341:nth-child(3){background:#eef7f0;border-color:#d7eadc}
+.sum341 .concept341:nth-child(4){background:#faf3e6;border-color:#eee0c3}
+.sum341 .concept341:nth-child(5){background:#f7f0e6;border-color:#e8dbc7}
+.sum341 .concept341 b{display:flex;align-items:center;gap:5px;font-size:12.5px;line-height:1.4;color:#211713}
+.sum341 .concept341 b svg{width:15px;height:15px;color:#b07d2b;flex:none}
+.sum341 .concept341 p{margin:2px 0 0;font-size:12px;line-height:1.55;color:#3a2a22}
+.sum341 .example341{display:inline-block;margin-top:4px;border-radius:8px;background:rgba(255,255,255,.72);padding:2px 8px;font-size:11px;line-height:1.5;color:#5f5045}
+.sheet.v315-summary.sum341 .voice341{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.sheet.v315-summary.sum341 .voice341 .btn.small{height:28px;min-height:28px;padding:0 3px!important;font-size:11px!important;white-space:nowrap;overflow:hidden}
+.sum341 .actions341{display:flex;gap:6px}
+.sum341 .actions341 .btn{height:32px;min-height:32px;font-size:12.5px;padding:0 8px;white-space:nowrap}
+.sum341 .actions341 .primary{flex:2}.sum341 .actions341 .ghost{flex:1}
+body.font115 .sheet.v315-summary.sum341,body.font130 .sheet.v315-summary.sum341,body.lowvision .sheet.v315-summary.sum341,body.simple .sheet.v315-summary.sum341{padding:14px}
+body.font115 .sum341 .obj341 li,body.font130 .sum341 .obj341 li,body.lowvision .sum341 .obj341 li,body.simple .sum341 .obj341 li,
+body.font115 .sum341 .sumtext,body.font130 .sum341 .sumtext,body.lowvision .sum341 .sumtext,body.simple .sum341 .sumtext,
+body.font115 .sum341 .concept341 p,body.font130 .sum341 .concept341 p,body.lowvision .sum341 .concept341 p,body.simple .sum341 .concept341 p{font-size:14px;line-height:1.75}
+body.font115 .sum341 .voice341,body.font130 .sum341 .voice341,body.lowvision .sum341 .voice341,body.simple .sum341 .voice341{grid-template-columns:1fr 1fr}
+body.font115 .sum341 .voice341 .btn,body.font130 .sum341 .voice341 .btn,body.lowvision .sum341 .voice341 .btn,body.simple .sum341 .voice341 .btn{height:38px;font-size:13px}
+body.font115 .sum341 .actions341 .btn,body.font130 .sum341 .actions341 .btn,body.lowvision .sum341 .actions341 .btn,body.simple .sum341 .actions341 .btn{height:40px;font-size:14px}
+@media(max-width:340px){.sheet.v315-summary.sum341 .voice341 .btn.small{font-size:9.5px!important;padding:0 1px!important}.sum341 .voice341 .btn svg{width:11px;height:11px}.sum341 h3{font-size:15px}}
+
+/* تنسيق المعادلات بنفس طريقة تطبيق النماذج: عزل LTR، كسور مكدسة بسطًا ومقامًا، أسس، وجذور بخط فوقها */
+.math{direction:ltr;unicode-bidi:isolate;display:inline-block;vertical-align:middle;font-family:"Cambria Math","Times New Roman",Georgia,serif;font-weight:700;padding:0 2px}
+.math-line{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;margin:8px 0;font-size:1.08em;line-height:1.6;overflow-x:auto;white-space:nowrap;font-family:"Cambria Math","Times New Roman",Georgia,serif;font-weight:700}
+.math sup,.math-line sup{font-size:.72em;line-height:0;vertical-align:super;font-weight:700}
+.math .frac,.math-line .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.15}
+.math .frac .num,.math-line .frac .num{border-bottom:1.8px solid currentColor;padding:0 6px 2px;display:block}
+.math .frac .den,.math-line .frac .den{padding:2px 6px 0;display:block}
+.math .rad,.math-line .rad{border-top:1.8px solid currentColor;padding:0 3px}
+
+/* v3.41 بطاقة الدراسات: شارة الحالة في صف الأرقام، والاسم كامل بلا تراكب ولا قص */
+#view.v315-grade .card.subjcard328{gap:5px}
+#view.v315-grade .subjcard328 .ghead{padding-inline-end:0}
+#view.v315-grade .subjcard328 .ghead b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35}
+#view.v315-grade .subjcard328 .grow341{display:flex;align-items:center;justify-content:space-between;gap:4px 6px;flex-wrap:wrap}
+#view.v315-grade .subjcard328 .mastery{position:static;margin:0;flex:none}
+#view.v315-home .gradecard326:not(.mine326) .mastery{position:static}
+#view.v315-home .gradecard326:not(.mine326) .ghead{padding-inline-end:0}
+#view.v315-home .gradecard326 .grow{flex-wrap:wrap}
+
+.sum341 .voice341 .btn svg{width:13px;height:13px;flex:none}
+body.font115 .sheet.v315-summary.sum341 .voice341,body.font130 .sheet.v315-summary.sum341 .voice341,body.lowvision .sheet.v315-summary.sum341 .voice341,body.simple .sheet.v315-summary.sum341 .voice341{grid-template-columns:1fr 1fr}
 </style></head>
 <body>
 <header><svg class="headervec" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#8a4a52" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-10 92 Q110 72 210 88 T410 80" stroke="#b07d2b" stroke-dasharray="1 6" stroke-width="1.6"/><g><path d="M28 42c10-5 22-5 32 2v38c-10-7-22-7-32-2zM60 44c10-7 22-7 32-2v38c-10-5-22-5-32 2zM60 44v38"/><path d="M36 55c6-2 12-2 18 1M36 66c6-2 12-2 18 1M66 56c6-3 12-3 18-1M66 67c6-3 12-3 18-1"/></g><g transform="rotate(-14 42 20)"><rect x="22" y="14" width="42" height="11" rx="2"/><path d="M30 14v5M38 14v5M46 14v5M54 14v5"/></g><text x="102" y="58" font-size="15" fill="#8a4a52" stroke="none" font-style="italic">A+</text><g><path d="M150 26l34 13-34 13-34-13z"/><path d="M132 45v12c0 6 36 6 36 0V45M184 39v16"/><circle cx="184" cy="59" r="3" stroke="#b07d2b"/></g><text x="202" y="42" font-size="17" fill="#8a4a52" stroke="none" font-style="italic">π</text><path d="M196 22l2.2 5 5.3.6-4 3.6 1.1 5.2-4.6-2.7-4.6 2.7 1.1-5.2-4-3.6 5.3-.6z" fill="#b07d2b" stroke="none"/><g><path d="M238 52h10M241 52v14l-12 24c-2 4 1 8 6 8h16c5 0 8-4 6-8l-12-24V52"/><circle cx="240" cy="88" r="2.4"/><circle cx="248" cy="92" r="1.8"/><circle cx="244" cy="82" r="1.5"/></g><g><circle cx="286" cy="38" r="4"/><ellipse cx="286" cy="38" rx="24" ry="9"/><ellipse cx="286" cy="38" rx="24" ry="9" transform="rotate(60 286 38)"/><ellipse cx="286" cy="38" rx="24" ry="9" transform="rotate(120 286 38)"/></g><text x="322" y="40" font-size="15" fill="#8a4a52" stroke="none" font-style="italic">√x</text><g><circle cx="362" cy="44" r="21"/><ellipse cx="362" cy="44" rx="9" ry="21"/><path d="M341 44h42M345 32h34M345 56h34M362 65v8M350 73h24"/></g><path d="M386 66v22h22zM386 78h10v10" /><g transform="rotate(38 322 82)"><rect x="312" y="62" width="13" height="34"/><path d="M312 96l6.5 12L325 96M312 70h13"/></g><g><circle cx="176" cy="92" r="11"/><path d="M172 96l4-7 4 7M171 106h10M172 110h8M158 84l-4-3M194 84l4-3M176 76v-5"/></g><g><circle cx="96" cy="82" r="3.5"/><path d="M96 86L82 114M96 86l14 28"/></g><g><path d="M252 112a20 20 0 0 1 40 0zM272 92v20M258 98l6 8M286 98l-6 8"/></g><g><rect x="348" y="92" width="34" height="7" rx="3"/><rect x="352" y="102" width="34" height="7" rx="3"/><rect x="348" y="112" width="34" height="7" rx="3"/></g><path d="M70 104l1.8 4 4.2.5-3.1 2.9.8 4.1-3.7-2.1-3.7 2.1.8-4.1L64 108.5l4.2-.5z" fill="#b07d2b" stroke="none"/><circle cx="140" cy="108" r="2" fill="#8a4a52" stroke="none"/><circle cx="318" cy="104" r="2" fill="#8a4a52" stroke="none"/></svg><div class="logo">🎓</div><div><h1 id="appTitle">اختبارات المراحل التعليمية</h1><p id="appSub">من الأول الابتدائي إلى الثالث الثانوي</p></div><button id="otaBtn" aria-label="فحص التحديثات" title="فحص التحديثات" onclick="checkOta(true)"><span class="ota-disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v5h-5"/><path d="M19.2 11a7.5 7.5 0 1 0 .7 4.2"/></svg><i></i></span><span id="verBadge"></span></button></header>
@@ -235927,9 +235993,46 @@ function fmtTime(sec){sec=Math.max(0,Math.round(sec));const h=Math.floor(sec/360
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 /* Math/Latin runs inside Arabic text must keep their own left-to-right order;
    without isolation the bidi algorithm reverses e.g. 3^y = 2. */
-function fmt(s){const t=esc(s).replace(/\n/g,"<br>");
- return t.replace(/(?:\(?[0-9A-Za-z\u03B1-\u03C9\u0391-\u03A9]+(?:\s*[+\-\u2212\u00D7\u00F7*/=<>\u2264\u2265^(),.:;|\[\]{}°%\u221A\u221E]+\s*[0-9A-Za-z\u03B1-\u03C9\u0391-\u03A9]+)+|[0-9]+\^[0-9A-Za-z]+|[A-Za-z]+\^[0-9A-Za-z]+)/g,
-  m=>/[=^<>\u2264\u2265+\-\u2212\u00D7\u00F7*/]/.test(m)?`<bdi dir="ltr" class="math">${m.replace(/\^([0-9A-Za-z]+)/g,"<sup>$1</sup>")}</bdi>`:m)}
+function _fmtMathInner(expr){
+  var x=expr;
+  x=x.replace(/\^\(([^()]+)\)/g,"<sup>$1</sup>");
+  x=x.replace(/\^([+\-−]?[0-9A-Za-zسصع]+)/g,"<sup>$1</sup>");
+  x=x.replace(/√\(([^()]+)\)/g,"√<span class='rad'>$1</span>");
+  x=x.replace(/√\[([^\[\]]+)\]/g,"√<span class='rad'>$1</span>");
+  x=x.replace(/√([0-9]+(?:\.[0-9]+)?|[A-Za-zسصع])/g,"√<span class='rad'>$1</span>");
+  var atom="(?:√<span class='rad'>[^<]+<\\/span>|[0-9A-Za-zسصعπθ]+(?:<sup>[^<]+<\\/sup>|[⁰¹²³⁴⁵⁶⁷⁸⁹ˣʸⁿ]+)*)";
+  x=x.replace(/\^\[([^\[\]]+)\]/g,"<sup>$1</sup>");
+  for(var _fi=0;_fi<4;_fi++){
+    var _before=x;
+    x=x.replace(/\[([^\[\]]+)\]\/\[([^\[\]]+)\]/g,"<span class='frac'><span class='num'>$1</span><span class='den'>$2</span></span>");
+    x=x.replace(/\[([^\[\]]+)\]\/\(([^()]+)\)/g,"<span class='frac'><span class='num'>$1</span><span class='den'>$2</span></span>");
+    x=x.replace(/\(([^()]+)\)\/\[([^\[\]]+)\]/g,"<span class='frac'><span class='num'>$1</span><span class='den'>$2</span></span>");
+    x=x.replace(new RegExp("\\[([^\\[\\]]+)\\]/("+atom+")","g"),"<span class='frac'><span class='num'>$1</span><span class='den'>$2</span></span>");
+    x=x.replace(new RegExp("("+atom+")/\\[([^\\[\\]]+)\\]","g"),"<span class='frac'><span class='num'>$1</span><span class='den'>$2</span></span>");
+    if(x===_before)break;
+  }
+  x=x.replace(/\[\(([^()]+)\)\/\(([^()]+)\)\]/g,"<span class='frac'><span class='num'>$1</span><span class='den'>$2</span></span>");
+  x=x.replace(/\(([^()]+)\)\/\(([^()]+)\)/g,"<span class='frac'><span class='num'>$1</span><span class='den'>$2</span></span>");
+  x=x.replace(new RegExp("("+atom+")/\\(([^()]+)\\)","g"),"<span class='frac'><span class='num'>$1</span><span class='den'>$2</span></span>");
+  x=x.replace(new RegExp("\\(([^()]+)\\)/("+atom+")","g"),"<span class='frac'><span class='num'>$1</span><span class='den'>$2</span></span>");
+  x=x.replace(new RegExp("("+atom+")/("+atom+")","g"),"<span class='frac'><span class='num'>$1</span><span class='den'>$2</span></span>");
+  return x;
+}
+function fmt(s){
+  var t=esc(s).replace(/\n/g,"<br>");
+  var mathRe=/(?:[A-Za-zد]\([^)]*\)\s*=\s*[^،؟\n\u0600-\u06FFسصع]+|[\[\(√0-9A-Za-zπθ]|[سصع](?=\s*(?:[+\-−×÷*/=<>≤≥≠≈^²³°)]|\d)))[0-9A-Za-zسصعπθ⁰¹²³⁴⁵⁶⁷⁸⁹²³ˣʸⁿ⁻₁₂½σΔΣ∠∴∵⇒←∈∉∩∥⊥∅′·ℓ±√+\-−×÷*/=<>≤≥≠≈^(),.:\[\]{}°%| ]*[0-9A-Za-zسصعπθ⁰¹²³⁴⁵⁶⁷⁸⁹²³ˣʸⁿ⁻₁₂½σΔΣ∠∴∵⇒←∈∉∩∥⊥∅′·ℓ±°\)\]]/g;
+  return t.replace(mathRe,function(m){
+    var lead=m.match(/^\s*/)[0],trail=m.match(/\s*$/)[0],core=m.trim();
+    if(!core)return m;
+    if(!/[=^<>≤≥≠≈+\-−×÷*/√²³⁰¹⁴⁵⁶⁷⁸⁹()]/.test(core))return m;
+    if(/^[A-Za-z\s.,:;!?-]+$/.test(core))return m;
+    if(/^\d{4}\/\d{4}$/.test(core))return m;
+    var inner=_fmtMathInner(core);
+    var isDisplay=(core.length>=34&&/=/.test(core));
+    return lead+(isDisplay?"<span class='math-line'>"+inner+"</span>":"<bdi dir='ltr' class='math'>"+inner+"</bdi>")+trail;
+  });
+}
+function mathFmt(s){return fmt(s)}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function gradeById(id){return DATA.grades.find(g=>g.id===id)}
 function subjLessons(s,term){const t=s.terms.find(x=>x.term===term);return t?t.units.flatMap(u=>u.lessons.map(l=>({...l,unit:u.title,unitId:u.id}))):[]}
@@ -237877,7 +237980,7 @@ function openReview(){const z=state.quiz,ltr=!!state.subject.ltr;stopQTimer();
  z.qs.forEach((q,i)=>{const done=z.answers[i]!==undefined;
   h+=`<button class="revrow ${done?"":"un"}" onclick="jumpToQ(${i})">
   <span class="st">${done?"✔":"!"}</span>
-  <span style="flex:1"><b>${ltr?"Question":"سؤال"} ${i+1}</b><small>${esc(q.q.slice(0,70))}</small></span>
+  <span style="flex:1"><b>${ltr?"Question":"سؤال"} ${i+1}</b><small>${fmt(q.q.slice(0,70))}</small></span>
   <span>${done?(ltr?"Answered":"تمت الإجابة"):(ltr?"Unanswered":"بلا إجابة")}</span></button>`});
  $("#view").innerHTML=h;
  nav(`<button class="btn ghost" onclick="renderQuiz()">${ltr?"Back":"رجوع للأسئلة"}</button>
@@ -238301,8 +238404,8 @@ renderQuiz=function(){_renderQuiz31();
  const z=state.quiz;if(!z)return;
  const ltr=!!state.subject.ltr,q=z.qs[z.i],sel=z.answers[z.i];
  document.querySelectorAll(".opt").forEach((el,i)=>{
-  const raw=el.textContent.replace(/^[أبجدABCD]\.\s*/,"");
-  el.innerHTML=`<span class="olet">${ltr?"ABCD"[i]:"أبجد"[i]}</span><span>${esc(raw)}</span>`});
+  const raw=q.o[i]!=null?q.o[i]:el.textContent.replace(/^[أبجدABCD]\.\s*/,"");
+  el.innerHTML=`<span class="olet">${ltr?"ABCD"[i]:"أبجد"[i]}</span><span>${fmt(raw)}</span>`});
  const why=document.querySelector(".why");
  if(why&&sel!==undefined)why.classList.toggle("bad",sel!==q.a);
  const btns=document.querySelectorAll("#nav .btn");
@@ -238730,11 +238833,11 @@ function lessonExplainParts35(l,ltr){
  return{parts,objs,sum,pts}}
 
 /* قراءة مجزأة: النص الطويل دفعة واحدة ينقطع على أندرويد، فنقرأ جملة جملة */
-let voiceQueue35=[],voiceIdx35=0,voiceRate35=1,voiceLang35="ar-EG",voicePaused35=false;
+let voiceQueue35=[],voiceIdx35=0,voiceRate35=1,voiceLang35="ar-EG",voicePaused35=false,voiceStartedAt35=0;
 function stopVoice35(){voiceQueue35=[];voiceIdx35=0;voicePaused35=false;
  stopSpeakAll();updateVoiceBtn35()}
 window.onTtsState=function(speaking){
- if(!speaking&&!voicePaused35){voiceQueue35=[];voiceIdx35=0;updateVoiceBtn35()}};
+ if(!speaking&&!voicePaused35&&Date.now()-voiceStartedAt35>700){voiceQueue35=[];voiceIdx35=0;updateVoiceBtn35()}};
 function updateVoiceBtn35(){document.querySelectorAll("[data-voice-state]").forEach(b=>{
  b.textContent=voiceQueue35.length?"⏸ مؤقت":"🔊 الشرح"})}
 function playVoiceChunk35(){
@@ -238748,7 +238851,7 @@ function speakChunks35(text,lang){
  const b=nativeVoice();
  if(b){stopVoice35();voiceLang35=lang||"ar-EG";voiceQueue35=[String(text)];voiceIdx35=0;
   updateVoiceBtn35();
-  b.speak(String(text),voiceLang35,voiceRate35*(typeof ttsRate!=="undefined"?ttsRate:1));return}
+  voiceStartedAt35=Date.now();b.speak(String(text),voiceLang35,voiceRate35*(typeof ttsRate!=="undefined"?ttsRate:1));return}
  if(!("speechSynthesis" in window)){toast("القراءة الصوتية غير متاحة على هذا الجهاز");return}
  stopVoice35();voiceLang35=lang||"ar-EG";
  const sentences=String(text).split(/(?<=[.!؟?؛\n])\s+/).map(s=>s.trim()).filter(Boolean);
@@ -239244,8 +239347,8 @@ openGrade=function(id){_openGrade328(id);
   const ic=card.querySelector(".ic")?.innerHTML||svgIcon("book");
   const pill=card.querySelector(".mastery");
   card.classList.add("subjcard328");
-  card.innerHTML=`<span class="ghead"><span class="ic">${ic}</span><b>${esc(name)}</b></span><span class="gcounts">${esc(counts)}</span>`;
-  if(pill)card.appendChild(pill);
+  card.innerHTML=`<span class="ghead"><span class="ic">${ic}</span><b>${esc(name)}</b></span><span class="grow341"><span class="gcounts">${esc(counts)}</span></span>`;
+  if(pill)card.querySelector(".grow341").appendChild(pill);
  });
 };
 
@@ -239290,6 +239393,136 @@ renderSubject=function(){_renderSubject333();
  if(actionRow){actionRow.classList.add("actionrow333");card.appendChild(actionRow)}
  iconify();
 };
+
+/* v3.41 ملخص الدرس: تنظيم الصورة نفسه بحجم أصغر، ودمج التعريف ومثاله في بطاقة مفهوم واحدة */
+function summaryConcepts341(pts){
+ const groups=[],by=new Map();
+ const clean=t=>String(t||"").replace(/\s+/g," ").trim();
+ pts.forEach(p=>{
+  const a=clean(p.a),w=clean(p.w);
+  const because=w.match(/لأن\s*«([^»]{1,60})»/);
+  const quoted=w.match(/«([^»]{1,60})»\s*:/);
+  const concept=clean(because?because[1]:(quoted?quoted[1]:""));
+  const key=concept||a;
+  if(!by.has(key)){const g={title:concept||a,body:"",example:"",extra:[]};by.set(key,g);groups.push(g)}
+  const g=by.get(key);
+  const isExample=/المثال الصحيح/.test(w)||/^كلمة\s*«/.test(a)||/في جملة\s*:/.test(a);
+  if(isExample){
+   const ex=a.replace(/^كلمة\s*/,"");
+   if(ex&&!g.example.includes(ex))g.example=g.example?g.example+" • "+ex:ex;
+  }else if(concept){
+   if(a&&a!==concept&&!g.body.includes(a))g.body=g.body?g.body+" "+a:a;
+  }else{
+   const body=w&&w!==a&&!w.includes(a)?w:"";
+   if(body&&!g.body.includes(body))g.body=g.body?g.body+" "+body:body;
+  }
+  if(concept&&w&&!isExample&&!w.includes(a)&&!g.extra.includes(w))g.extra.push(w);
+ });
+ return groups;
+}
+
+/* ملخص الرياضيات: قاعدة وطريقة حل وأمثلة من أسئلة الدرس نفسه، لا قالب عام ولا إجابات مكررة */
+function mathMethod341(l){
+ const t=l.title||"";
+ const rules=[
+  [/معادل|متباين/,"ننقل الحدود مع تغيير الإشارة عند عبور علامة التساوي، ثم نقسم على معامل المجهول ونعوّض للتحقق"],
+  [/كسور|كسر|أعداد نسبية|عدد نسبي/,"نوحّد المقامات عند الجمع والطرح، ونضرب البسط في البسط والمقام في المقام عند الضرب، ثم نبسّط الناتج"],
+  [/حدود جبرية|مقادير جبرية|تبسيط.*جبري|كثيرات الحدود|تحليل/,"نجمع الحدود المتشابهة فقط، وننتبه لإشارة كل حد، ثم نتحقق بالتعويض أو بفك القوس"],
+  [/أعداد صحيحة|إشارات/,"نطبّق قواعد الإشارات: المتشابهتان تُجمعان وتُحفظ الإشارة، والمختلفتان نطرح الأصغر من الأكبر ونأخذ إشارة الأكبر"],
+  [/أسس|قوى|جذور|جذر/,"نفرّق بين الأساس والأس، ونستخدم عكس العملية للتحقق: الجذر التربيعي عكس التربيع"],
+  [/دالة|دوال|ميل|إحداثي|رسم بياني/,"نعوّض بقيمة المتغير في قاعدة الدالة، ونقرأ النقطة أو الميل من التغير في الإحداثيين"],
+  [/احتمال/,"الاحتمال يساوي عدد النواتج المطلوبة مقسومًا على عدد كل النواتج الممكنة، ثم نبسّط الكسر"],
+  [/متوسط|وسيط|منوال|مدى|إحصاء|بيانات/,"نرتّب القيم أولًا عند الحاجة، ثم نطبّق تعريف كل مقياس ونفسّر الناتج في سياق البيانات"],
+  [/نسبة|تناسب|مئوية|خصم|ربح|خسارة/,"نحدّد الكل والجزء أو طرفي التناسب، ثم نحسب بالنسبة أو الضرب التبادلي ونتحقق من المعنى"],
+  [/محيط|مساحة|حجم|دائرة|مثلث|مربع|مستطيل|زوايا|زاوية|هندس|أشكال|شكل/,"نحدّد المعطيات والمطلوب، ونختار قانون الشكل المناسب، ثم نعوّض ونكتب الوحدة الصحيحة"],
+  [/ضرب/,"نضرب خطوة خطوة مع مراعاة القيمة المكانية والإشارة، ونتحقق بتقدير الناتج"],
+  [/قسمة|تقسيم/,"نقسّم خطوة خطوة، ونتحقق بضرب خارج القسمة في المقسوم عليه وإضافة الباقي إن وجد"],
+  [/جمع/,"نجمع الآحاد ثم العشرات فما فوقها مع الحمل عند الحاجة، ونتحقق بتقدير الناتج"],
+  [/طرح/,"نطرح من الآحاد ثم العشرات مع الاستلاف عند الحاجة، ونتحقق بجمع الناتج مع المطروح"],
+  [/مقارنة|أكبر وأصغر|ترتيب/,"نقارن القيمة المكانية من أكبر منزلة، ثم نستخدم علامة المقارنة في الاتجاه الصحيح"],
+  [/تقريب/,"ننظر إلى الرقم الذي بعد منزلة التقريب: خمسة فأكثر نرفع، وأقل من خمسة نبقي الرقم كما هو"],
+  [/عوامل|مضاعفات|أولي|قواسم/,"نبحث عن العوامل أو المضاعفات بترتيب، ونتحقق بالقسمة دون باقٍ"],
+  [/قياس|وحدات|طول|وزن|سعة|نقود|وقت|ساعة/,"نحوّل إلى وحدة واحدة قبل الحساب، ثم نكتب الناتج مع وحدته"],
+  [/عد|أعداد|آحاد وعشرات|قيمة مكانية/,"نقرأ العدد بحسب منازل أرقامه، فلكل رقم قيمة تختلف باختلاف منزلته"]
+ ];
+ const hit=rules.find(([re])=>re.test(t));
+ return hit?hit[1]:"نحدّد المعطيات والمطلوب، ونطبّق قاعدة الدرس خطوة خطوة، ثم نتحقق من الناتج قبل اختياره";
+}
+function mathSummary341(l){
+ const generic=/^يتناول هذا الدرس/.test(String(l.summary||""))&&/يضم الدرس/.test(String(l.summary||""));
+ const method=mathMethod341(l);
+ const objs=[
+  "أن يتقن الطالب فكرة «"+l.title+"» ويميزها من غيرها.",
+  "أن يطبّق طريقة الحل خطوة خطوة دون تخطي خطوة.",
+  "أن يتحقق من الناتج ومن الإشارة والوحدة عند الحاجة."
+ ];
+ const sum=generic
+  ?("يركّز هذا الدرس على «"+l.title+"»"+(l.unit?" ضمن "+l.unit:"")+". "+method+".")
+  :String(Array.isArray(l.summary)?l.summary.join("\n\n"):l.summary);
+ const seen=new Set(),concepts=[];
+ (l.questions||[]).forEach(q=>{
+  const w=String(q.w||"").replace(/\s+/g," ").trim();
+  if(!w)return;
+  const op=(String(q.q||"").match(/[+\-−×÷]/)||[""])[0];
+  const key=w.replace(/[0-9٠-٩]+(?:\.[0-9]+)?/g,"#").replace(/[سصعxy]/g,"#").slice(0,90)+"|"+op;
+  if(seen.has(key))return;seen.add(key);
+  const label=(w.split(/[:؛]/)[0]||"طريقة الحل").trim();
+  concepts.push({
+   title:label.length>42?"طريقة الحل":label,
+   body:w,
+   example:String(q.q||"").trim()+" ← "+String(q.o&&q.o[q.a]!=null?q.o[q.a]:"").trim(),extra:[]
+  });
+ });
+ return{objs,sum,concepts:concepts.slice(0,4),method};
+}
+const _openSummary341=openSummary;
+openSummary=function(id){
+ const l=state.subject?subjLessons(state.subject,state.term).find(x=>x.id===id):null;
+ if(!l||!l.summary){_openSummary341(id);return}
+ const ltr=!!state.subject.ltr;
+ const isMath341=/رياضيات|Mathematics/i.test(state.subject.name||"");
+ const explained=lessonExplainParts35(l,ltr);
+ const math341=isMath341?mathSummary341(l):null;
+ const objs=math341?math341.objs:explained.objs;
+ const sum=math341?math341.sum:explained.sum;
+ const concepts=math341?math341.concepts:summaryConcepts341(explained.pts);
+ const icons=["book","bolt","check","star","family","bulb","target","pen"];
+ const meta=[l.unit,(l.questions.length+" "+(ltr?"questions":"سؤالًا"))].filter(Boolean).join(" • ");
+ $("#modal").innerHTML=`<div class="modal"><div class="sheet doc v315-summary sum341" role="dialog" aria-label="${esc(l.title)}">
+  <div class="sumhead"><div><h3>${svgIcon("tests")}<span>${fmt(l.title)}</span></h3>
+  <div class="summeta">${esc(meta)}</div></div>
+  <button type="button" class="sumx" aria-label="${ltr?"Close":"إغلاق"}" onclick="closeModal()">${svgIcon("x")}</button></div>
+  ${objs.length?`<section class="sumsec obj341"><h4>${svgIcon("target")}${ltr?"Objectives":"أهداف الدرس"}</h4>
+   <ul>${objs.map(o=>`<li><i>${svgIcon("check")}</i><span>${fmt(o)}</span></li>`).join("")}</ul></section>`:""}
+  <section class="sumsec"><h4>${svgIcon("book")}${ltr?"Summary":"ملخص الدرس"}<span class="sumbadge">${ltr?"Overview":"نظرة عامة"}</span></h4>
+   <div class="sumtext">${fmt(sum)}</div></section>
+  ${concepts.length?`<section class="sumsec"><h4>${svgIcon("bulb")}${ltr?"Key points":(isMath341?"طريقة الحل وأهم النقاط":"أهم نقاط الدرس")}<span class="sumbadge">${concepts.length} ${ltr?"key concepts":(isMath341?"خطوات وأمثلة":"مفاهيم أساسية")}</span></h4>
+   <div class="concepts341">${concepts.map((c,i)=>`<article class="concept341">
+    <b>${svgIcon(icons[i%icons.length])}<span>${ltr?"":(i+1)+". "}${fmt(c.title)}</span></b>
+    ${c.body?`<p>${fmt(c.body)}</p>`:""}
+    ${c.extra.map(x=>`<p>${fmt(x)}</p>`).join("")}
+    ${c.example?`<span class="example341">${ltr?"Example: ":"مثال: "}${fmt(c.example)}</span>`:""}
+   </article>`).join("")}</div></section>`:""}
+  <section class="sumsec"><h4>${svgIcon("speaker")}${ltr?"Explanation and audio":"الشرح والصوتيات"}</h4>
+   <div class="voicebar voice341">
+    <button type="button" class="btn gold small" data-voice-state>🔊 ${ltr?"Explain":"الشرح"}</button>
+    <button type="button" class="btn ghost small" data-voice-pause>⏸ ${ltr?"Pause":"مؤقت"}</button>
+    <button type="button" class="btn ghost small" data-voice-stop>⏹ ${ltr?"Stop":"إيقاف"}</button>
+    <button type="button" class="btn ghost small" data-voice-rate>${ltr?"Speed":"سرعة"} ×${voiceRate35}</button>
+   </div></section>
+  <div class="actions341">
+   <button type="button" class="btn primary" onclick="closeModal();startLesson('${attrId(l.id)}')">${ltr?"Start test":"بدء الاختبار"} (${l.questions.length} ${ltr?"questions":"سؤالًا"})</button>
+   <button type="button" class="btn ghost" onclick="closeModal()">${ltr?"Close":"إغلاق"}</button>
+  </div></div></div>`;
+ const bar=document.querySelector("#modal .voice341");
+ if(bar){
+  bar.querySelector("[data-voice-state]").onclick=()=>speakLessonObj35(l,ltr);
+  bar.querySelector("[data-voice-pause]").onclick=e=>toggleVoicePause35(e.currentTarget);
+  bar.querySelector("[data-voice-stop]").onclick=()=>stopVoice35();
+  bar.querySelector("[data-voice-rate]").onclick=e=>cycleVoiceRate35(e.currentTarget);
+ }
+ iconify(document.getElementById("modal"));
+};
 /* تهيئة */
 state.count=pref("agQCount",10);state.secPerQ=pref("agSecPerQ",60);
 addGear();applyPrefs();
@@ -239297,7 +239530,7 @@ addGear();applyPrefs();
 home();
 
 /* ===== تحديث OTA داخل التطبيق بلا تثبيت ولا صلاحيات ===== */
-var OTA_VERSION=70;var APP_VERSION="3.40";
+var OTA_VERSION=71;var APP_VERSION="3.41";
 var OTA_MANIFEST="https://dataa7.github.io/prep3-models-update/all-grades/manifest.json";
 var _otaPending=null;
 function otaMsg(t){var e=document.getElementById("otaText");if(e)e.textContent=t;}
@@ -239354,7 +239587,7 @@ function showWhatsNew(){
  var k="allGrades_seen_new_"+OTA_VERSION;
  try{if(localStorage.getItem(k))return;localStorage.setItem(k,"1");}catch(e){return;}
  document.getElementById("otaTitle").textContent="ما الجديد في "+APP_VERSION;
- otaMsg("الصوتيات والقراءة الصوتية تعمل الآن بصوت الجهاز الأصلي.");
+ otaMsg("صفحة ملخص الدرس منظمة وأصغر، وملخص الرياضيات بقاعدة وطريقة حل وأمثلة، والمعادلات بتنسيق تطبيق النماذج.");
  document.getElementById("otaGo").disabled=true;
  document.getElementById("otaBar").style.display="block";}
 document.getElementById("verBadge").textContent=APP_VERSION;
