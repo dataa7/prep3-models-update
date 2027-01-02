@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>نماذج الصف الثالث الإعدادي</title>
 <style>
 /* خط القاهرة في التطبيق كله (أحمد) */
@@ -1833,6 +1833,17 @@ body,.q-text,textarea,.feedback{-webkit-user-select:text;user-select:text;-webki
 .ans-mode button{flex:1;height:30px;min-height:30px;margin:0;padding:0 10px;border-radius:999px;white-space:nowrap;font-size:13px;font-weight:700;background:var(--card,#fff);color:inherit;border:1px solid var(--line,#e5ddcb);box-shadow:none}
 .ans-mode button.on{background:#6E0E25;color:#fff;border-color:#6E0E25}
 
+
+/* 209: لا تجاوز أفقي ولا نص تحت النوتش (عيب فيديو أحمد) */
+:root{--safe-top:max(env(safe-area-inset-top,0px),48px)}
+.topbar{padding-top:calc(var(--safe-top) + 6px)!important}
+.math{max-width:100%;overflow-x:auto;vertical-align:middle}
+.math-line{text-align:start;max-width:100%;padding-bottom:4px}
+.q-text,.opt,.opt-txt,.feedback,.sol-txt,.meta{overflow-wrap:anywhere}
+.opt-txt{flex:1;min-width:0}
+.q-top{grid-template-columns:minmax(0,1.18fr) minmax(0,.95fr) minmax(0,.88fr)}
+.q-stat{min-width:0}
+img{max-width:100%}
 </style>
 </head>
 <body>
@@ -2199,7 +2210,7 @@ function _optVariants(ans){
   var out=[];
   function add(v){
     v=String(v||"").replace(/\s+/g," ").replace(/[\s.؛]+$/,"").trim();
-    if(!v||v===ans||out.indexOf(v)>-1)return;
+    if(!v||v===ans||v.length>140||out.indexOf(v)>-1)return;
     var set=v.match(/\{([^}]*)\}/);
     if(set){var el=set[1].split(",").map(function(x){return x.trim();});
       if(el.length!==el.filter(function(x,i){return el.indexOf(x)===i;}).length)return;}
@@ -2302,12 +2313,6 @@ function makeOptionalAnswers(id,models){
   if(!Array.isArray(models))return models;
   /* أحمد: في جميع النماذج. كل المواد، عدا ما طبيعته إنتاج/حفظ لا يصح اختياريًا:
      رسم التربية الفنية، حفظ النصوص، البراجراف والمحادثة. */
-  var pool=[];
-  for(var pi=0;pi<models.length;pi++){var pqs=models[pi].questions||[];
-    for(var pj=0;pj<pqs.length;pj++){var pq=pqs[pj];
-      if(pq.opts&&pq.opts.length)continue;
-      var pf=_finalAnswer(pq.model);
-      if(pf&&pf.length>=3&&pf.length<=240)pool.push({t:String(pq.type||""),v:pf});}}
   for(var i=0;i<models.length;i++){
     var qs=models[i].questions||[];
     for(var j=0;j<qs.length;j++){
@@ -2315,20 +2320,7 @@ function makeOptionalAnswers(id,models){
       if(q.opts&&q.opts.length)continue;
       if(/^(رسم|حفظ|براجراف|محادثة|Paragraph|Dialogue)/.test(String(q.type||"")))continue;
       var correct=_finalAnswer(q.model),vars=_optVariants(correct);
-      if(!correct||correct.length>240)continue;
-      if(vars.length<3){
-        var seed0=0,str0=id+"-"+(models[i].num||i+1)+"-"+(j+1)+correct;
-        for(var k0=0;k0<str0.length;k0++)seed0=(seed0*31+str0.charCodeAt(k0))>>>0;
-        var words=(correct+" "+(q.q||"")).split(/[^\u0600-\u06FFa-zA-Z0-9]+/).filter(function(w){return w.length>3;});
-        function score(x){var ov=0;for(var wi=0;wi<words.length;wi++)if(x.v.indexOf(words[wi])>-1)ov++;
-          return (x.t===String(q.type||"")?0:1000)-ov*60+Math.abs(x.v.length-correct.length);}
-        var cand=pool.filter(function(x){return x.v!==correct&&correct.indexOf(x.v)===-1&&x.v.indexOf(correct)===-1;})
-          .sort(function(a,b){return score(a)-score(b);});
-        for(var ci=0;ci<cand.length&&vars.length<3;ci++){
-          var pick=cand[(seed0+ci*7)%Math.min(cand.length,40)];
-          if(vars.indexOf(pick.v)===-1)vars.push(pick.v);
-        }
-      }
+      if(!correct||correct.length>120)continue;
       if(vars.length<3)continue;
       var opts=[correct,vars[0],vars[1],vars[2]];
       var seed=0,str=(models[i].num||i+1)+"-"+(j+1)+correct;
@@ -2472,7 +2464,7 @@ function mathFmt(s){
     /* تجنب تنسيق التواريخ مثل 2026/2027 */
     if(/^\d{4}\/\d{4}$/.test(core))return m;
     var inner=_fmtMathInner(core);
-    var isDisplay=(core.length>=34&&/=/.test(core));
+    var isDisplay=(core.length>=24);
     return pre+lead+(isDisplay?"<span class='math-line'>"+inner+"</span>":"<bdi dir='ltr' class='math'>"+inner+"</bdi>")+trail;
   });
 }
@@ -2867,7 +2859,7 @@ function home(){
   app.innerHTML=h;if(!state._keepScroll)window.scrollTo(0,0);updateVoiceInfo();
 }
 
-var APP_VERSION="1.0.0.208";
+var APP_VERSION="1.0.0.209";
 function showAbout(){
   stopTimer();stopAudio();
   state.screen="about";state.subject=null;state.showExitConfirm=false;
@@ -3446,12 +3438,34 @@ function tableHtml(desc){
   return h+"</tbody></table></div>";
 }
 function imgFail(el){try{el.outerHTML="<span class='visual-title'>تعذر تحميل صورة السؤال على هذا الجهاز.</span>";}catch(e){}}
-function visualHtml(q){
+
+/* 209: منحنى الدالة التربيعية مرسوم فعليًا بدل شبكة فارغة في الاختياري والمراجعة */
+function parabolaSvg(q){
+  var m=String(q.q||"").match(/f\(x\)\s*=\s*(−?\d*)\s*\(x\s*([+−-])\s*(\d+(?:\.\d+)?)\)²\s*([+−-])\s*(\d+(?:\.\d+)?)/);
+  if(!m)return "";
+  var a=m[1]===""||m[1]==="−"? (m[1]==="−"?-1:1):parseFloat(m[1].replace("−","-"));
+  var hv=parseFloat(m[3])*(m[2]==="+"?-1:1), kv=parseFloat(m[5])*((m[4]==="−"||m[4]==="-")?-1:1);
+  var W=320,H=240,ox=160,oy=150,sc=22,pts=[];
+  for(var x=-7;x<=7.001;x+=0.25){var y=a*(x-hv)*(x-hv)+kv;var px=ox+x*sc,py=oy-y*sc;
+    if(py<-20||py>H+20)continue;pts.push(px.toFixed(1)+","+py.toFixed(1));}
+  var grid="";for(var gx=-7;gx<=7;gx++)grid+="<line x1='"+(ox+gx*sc)+"' y1='0' x2='"+(ox+gx*sc)+"' y2='"+H+"' stroke='#e3e8e2' stroke-width='1'/>";
+  for(var gy=-4;gy<=6;gy++)grid+="<line x1='0' y1='"+(oy-gy*sc)+"' x2='"+W+"' y2='"+(oy-gy*sc)+"' stroke='#e3e8e2' stroke-width='1'/>";
+  var vx=ox+hv*sc,vy=oy-kv*sc;
+  return "<svg viewBox='0 0 "+W+" "+H+"' style='width:100%;max-width:340px;height:auto;display:block;margin:auto' role='img' aria-label='منحنى الدالة ورأسه'>"+grid
+   +"<line x1='0' y1='"+oy+"' x2='"+W+"' y2='"+oy+"' stroke='#40536b' stroke-width='1.6'/><line x1='"+ox+"' y1='0' x2='"+ox+"' y2='"+H+"' stroke='#40536b' stroke-width='1.6'/>"
+   +"<line x1='"+vx+"' y1='0' x2='"+vx+"' y2='"+H+"' stroke='#d9a441' stroke-width='1.4' stroke-dasharray='5 4'/>"
+   +"<polyline points='"+pts.join(" ")+"' fill='none' stroke='#6E0E25' stroke-width='2.6' stroke-linejoin='round'/>"
+   +"<circle cx='"+vx+"' cy='"+vy+"' r='4.5' fill='#6E0E25'/><text direction='ltr' x='"+(vx+8)+"' y='"+(vy+16)+"' font-size='13' font-weight='700' fill='#6E0E25'>("+String(hv).replace("-","−")+", "+String(kv).replace("-","−")+")</text>"
+   +"<text x='"+(W-14)+"' y='"+(oy-6)+"' font-size='13' fill='#40536b'>x</text><text x='"+(ox+6)+"' y='14' font-size='13' fill='#40536b'>y</text></svg>";
+}
+function visualHtml(q,forceDraw){
   var parts=visualParts(q);if(!parts.length&&q.img)parts=["صورة السؤال الأصلية"];if(!parts.length)return "";
   var desc=parts.join(" • "),sid=state.subject?state.subject.id:"",modelNum=state.modelNum||0;
   if(q.id){var mm=String(q.id).match(/-m(\d+)-/);if(mm)modelNum=parseInt(mm[1],10);}
   var inner="";
-  if(q.img){var src=q.img;if(window.AndroidBridge&&AndroidBridge.loadImage){try{src=AndroidBridge.loadImage(q.img)||q.img;}catch(e){}}inner="<img src='"+esc(src)+"' alt='"+esc(desc)+"' onerror='imgFail(this)'>";}
+  var parab=(forceDraw||!isWriteMode(state.idx))?parabolaSvg(q):"";
+  if(parab){inner=parab;}
+  else if(q.img){var src=q.img;if(window.AndroidBridge&&AndroidBridge.loadImage){try{src=AndroidBridge.loadImage(q.img)||q.img;}catch(e){}}inner="<img src='"+esc(src)+"' alt='"+esc(desc)+"' onerror='imgFail(this)'>";}
   else if(/جدول|مربع بانيت/.test(desc)&&!/شبكة رسم/.test(desc))inner=tableHtml(desc);
   else if(/لا رسم مطبوع/.test(desc))return "<figure class='q-visual'><figcaption>تنبيه: هذا السؤال في ورقة النموذج الأصلية يشير إلى شكل، لكن لا شكل مطبوعًا بجواره في الأصل، فلا نعرض رسمًا مخترعًا.</figcaption></figure>";
   else return "";
@@ -5303,7 +5317,7 @@ function renderResult(pct,correct,total,weak,wrongRealIndices){
     if(state.reviewFilter==="right"&&!isOk)continue;
     shownRev++;
     h+="<div class='rev-item'><div class='q-toolbar'><span class='pill "+(isOk?"green":"red")+"'>"+(isOk?T("صحيحة","Correct"):T("غير صحيحة","Wrong"))+"</span><span class='pill gray'>"+esc(rq.section||rq.lesson)+"</span></div>";
-    h+="<div class='"+(ltr?"ltr ":"")+"mb-8' style='white-space:pre-wrap'><b>"+mathFmt(cleanQuestionText(rq))+"</b></div>"+visualHtml(rq);
+    h+="<div class='"+(ltr?"ltr ":"")+"mb-8' style='white-space:pre-wrap'><b>"+mathFmt(cleanQuestionText(rq))+"</b></div>"+visualHtml(rq,true);
     if(rq.opts&&!isWriteMode(j)){
       h+="<div class='meta"+(ltr?" ltr":"")+"'>"+T("إجابتك:","Your answer:")+" <b>"+(ans!==undefined?mathFmt(rq.opts[ans]):T("بدون إجابة","No answer"))+"</b></div>";
       if(!isOk)h+="<div class='meta"+(ltr?" ltr":"")+"'>"+T("الإجابة الصحيحة:","The correct answer:")+" <b>"+mathFmt(rq.opts[rq.ans])+"</b></div>";
@@ -5426,8 +5440,8 @@ r.onresult=function(e){var t=e.results[0][0].transcript;if(math)t=mathFromSpeech
 var el=document.querySelector('textarea');if(el){el.value=(el.value?el.value+' ':'')+t;el.dispatchEvent(new Event('input',{bubbles:true}))}};
 r.onerror=function(){toast('معرفتش أسمع، جرب تاني')};r.start();toast(math?'قول المعادلة':'اتكلم دلوقتي')}
 
-var OTA_VERSION=208;
-var WHATS_NEW={208:["وصول التحديثات لحظيًا فور نشرها دون انتظار","إصلاح اختيارات الرياضيات: النتيجة النهائية فقط في كل اختيار بدل معادلات طويلة مكررة"],207:["إصلاح اختيارات الرياضيات: النتيجة النهائية فقط في كل اختيار بدل معادلات طويلة مكررة، والبدائل تختلف في مواضع مختلفة"],206:["الحل بالمعادلات خطوة خطوة في الرياضيات والعلوم بدل النتيجة على طول"],205:["إصلاح اتجاه علامة السالب في الرياضيات: تظهر يسار الرقم في الاختيارات والكسور والمجموعات والمعادلات","الإجابات أصبحت اختياريًا في جميع النماذج والمواد، بما فيها أسئلة الرسم والتمثيل البياني، والحل المكتوب والرسم متاحان بزر تبديل"],204:["خط القاهرة في التطبيق كله فعليًا","ضبط العرض على مقاس الهاتف"],203:["الأس المملا صوتيًا يظهر فوق مثل الأسئلة، و«على» تظهر بسطًا ومقامًا في معاينة حية تحت الإجابة"],202:["خط القاهرة في التطبيق كله","إصلاح نطق «أس» في الإملاء الصوتي للمعادلات بكل صوره"],201:["تحسينات عامة على الأداء والاستقرار"],200:["إصلاح نطق «أس» في الإملاء الصوتي للمعادلات بكل صوره"],199:["تحسينات عامة على الأداء والاستقرار"],198:["أشكال هندسية جديدة في الرسم: متوازي أضلاع وشبه منحرف ومعين وخماسي وسداسي بالحروف والزوايا وأطوال الأضلاع","تحسين عرض الكسور في المعادلات","استكمال الإجابة من نفس الشاشة","تحسين الإملاء الصوتي للمعادلات","تحديث OTA بمهلة وإلغاء ورسالة أحدث نسخة"],197:["إصلاح تحديث OTA بعد مراجعة جيمي"],196:["إصلاح حلقة شريط التحديث نهائيًا"],195:["إصلاح تكرار شريط التحديث"],194:["تحديث OTA داخل التطبيق دون تثبيت","رقم الإصدار ظاهر في رسالة ما الجديد"],175:["إصلاح عرض المعادلات والكسور في الرياضيات","حفظ إجابتك عند الخروج من النموذج والعودة إليه","أيقونة تحديث أعلى الشاشة مع شريط تنزيل","تحسين صياغة رسائل التحديث"]};
+var OTA_VERSION=209;
+var WHATS_NEW={209:["المشتتات حلول قريبة لنفس السؤال لا حلول أسئلة أخرى، والاختيارات نتيجة نهائية قصيرة","منحنى الدالة التربيعية مرسوم فعليًا بدل الشبكة الفارغة","إصلاح تجاوز الشاشة أفقيًا ومسافة الأمان من النوتش"],208:["وصول التحديثات لحظيًا فور نشرها دون انتظار","إصلاح اختيارات الرياضيات: النتيجة النهائية فقط في كل اختيار بدل معادلات طويلة مكررة"],207:["إصلاح اختيارات الرياضيات: النتيجة النهائية فقط في كل اختيار بدل معادلات طويلة مكررة، والبدائل تختلف في مواضع مختلفة"],206:["الحل بالمعادلات خطوة خطوة في الرياضيات والعلوم بدل النتيجة على طول"],205:["إصلاح اتجاه علامة السالب في الرياضيات: تظهر يسار الرقم في الاختيارات والكسور والمجموعات والمعادلات","الإجابات أصبحت اختياريًا في جميع النماذج والمواد، بما فيها أسئلة الرسم والتمثيل البياني، والحل المكتوب والرسم متاحان بزر تبديل"],204:["خط القاهرة في التطبيق كله فعليًا","ضبط العرض على مقاس الهاتف"],203:["الأس المملا صوتيًا يظهر فوق مثل الأسئلة، و«على» تظهر بسطًا ومقامًا في معاينة حية تحت الإجابة"],202:["خط القاهرة في التطبيق كله","إصلاح نطق «أس» في الإملاء الصوتي للمعادلات بكل صوره"],201:["تحسينات عامة على الأداء والاستقرار"],200:["إصلاح نطق «أس» في الإملاء الصوتي للمعادلات بكل صوره"],199:["تحسينات عامة على الأداء والاستقرار"],198:["أشكال هندسية جديدة في الرسم: متوازي أضلاع وشبه منحرف ومعين وخماسي وسداسي بالحروف والزوايا وأطوال الأضلاع","تحسين عرض الكسور في المعادلات","استكمال الإجابة من نفس الشاشة","تحسين الإملاء الصوتي للمعادلات","تحديث OTA بمهلة وإلغاء ورسالة أحدث نسخة"],197:["إصلاح تحديث OTA بعد مراجعة جيمي"],196:["إصلاح حلقة شريط التحديث نهائيًا"],195:["إصلاح تكرار شريط التحديث"],194:["تحديث OTA داخل التطبيق دون تثبيت","رقم الإصدار ظاهر في رسالة ما الجديد"],175:["إصلاح عرض المعادلات والكسور في الرياضيات","حفظ إجابتك عند الخروج من النموذج والعودة إليه","أيقونة تحديث أعلى الشاشة مع شريط تنزيل","تحسين صياغة رسائل التحديث"]};
 
 /* ===== تفعيل تحديث 1.0.0.199 بكود خاص (أحمد): من يدخل الكود يعمل عنده التحديث ===== */
 var GATE199_HASH="009a54c7b52cfcb3";
